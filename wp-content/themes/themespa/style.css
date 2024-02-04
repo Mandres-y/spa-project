@@ -1,5 +1,165 @@
 /* 
-Theme Name : Booking & Spa
-Theme Author : Mandresy & Gino
+Theme name : Booking & Spa
+Text Domaine: spa
 Version : 1.0
+Author : Mandresy & Gino
 */
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    width: 100%;
+    height: 100vh;
+  }
+  
+  nav, header, article, footer {
+    width: 100%;
+    height: auto;
+  }
+  
+  section {
+    width: 1200px;
+    height: inherit;
+    margin: auto;
+  }
+  
+  h1,
+  h2,
+  h3 {
+    color: #333333;
+  }
+  
+  p,
+  a {
+    color: #444444;
+  }
+  
+  /* EN TÊTE DE PAGE */
+  .background {
+    background-color: #EAE2B7;
+    width: 100%;
+    height: 160px;
+  }
+  
+  /* Barre de navigation */
+  nav {
+    height: 150px;
+    background-color: #e7e2e279;
+    margin-top: -80px;
+    position: relative;
+    z-index: 40;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .lists {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+  }
+  
+  .lists li {
+    padding: 60px 50px;
+  }
+  
+  .lists a {
+    text-decoration: none;
+  }
+
+  /* Nos services */
+
+.services {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.s_title {
+  font-size: 45px;
+}
+
+.s_text {
+  font-size: 25px;
+  margin-top: 20px;
+  color: #333333;
+}
+
+.parent_card {
+  display: flex;
+  width: 100%;
+  height: 1200px;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.card {
+  width: 30%;
+  height: 400px;
+  background-color: #e9e2baad;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px;
+  position: relative;
+  transition: 0.3s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.view-more {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 20px 20px 20px;
+}
+
+.comment-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  fill: #3498db;
+}
+
+.tarif {
+  margin-top: 20px;
+  color: #333333;
+}
