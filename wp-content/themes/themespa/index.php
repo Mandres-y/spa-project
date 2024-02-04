@@ -10,7 +10,7 @@
     <?php while (have_posts()):
         the_post() ?>
                 <div class="card">
-                    <img src="<?=the_post_thumbnail()?>">
+                    <img src="<?php the_post_thumbnail_url()?>">
                     <div class="card-content">
                         <div class="card-title">
                             <?php the_title() ?>
