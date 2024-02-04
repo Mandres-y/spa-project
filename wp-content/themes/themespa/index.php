@@ -14,17 +14,15 @@
             <div class="card">
                 <img src="<?php the_post_thumbnail() ?>" alt="">
                 <div class="card-content">
-                    <div class="card-title">Massages relaxants</div>
-                    <div class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
-                        incididunt
-                        ut labore et dolore magna aliqua.
+                    <div class="card-title"><?php the_title() ?></div>
+                    <div class="card-text"><?php the_excerpt() ?>
                         <p class="tarif">
                             <b> Tarif :</b>À partir de 50 € pour 60 minutes.
                         </p>
                     </div>
                 </div>
                 <div class="view-more">
-                    <a href="#">Voir plus</a>
+                    <a href="#"><?php the_permalink() ?></a>
                 </div>
             </div>
 
