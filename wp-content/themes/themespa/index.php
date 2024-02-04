@@ -12,7 +12,7 @@
         <div class="parent_card">
 
             <div class="card">
-                <img src="<?php the_post_thumbnail() ?>" alt="">
+                <?php the_post_thumbnail()?>
                 <div class="card-content">
                     <div class="card-title"><?php the_title() ?></div>
                     <div class="card-text"><?php the_excerpt() ?>
@@ -22,7 +22,7 @@
                     </div>
                 </div>
                 <div class="view-more">
-                    <a href="#"><?php the_permalink() ?></a>
+                    <a href="<?php the_permalink() ?>">voir plus</a>
                 </div>
             </div>
 
