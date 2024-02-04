@@ -5,33 +5,30 @@
         <h2 class="s_title"> Nos Services </h2>
         <p class="s_text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta, cupiditate!</p>
     </div>
+    <div class="parent_card">
 
     <?php while (have_posts()):
         the_post() ?>
-
-        <div class="parent_card">
-
-            <div class="card">
-                <?php the_post_thumbnail()?>
-                <div class="card-content">
-                    <div class="card-title"><?php the_title() ?></div>
-                    <div class="card-text"><?php the_excerpt() ?>
-                        <p class="tarif">
-                            <b> Tarif :</b>À partir de 50 € pour 60 minutes.
-                        </p>
+                <div class="card">
+                    <img src="<?=the_post_thumbnail()?>">
+                    <div class="card-content">
+                        <div class="card-title">
+                            <?php the_title() ?>
+                        </div>
+                        <div class="card-text">
+                            <?php the_excerpt() ?>
+                            <p class="tarif">
+                                <b> Tarif :</b>À partir de 50 € pour 60 minutes.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="view-more">
+                        <a href="<?php the_permalink() ?>">voir plus</a>
                     </div>
                 </div>
-                <div class="view-more">
-                    <a href="<?php the_permalink() ?>">voir plus</a>
-                </div>
-            </div>
-
+            <?php endwhile ?>
         </div>
-
-
-    <?php endwhile ?>
-
-<?php else: ?>
+            <?php else: ?>
     <h1>test 2</h1>
 <?php endif; ?>
 <?php get_footer() ?>
