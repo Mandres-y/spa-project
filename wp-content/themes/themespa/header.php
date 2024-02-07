@@ -39,6 +39,3 @@
       
     </nav>
   </section>
-
-  <article>
-    <section>
