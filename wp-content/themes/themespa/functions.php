@@ -26,9 +26,16 @@ function spa_register_styles()
     wp_enqueue_script('bootstrap-js', get_template_directory_uri() . '/public/js/bootstrap.js', ['jquery'], false, true);
     wp_enqueue_script('index-js', get_template_directory_uri() . '/public/js/index.js', ['jquery'], false, true);
 }
-
+function spa_bloginfo($show) {
+    $show = 'SPA CENTELL';
+    return $show ;
+}
 
 
 // HOOK
 add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
+
+
+// FILTRE
+add_filter('bloginfo', 'spa_bloginfo');
