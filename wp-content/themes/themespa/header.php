@@ -10,11 +10,17 @@
 
 <body>
   <div class="background">
-    <div class="logo">
-      <h1>
-        <?php bloginfo('name') ?>
-      </h1>
-    </div>
+    <section>
+      <div class="logo">
+        <h1 class="logo-title">
+          <?php bloginfo('name') ?>
+        </h1>
+      </div>
+    </section>
+      <div class="register-button">
+        <a href="#" class="original-button">S'inscrire</a>
+        <a href="#" class="original-button">Se connecter</a>
+      </div>
   </div>
 
   <section>
@@ -28,14 +34,14 @@
           <li> <a href="#"> PANIER</a></li>
         </ul> -->
         <?php
-      wp_nav_menu([
-        'theme_location' => 'header',
-        'container' => 'ul',
-        'depth' => 2,
-        'menu_class' => 'lists'
-      ]);
-      ?>
+        wp_nav_menu([
+          'theme_location' => 'header',
+          'container' => 'ul',
+          'depth' => 2,
+          'menu_class' => 'lists'
+        ]);
+        ?>
       </div>
-      
+
     </nav>
   </section>
