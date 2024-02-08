@@ -44,6 +44,13 @@ a {
 }
 
 /* EN TÊTE DE PAGE */
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
 .background {
   background-color: #EAE2B7;
   width: 100%;
@@ -53,13 +60,12 @@ a {
 .register-button {
   height: 100px;
   width: 500px;
-  position: absolute;
-  right: 0;
-  top: 50px;
-  margin-right: -168px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 .original-button {
-  margin-right: 50px;
+  margin-right: 4px;
   line-height: 1;
   text-decoration: none;
   color: #443a3a;

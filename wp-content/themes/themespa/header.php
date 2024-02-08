@@ -11,16 +11,18 @@
 <body>
   <div class="background">
     <section>
-      <div class="logo">
-        <h1 class="logo-title">
-          <?php bloginfo('name') ?>
-        </h1>
+      <div class="head">
+        <div class="logo">
+          <h1 class="logo-title">
+            <?php bloginfo('name') ?>
+          </h1>
+        </div>
+        <div class="register-button">
+          <a href="#" class="original-button">S'inscrire</a>
+          <a href="#" class="original-button">Se connecter</a>
+        </div>
       </div>
     </section>
-      <div class="register-button">
-        <a href="#" class="original-button">S'inscrire</a>
-        <a href="#" class="original-button">Se connecter</a>
-      </div>
   </div>
 
   <section>
