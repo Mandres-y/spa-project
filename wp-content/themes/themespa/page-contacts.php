@@ -1,6 +1,7 @@
 <?php get_header() ?>
 <?php if (have_posts()): ?>
 <article>
+  <img src="<?php the_post_thumbnail_url() ?>" alt="">
     <div class="nos-contacts">
       <section>
 
