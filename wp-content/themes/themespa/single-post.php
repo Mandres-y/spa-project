@@ -6,7 +6,7 @@
 
             <div class="parent_card">
 
-                <img src="<?php the_post_thumbnail_url('xxlarge') ?>" alt="">
+                <img src="<?php the_post_thumbnail_url('') ?>" alt="">
                 <div class="card-title">
                     <?php the_title() ?>
                 </div>
