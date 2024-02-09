@@ -1,6 +1,7 @@
 <?php get_header() ?>
 <?php if (have_posts()) : ?>
-
+<article>
+    <section>
     <div class="services">
         <h2 class="s_title"> Nos Services </h2>
         <p class="s_text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta, cupiditate!</p>
@@ -28,6 +29,9 @@
             </div>
         <?php endwhile ?>
     </div>
+    </section>
+</article>
+    
 <?php else : ?>
     <h1>test 2</h1>
 <?php endif; ?>
