@@ -42,7 +42,12 @@ p,
 a {
   color: #444444;
 }
-
+.img-background{
+  width: 100%;
+  height: 400px;
+  background-size: cover;
+  margin-top: -70px;
+}
 /* EN TÊTE DE PAGE */
 
 .head {
@@ -394,8 +399,13 @@ figure.snip1390 .profile {
 
 /* Nos Contacts */
 .nos-contacts {
-  background-image: url(./image/belle-piscine-debordement-exterieure-dans-complexe-hotelier-vue-mer-ocean-nuage-blanc-ciel-bleu.jpg);
   height: auto;
+}
+strong{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* margin-top: -190px; */
 }
 
 .contact {
