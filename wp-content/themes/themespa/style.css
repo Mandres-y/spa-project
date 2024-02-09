@@ -65,6 +65,9 @@ a {
   justify-content: space-between;
 }
 .original-button {
+  display: flex;
+  align-items: center;
+ justify-content: center;
   margin-right: 4px;
   line-height: 1;
   text-decoration: none;
@@ -76,14 +79,14 @@ a {
   font-weight: bold;
   border: 2px solid #ccabab21;
   transition: 0.3s;
-  box-shadow: 5px 5px 0px 0px rgb(255, 222, 222);
-  background-color: #dfc7c7;
+  box-shadow: 5px 5px 0px 0px rgb(153, 155, 135);
+  background-color: #979793;
 }
 
 .original-button:hover {
-  box-shadow: 0 0 #fdc1c1;
+  box-shadow: 0 0 #c1f4fd;
   color: #fff;
-  background-color: #fdc1c1;
+  background-color: #c1f4fd;
   text-decoration: none;
 }
 
@@ -121,7 +124,9 @@ nav {
 /*Header */
 header {
   height: 900px;
-  background-color: #df7b09;
+  background-image: url(./image/pexels-colon-freld-2373201.jpg);
+  background-size: cover;
+  background-repeat: no-repeat;
   margin-top: -75px;
 }
 
@@ -141,7 +146,7 @@ header {
   flex-direction: column;
   text-align: center;
   margin-top: 80px;
-  background-color: #6666667a;
+  background-color: #f1eded7a;
 }
 
 .box-header h2 {
@@ -315,8 +320,8 @@ article {
 
 /* Commentaires */
 .temoignage {
-  background-color: #f8caa4;
-  height: 700px;
+  /* background-color: #f8caa4; */
+  height: auto;
 }
 
 figure.snip1390 {
@@ -326,13 +331,13 @@ figure.snip1390 {
   color: #333333;
   text-align: center;
   font-size: 16px;
-  background-color: #d2bd96;
+  background-color: #f0e3cb;
   padding: 30px;
   background-image: linear-gradient(-25deg, rgba(0, 0, 0, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
+  border-radius: 20px;
 }
-
 figure.snip1390 figcaption {
   width: 100%;
 }
@@ -387,10 +392,9 @@ figure.snip1390 .profile {
 }
 
 
-
 /* Nos Contacts */
 .nos-contacts {
-  background-color: khaki;
+  background-image: url(./image/belle-piscine-debordement-exterieure-dans-complexe-hotelier-vue-mer-ocean-nuage-blanc-ciel-bleu.jpg);
   height: auto;
 }
 
@@ -408,7 +412,7 @@ figure.snip1390 .profile {
 }
 
 .box-block {
-  background-color: rgb(33, 33, 70);
+  background-color: #EAE2B7;
   height: 525px;
   width: 500px;
   text-align: left;
@@ -430,7 +434,7 @@ input {
   text-align: left;
   margin-top: 15px;
   padding: 20px;
-  background-color: rgb(33, 33, 70);
+  background-color: #EAE2B7;
   border-style: solid;
   border-color: rgba(255, 255, 255, 0.705);
 }
@@ -441,7 +445,7 @@ textarea {
   text-align: left;
   margin-top: 15px;
   padding: 20px;
-  background-color: rgba(255, 255, 255, 0);
+  background-color: #EAE2B7;
   border: 3px;
   font-family: sans-serif;
   border-style: solid;
@@ -467,7 +471,7 @@ textarea {
 
 
 .adress1 {
-  background-color: rgb(33, 33, 70);
+  background-color: #EAE2B7;
   height: 40vh;
   width: 500px;
   text-align: left;
@@ -477,7 +481,7 @@ textarea {
 }
 
 .adress2 {
-  background-color: rgb(33, 33, 70);
+  background-color: #EAE2B7;
   height: 40vh;
   width: 500px;
   text-align: left;

@@ -24,7 +24,7 @@
                     </div>
                 </div>
                 <div class="view-more">
-                    <a href="<?php the_permalink() ?>">voir plus</a>
+                    <a href="<?php the_permalink() ?>">Voir plus</a>
                 </div>
             </div>
         <?php endwhile ?>
