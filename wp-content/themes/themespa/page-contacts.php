@@ -3,7 +3,7 @@
     <article>
         <img src="<?php the_post_thumbnail_url() ?>" alt="" class="img-background">
         <div class="container col-6 mx-auto">
-        <div class="contacts-content">
+            <div class="contacts-content">
 
                 <h1><?php the_content() ?></h1>
             </div>

@@ -179,7 +179,7 @@ button {
 
 /* ARTICLES */
 article {
-  background: linear-gradient(bottom, #F6F6F6, #EAE2B7);
+  background-color: #F5F5DC;
 }
 
 /* Nos services */
@@ -400,12 +400,6 @@ figure.snip1390 .profile {
 /* Nos Contacts */
 .nos-contacts {
   height: auto;
-}
-strong{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* margin-top: -190px; */
 }
 
 .contact {
