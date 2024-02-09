@@ -412,7 +412,7 @@ figure.snip1390 .profile {
 }
 
 .box-block {
-  background-color: #EAE2B7;
+  background-color: #eae2b74b;
   height: 525px;
   width: 500px;
   text-align: left;
@@ -434,7 +434,7 @@ input {
   text-align: left;
   margin-top: 15px;
   padding: 20px;
-  background-color: #EAE2B7;
+  background-color: #eae2b74b;
   border-style: solid;
   border-color: rgba(255, 255, 255, 0.705);
 }
@@ -445,7 +445,7 @@ textarea {
   text-align: left;
   margin-top: 15px;
   padding: 20px;
-  background-color: #EAE2B7;
+  background-color: #eae2b775;
   border: 3px;
   font-family: sans-serif;
   border-style: solid;
@@ -454,9 +454,17 @@ textarea {
 }
 
 .send {
+  background-color: #eae2b74b;
   margin-top: 10px;
   float: right;
   margin-right: 35px;
+  border: none;
+}
+.send:focus{
+outline: none;
+}
+.send:active{
+  background-color: #d48217a2;
 }
 
 .adr1 {
@@ -471,7 +479,7 @@ textarea {
 
 
 .adress1 {
-  background-color: #EAE2B7;
+  background-color: #eae2b74b;
   height: 40vh;
   width: 500px;
   text-align: left;
@@ -481,7 +489,7 @@ textarea {
 }
 
 .adress2 {
-  background-color: #EAE2B7;
+  background-color: #eae2b74b;
   height: 40vh;
   width: 500px;
   text-align: left;
