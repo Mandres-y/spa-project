@@ -29,10 +29,10 @@
             </div>
         <?php endwhile ?>
     </div>
+    <?php else : ?>
+        <h1>test 2</h1>
     </section>
 </article>
-    
-<?php else : ?>
-    <h1>test 2</h1>
 <?php endif; ?>
+    
 <?php get_footer() ?>
