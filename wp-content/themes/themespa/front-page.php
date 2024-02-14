@@ -10,7 +10,7 @@
                 <p>
                     <?php the_content() ?>
                 </p>
-                <button>BOOK NOW ></button>
+                <button class="booking">BOOK NOW ></button>
 
             </div>
         </div>
