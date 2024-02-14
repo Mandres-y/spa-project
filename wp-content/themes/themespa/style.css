@@ -199,13 +199,14 @@ header {
 /* ARTICLES */
 article {
   background-color: #F5F5DC;
+  height: auto;
 }
 
 /* Nos services */
 
 .services {
   width: 100%;
-  height: 180px;
+  height: auto;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -343,6 +344,11 @@ article {
 }
 
 /* Commentaires */
+#submit{
+  height: 50px;
+  background-color: #6d4e3f;
+  border:#7e5845 ;
+}
 .temoignage {
   /* background-color: #f8caa4; */
   height: auto;
@@ -524,111 +530,166 @@ outline: none;
 /* Pied de page */
 
 /* -----------------------------footer----------------------- */
-
-footer {
-  background-color: #c4518a;
-  color: #ffffff;
+ul {
+  margin: 0px;
+  padding: 0px;
 }
-
-.message {
-  width: 100%;
-  height: 75px;
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
+.footer-section {
+background: #151414;
+position: relative;
 }
-
-.btn-send {
-  margin-bottom: -14px;
+.footer-cta {
+border-bottom: 1px solid #373636;
 }
-
-.message input {
-  width: 400px;
-  height: 40px;
-  border-radius: 5px;
-  text-indent: 25px;
-  border: none;
-  outline: none;
+.single-cta i {
+color: #ff5e14;
+font-size: 30px;
+float: left;
+margin-top: 8px;
 }
-
-.message button {
-  width: 40px;
-  height: 40px;
-  border-radius: 5px;
-  margin-left: 10px;
-  border: none;
-  background-color: #f7ba89;
-
+.cta-text {
+padding-left: 15px;
+display: inline-block;
 }
-
-.footer {
-  width: 200px;
-  height: 100px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.cta-text h4 {
+color: #fff;
+font-size: 20px;
+font-weight: 600;
+margin-bottom: 2px;
 }
-
-.footer1 {
-  width: 100%;
-  height: 250px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.cta-text span {
+color: #757575;
+font-size: 15px;
 }
-
-.footer2 {
-  width: 100%;
-  height: auto;
-  display: flex;
-  justify-content: space-between;
-  margin-top: -30px;
+.footer-content {
+position: relative;
+z-index: 2;
 }
-
-.menu {
-  width: 300px;
-  display: flex;
-  flex-direction: column;
-  /* justify-content: center; */
-  align-items: center;
-  text-align: center;
-  position: relative;
+.footer-pattern img {
+position: absolute;
+top: 0;
+left: 0;
+height: 330px;
+background-size: cover;
+background-position: 100% 100%;
+}
+.footer-logo {
+margin-bottom: 30px;
+}
+.footer-logo img {
+  max-width: 200px;
+}
+.footer-text p {
+margin-bottom: 14px;
+font-size: 14px;
+    color: #7e7e7e;
+line-height: 28px;
+}
+.footer-social-icon span {
+color: #fff;
+display: block;
+font-size: 20px;
+font-weight: 700;
+font-family: 'Poppins', sans-serif;
+margin-bottom: 20px;
+}
+.footer-social-icon a {
+color: #fff;
+font-size: 16px;
+margin-right: 15px;
+}
+.footer-social-icon i {
+height: 40px;
+width: 40px;
+text-align: center;
+line-height: 38px;
+border-radius: 50%;
+}
+.facebook-bg{
+background: #3B5998;
+}
+.twitter-bg{
+background: #55ACEE;
+}
+.google-bg{
+background: #DD4B39;
+}
+.footer-widget-heading h3 {
+color: #fff;
+font-size: 20px;
+font-weight: 600;
+margin-bottom: 40px;
+position: relative;
+}
+.footer-widget-heading h3::before {
+content: "";
+position: absolute;
+left: 0;
+bottom: -15px;
+height: 2px;
+width: 50px;
+background: #ff5e14;
+}
+.footer-widget ul li {
+display: inline-block;
+float: left;
+width: 50%;
+margin-bottom: 12px;
+}
+.footer-widget ul li a:hover{
+color: #ff5e14;
+}
+.footer-widget ul li a {
+color: #878787;
+text-transform: capitalize;
+}
+.subscribe-form {
+position: relative;
+overflow: hidden;
+}
+.subscribe-form input {
+width: 100%;
+padding: 14px 28px;
+background: #2E2E2E;
+border: 1px solid #2E2E2E;
+color: #fff;
+}
+.subscribe-form button {
+  position: absolute;
+  right: 0;
+  background: #ff5e14;
+  padding: 13px 20px;
+  border: 1px solid #ff5e14;
   top: 0;
 }
-
-.menu ul li,
-.menu ul li a {
-  color: #ffffff;
-  list-style-type: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+.subscribe-form button i {
+color: #fff;
+font-size: 22px;
+transform: rotate(-6deg);
 }
-
-.menu ul li a {
-  display: inline;
+.copyright-area{
+background: #202020;
+padding: 25px 0;
 }
-
-.menu ul li:hover {
-  text-decoration: none;
+.copyright-text p {
+margin: 0;
+font-size: 14px;
+color: #878787;
 }
-
-.social {
-  width: 200px;
-  display: flex;
-  justify-content: space-around;
+.copyright-text p a{
+color: #ff5e14;
 }
-
-.icone-size {
-  font-size: 50px;
-  /* width: ; */
+.footer-menu li {
+display: inline-block;
+margin-left: 20px;
 }
-
-
-
-
+.footer-menu li:hover a{
+color: #ff5e14;
+}
+.footer-menu li a {
+font-size: 14px;
+color: #878787;
+}
 
 
 /* ------------------------404 not found---------------------- */
@@ -650,4 +711,77 @@ footer {
   background-position: center;
   width: 500px;
   height: 500px;
+}
+
+/* Artcile introuvable */
+.element {
+  border: 0px solid rgba(100, 100, 100, 1);
+  background:
+    radial-gradient(
+      73% 101% at 95.54% 95.05%,
+      rgba(255, 156, 65, 0.78) 0%,
+      rgba(255, 168, 88, 0) 100%
+    ),
+    linear-gradient(
+      197deg,
+      rgba(255, 240, 164, 1) 0%,
+      rgba(255, 240, 164, 0) 100%
+    ),
+    radial-gradient(
+      59% 74% at 10% -10%,
+      rgba(49, 132, 255, 0.8) 0%,
+      rgba(56, 75, 246, 0.21) 52%,
+      rgba(62, 246, 246, 0) 100%
+    ),
+    linear-gradient(
+      143deg,
+      rgba(62, 158, 246, 1) 0%,
+      rgba(238, 43, 183, 0.33) 30%,
+      rgba(246, 62, 106, 0) 56%
+    ),
+    linear-gradient(
+      288deg,
+      rgb(209, 149, 247) 33%,
+      rgba(217, 170, 221, 0) 97%
+    );
+  background-blend-mode:radial-gradient(
+    73% 101% at 95.54% 95.05%,
+    rgba(255, 156, 65, 0.78) 0%,
+    rgba(255, 168, 88, 0) 100%
+  ),
+  linear-gradient(
+    197deg,
+    rgba(255, 240, 164, 1) 0%,
+    rgba(255, 240, 164, 0) 100%
+  ),
+  radial-gradient(
+    59% 74% at 10% -10%,
+    rgba(49, 132, 255, 0.8) 0%,
+    rgba(56, 75, 246, 0.21) 52%,
+    rgba(62, 246, 246, 0) 100%
+  ),
+  linear-gradient(
+    143deg,
+    rgba(62, 158, 246, 1) 0%,
+    rgba(238, 43, 183, 0.33) 30%,
+    rgba(246, 62, 106, 0) 56%
+  ),
+  linear-gradient(
+    288deg,
+    rgb(209, 149, 247) 33%,
+    rgba(217, 170, 221, 0) 97%
+  );
+  margin-top: -70px;
+  width: 100%;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.element h1{
+  text-shadow: 2px -1px 0px rgba(133, 127, 127, 0.72);
+  font: normal lighter 25px/3;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #fff;
 }

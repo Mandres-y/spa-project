@@ -43,27 +43,27 @@ add_filter('comment_form_submit_button', 'spa_custom_submit_button');
 add_filter('comment_form_fields', function ($fields) {
 
     $fields['comment'] = <<<HTML
-    <div class="form-group">
+    <div class="form-group w-50">
       <label for="comment"> Votre commentaire * :</label>
       <textarea class="form-control" id="comment" name="comment" required></textarea>
     </div>
 HTML;
     $fields['author'] = <<<HTML
-<div class="form-group">
+<div class="form-group w-50">
 <label for="author">Nom * :</label>
 <input type="author" class="form-control" id="author" name="author" required>
 </div>
 HTML;
     $fields['email'] = <<<HTML
-    <div class="form-group">
+    <div class="form-group w-50">
   <label for="email">Email * :</label>
   <input type="email" class="form-control" id="email" name="email" required>
 </div>
 HTML;
 
     $fields['url'] = <<<HTML
-<div class="form-group">
-<label for="url">Url :</label>
+<div class="form-group w-50">
+<label for="url">Votre site Web :</label>
 <input type="url" class="form-control" id="url" name="url">
 </div>
 HTML;
@@ -73,8 +73,9 @@ HTML;
 
 
 // replace button submit comment
-function spa_custom_submit_button($btn){
-    $btn = str_replace('class="submit"', 'class="btn btn-danger"', $btn);
-    $btn = str_replace('value="Laisser un commentaire"','value="Envoyer votre commentaire"', $btn);
+function spa_custom_submit_button($btn)
+{
+    $btn = str_replace('class="submit"', 'class="btn btn-danger w-50"', $btn);
+    $btn = str_replace('value="Laisser un commentaire"', 'value="Envoyer votre commentaire"', $btn);
     return $btn;
 }

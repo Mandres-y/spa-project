@@ -1,5 +1,5 @@
 <?php get_header() ?>
-<?php if (have_posts()): ?>
+<?php if (have_posts()) : ?>
 
     <article>
         <section>
@@ -17,8 +17,8 @@
                     </p>
                 </div>
             </div>
-            <?php 
-            if(comments_open() || get_comments_number()){
+            <?php
+            if (comments_open() || get_comments_number()) {
                 comments_template();
             }
             ?>
@@ -26,7 +26,9 @@
     </article>
 
 
-<?php else: ?>
-    <h1>test 2</h1>
+<?php else : ?>
+    <div class="element">
+        <h1>Page intouvable</h1>
+    </div>
 <?php endif; ?>
 <?php get_footer() ?>
