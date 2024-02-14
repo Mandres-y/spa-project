@@ -30,7 +30,9 @@
         <?php endwhile ?>
     </div>
     <?php else : ?>
-        <h1>test 2</h1>
+        <div class="element">
+            <h1>Page intouvable</h1>
+        </div>
     </section>
 </article>
 <?php endif; ?>
