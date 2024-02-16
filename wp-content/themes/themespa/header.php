@@ -43,7 +43,7 @@
           'menu_class' => 'lists'
         ]);
         ?>
-<?= get_search_form()?>
-</div>
+          <?= get_search_form() ?>
+      </div>
     </nav>
   </section>
