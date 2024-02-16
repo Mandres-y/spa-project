@@ -140,11 +140,9 @@ nav {
   padding: 12px 20px 12px 40px;
   -webkit-transition: width 0.4s ease-in-out;
   transition: width 0.4s ease-in-out;
-}
+}*/
 
-.search:focus {
-  width: 100%;
-} */
+
 /*Header */
 header {
   height: 900px;
@@ -461,7 +459,7 @@ input {
   height: 20px;
   width: 435px;
   text-align: left;
-  margin-top: 15px;
+  margin-top: 0px;
   padding: 20px;
   background-color: #eae2b74b;
   border-style: solid;
