@@ -32,9 +32,13 @@
         </section>
     </article>
 <?php else: ?>
-    <div class="element">
+    <article>
+        <section>
+        <div class="element">
         <h1>Page intouvable</h1>
     </div>
+        </section>
+    </article>
 <?php endif; ?>
 
 <?php get_footer() ?>
