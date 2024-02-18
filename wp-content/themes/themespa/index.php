@@ -29,12 +29,11 @@
             </div>
         <?php endwhile ?>
     </div>
+</section>
     <?php else : ?>
         <div class="element">
             <h1>Page intouvable</h1>
         </div>
-    </section>
-</article>
 <?php endif; ?>
     
 <?php get_footer() ?>
