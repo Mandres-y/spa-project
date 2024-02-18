@@ -1,5 +1,5 @@
 <?php get_header() ?>
-<?php if (have_posts()) : ?>
+<?php if (have_posts()): ?>
     <article>
         <section>
             <div class="services">
@@ -8,7 +8,7 @@
             </div>
             <div class="parent_card">
 
-                <?php while (have_posts()) :
+                <?php while (have_posts()):
                     the_post() ?>
                     <div class="card">
                         <img src="<?php the_post_thumbnail_url() ?>">
@@ -31,10 +31,14 @@
             </div>
         </section>
     </article>
-<?php else : ?>
-    <div class="element">
+<?php else: ?>
+    <article>
+        <section>
+        <div class="element">
         <h1>Page intouvable</h1>
     </div>
+        </section>
+    </article>
 <?php endif; ?>
 
 <?php get_footer() ?>

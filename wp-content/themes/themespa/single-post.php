@@ -1,8 +1,17 @@
 <?php get_header() ?>
-<?php if (have_posts()) : ?>
+<?php if (have_posts()): ?>
 
     <article>
         <section>
+
+            <?php if (get_post_meta(get_the_ID(), PromoMetaBox::META_KEY, true) === '1'): ?>
+                <div class="alert alert-info">
+
+                    <h1>Promotion</h1>
+
+                </div>
+
+            <?php endif ?>
 
             <div class="parent_card">
 
@@ -26,7 +35,7 @@
     </article>
 
 
-<?php else : ?>
+<?php else: ?>
     <div class="element">
         <h1>Page intouvable</h1>
     </div>

@@ -1,5 +1,8 @@
 <?php
 
+require_once('metaboxes/promo.php');
+PromoMetaBox::register();
+
 function spa_supports()
 {
     add_theme_support('title-tag');
@@ -31,41 +34,9 @@ function spa_bloginfo($show)
     return $show;
 }
 
-function spa_add_custom_box()
-{
-    add_meta_box('spa_promo', 'promotion', 'spa_render_promo_box', 'post', 'side');
-}
-
-function spa_render_promo_box()
-{
-    ?>
-    <input type="hidden" value="0" name="spa_promo">
-    <input type="checkbox" value="1" name="spa_promo">
-    <label for="spa_promo">Promotion</label>
-<?php
-}
-
-function spa_save_promo($post_id)
-{
-    if (array_key_exists('spa_promo', $_POST)) {
-        // if($_POST['spa_promo'] === '0') {
-        //     delete_post_meta($post_id , 'spa_promo');
-        // }
-        // else {
-        //     update_post_meta($post_id, 'spa_promo', 1);
-        // }
-        var_dump($_POST);
-        die();
-    }
-}
-
-
 // HOOK
 add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
-add_action('add_meta_boxes', 'spa_add_custom_box');
-add_action('save_post', 'spa_save_promo');
-
 
 // FILTRE
 add_filter('bloginfo', 'spa_bloginfo');
