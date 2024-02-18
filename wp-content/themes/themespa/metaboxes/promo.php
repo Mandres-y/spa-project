@@ -39,8 +39,6 @@ class PromoMetaBox
             } else {
                 update_post_meta($post, self::META_KEY, 1);
             }
-            // var_dump($_POST);
-            // die();
         }
     }
 }
