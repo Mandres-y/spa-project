@@ -36,9 +36,17 @@ if (!empty($_POST)) {
             if(is_wp_error($user)){
                 $error = $user->get_error_message();
             }else{
-                $msg = 'Vous êtes maintenant inscrit';
-                $headers = 'From: '.get_option('admin_email')."\r\n" ;
-                wp_mail($d['user_email'], 'Inscription réussie', $msg, $headers);
+
+                // Génération d'un jeton unique pour la confirmation
+                $confiramtion_token = md5(uniqid());
+                // Contruire le lien de confirmation
+                $confirmation_link = site_url('/confirmation-page?token='.$confiramtion_token);
+                //Message html avec le lien de confirmation
+
+                $msg_html = 'Merci pour votre inscription. Cliquez sur le lien suivant pour confirmez votre compte :<a href="'.$confirmation_link.'">Confirmer votre compte</a>';
+                $headers [] = 'Content-type: text/html; charset=UTF-8';
+                // $headers = 'From: '.get_option('admin_email')."\r\n" ;
+                wp_mail($d['user_email'], 'Inscription réussie', $msg_html, $headers);
                 $d = array();
                 wp_signon($_POST);
                 header('location:index.php');

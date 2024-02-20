@@ -8,12 +8,12 @@ if (!empty($_POST)) {
   if (is_wp_error($user)) {
     $error = $user->get_error_message();
   } else {
-    header('location:profil');
+    header('location:index.php');
   }
 } else {
   $user = wp_get_current_user();
   if ($user->ID != 0) {
-    header('location:profil');
+    header('location:index.php');
   }
 }
 
