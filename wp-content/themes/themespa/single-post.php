@@ -24,6 +24,7 @@
                     <p class="tarif">
                         <b> Tarif :</b>À partir de 50 € pour 60 minutes.
                     </p>
+                    <button class="addToChart" data-article-id="<?php the_ID(); ?>">Ajouter au panier</button>
                 </div>
             </div>
             <?php
