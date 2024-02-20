@@ -26,6 +26,8 @@
                         <div class="view-more">
                             <a href="<?php the_permalink() ?>">Voir plus</a>
                         </div>
+                        <a href="#" name="addToChart" class="btn btn-success">Ajouter</a>
+
                     </div>
                 <?php endwhile ?>
             </div>
