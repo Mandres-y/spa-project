@@ -3,20 +3,20 @@
     <article>
         <section>
             <div class="services">
-                <h2 class="s_title"> Nos Services </h2>
-                <p class="s_text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Soluta, cupiditate!</p>
+                <h2 class="s_title"> <?php single_post_title()?> </h2>
+                <p class="s_text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum modi voluptatibus aliquam.</p>
             </div>
             <div class="parent_card">
 
                 <?php while (have_posts()):
                     the_post() ?>
-                    <div class="card">
+                    <div class="cards">
                         <img src="<?php the_post_thumbnail_url() ?>">
-                        <div class="card-content">
-                            <div class="card-title">
+                        <div class="cards-content">
+                            <div class="cards-title">
                                 <?php the_title() ?>
                             </div>
-                            <div class="card-text">
+                            <div class="cards-text">
                                 <?php the_excerpt() ?>
                                 <p class="tarif">
                                     <b> Tarif :</b>À partir de 50 € pour 60 minutes.
@@ -32,13 +32,9 @@
         </section>
     </article>
 <?php else: ?>
-    <article>
-        <section>
         <div class="element">
-        <h1>Page intouvable</h1>
+        <h1>Aucune recherche correspondante</h1>
     </div>
-        </section>
-    </article>
 <?php endif; ?>
 
 <?php get_footer() ?>

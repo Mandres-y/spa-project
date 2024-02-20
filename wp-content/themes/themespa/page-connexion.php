@@ -1,0 +1,60 @@
+<?php
+/*
+Template Name : Connexion
+*/
+$error = false;
+if (!empty($_POST)) {
+  $user = wp_signon($_POST);
+  if (is_wp_error($user)) {
+    $error = $user->get_error_message();
+  } else {
+    header('location:profil');
+  }
+} else {
+  $user = wp_get_current_user();
+  if ($user->ID != 0) {
+    header('location:profil');
+  }
+}
+
+
+?>
+<?php wp_head(); ?>
+
+<h1 class="text-center my-5">Page de connexion</h1>
+
+<?php if ($error) : ?>
+
+  <div class="error">
+    <?= $error ;?>
+  </div>
+
+<?php endif ?>
+
+<div class="container col-6 ">
+  <div class="card col-12">
+    <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
+      <div class="form-group mt-5">
+        <label for="user_login">Votre Pseudo:</label>
+        <input type="user_login" class="form-control" id="user_login" name="user_login">
+      </div>
+      <div class="form-group mt-3">
+        <label for="pwd">Mots de passe:</label>
+        <input type="password" class="form-control" id="user_password" name="user_password">
+      </div>
+      <div class="form-group form-check mt-3">
+        <label class="form-check-label">
+          <input class="form-check-input" type="checkbox"> Remember me
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 mb-5">Submit</button>
+    </form>
+
+  </div>
+</div>
+
+
+
+<?php wp_footer();
+die();
+?>

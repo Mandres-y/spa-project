@@ -1,0 +1,120 @@
+<?php
+/*
+Template Name : Inscription
+*/
+$error = false;
+$error5 = false;
+$error1 = false;
+$error2 = false;
+$error3 = false;
+$error4 = false;
+if (!empty($_POST)) {
+    $d = $_POST;
+    if ($d['user_pass'] != $d['user_pass2']) {
+        $error5 = '<p class="text-danger">Les 2 mots de passe ne correspondent pas</p>';
+    } else {
+        if (empty($d['user_login'])) {
+            $error1 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+        }
+        if (empty($d['user_pass'])) {
+            $error3 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+        }
+        if (empty($d['user_pass2'])) {
+            $error4 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+        }
+        if (!is_email($d['user_email'])) {
+            $error2 = '<p class="text-danger">Email invalide</p>';
+        } else {
+
+           $user =  wp_insert_user(array(
+                'user_login' => $d['user_login'],
+                'user_pass' => $d['user_pass'],
+                'user_email' => $d['user_email'],
+                'user_registered' => date('Y-m-d H:i:s')
+
+            ));
+            if(is_wp_error($user)){
+                $error = $user->get_error_message();
+            }else{
+                $msg = 'Vous êtes maintenant inscrit';
+                $headers = 'From: '.get_option('admin_email')."\r\n" ;
+                wp_mail($d['user_email'], 'Inscription réussie', $msg, $headers);
+                $d = array();
+                wp_signon($_POST);
+                header('location:index.php');
+            }
+        }
+    }
+}
+?>
+<?php wp_head(); ?>
+
+<h1 class="text-center my-2">Page d'Inscription</h1>
+
+<?php if ($error) : ?>
+
+<div class="error text-center">
+    <?= $error; ?>
+</div>
+
+<?php endif ?>
+
+<div class="container col-6 ">
+    <div class="card col-12">
+        <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
+            <div class="form-group mt-5">
+                <div class="form-group mt-3">
+                    <label for="user_login">Votre Pseudo:</label>
+                    <input type="user_login" class="form-control" id="user_login" name="user_login" value="<?= isset($d['user_login']) ? $d['user_login'] : '' ?>">
+                    <?php if ($error1) : ?>
+                        <div class="error">
+                            <?= $error1; ?>
+                        </div>
+                    <?php endif ?>
+                </div>
+                <label for="user_email">Votre email:</label>
+                <input type="user_email" class="form-control" id="user_email" name="user_email" value="<?= isset($d['user_email']) ? $d['user_email'] : '' ?>">
+                <?php if ($error2) : ?>
+                    <div class="error">
+                        <?= $error2; ?>
+                    </div>
+                <?php endif ?>
+            </div>
+            <div class="form-group mt-3">
+                <label for="password">Mots de passe:</label>
+                <input type="password" class="form-control" id="user_pass" name="user_pass">
+                <?php if ($error3) : ?>
+                    <div class="error">
+                        <?= $error3; ?>
+                    </div>
+                <?php endif ?>
+            </div>
+            <div class="form-group mt-3">
+                <label for="password">Confirmez votre mots de passe:</label>
+                <input type="password" class="form-control" id="user_pass2" name="user_pass2">
+
+                <?php if ($error4) : ?>
+                    <div class="error">
+                        <?= $error4; ?>
+                    </div>
+                <?php endif ?>
+                <?php if ($error5) : ?>
+
+                    <div class="error">
+                        <?= $error5; ?>
+                    </div>
+
+                <?php endif ?>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 mb-5">Submit</button>
+        </form>
+
+    </div>
+</div>
+
+
+
+<?php wp_footer();
+die();
+?>

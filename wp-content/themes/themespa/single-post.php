@@ -16,10 +16,10 @@
             <div class="parent_card">
 
                 <img src="<?php the_post_thumbnail_url('') ?>" alt="">
-                <div class="card-title">
+                <div class="cards-title">
                     <?php the_title() ?>
                 </div>
-                <div class="card-text">
+                <div class="cards-text">
                     <?php the_content() ?>
                     <p class="tarif">
                         <b> Tarif :</b>À partir de 50 € pour 60 minutes.

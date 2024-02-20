@@ -18,8 +18,14 @@
           </h1>
         </div>
         <div class="register-button">
-          <a href="#" class="original-button">S'inscrire</a>
-          <a href="#" class="original-button">Se connecter</a>
+          <?php $user = wp_get_current_user();?>
+          <?php if($user->ID == 0) : ?>
+          <a  class="original-button" href="<?= bloginfo('url');?>/connexion">Se connecter</a>
+          <a  class="original-button" href="<?= bloginfo('url');?>/inscription">S'inscrire</a>
+          <?php else:?>
+            Salutation <?= $user->user_login; ?>
+          <a href="<?= bloginfo('url');?>/deconnexion" class="btn btn-danger">Deconnexion</a>
+          <?php endif?>
         </div>
       </div>
     </section>

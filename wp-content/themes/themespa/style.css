@@ -230,7 +230,7 @@ article {
   align-items: center;
 }
 
-.card {
+.cards {
   width: 30%;
   height: 500px;
   background-color: #e9e2baad;
@@ -242,27 +242,27 @@ article {
   transition: 0.3s ease-in-out;
 }
 
-.card:hover {
+.cards:hover {
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
 }
 
-.card img {
+.cards img {
   width: 100%;
   height: 150px;
   object-fit: cover;
 }
 
-.card-content {
+.cards-content {
   padding: 20px;
 }
 
-.card-title {
+.cards-title {
   font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 10px;
 }
 
-.card-text {
+.cards-text {
   font-size: 1rem;
   color: #666;
   margin-bottom: 15px;
@@ -783,3 +783,18 @@ color: #878787;
   text-transform: uppercase;
   color: #fff;
 }
+
+/* Login page
+
+.login-card {
+  width: 80%;
+  height: auto;
+  background-color: #9fadadad;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.3s ease-in-out;
+  margin-top: 100px;
+  margin-left: 10%;
+  margin-bottom: 20px;
+} */
