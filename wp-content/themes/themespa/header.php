@@ -18,14 +18,17 @@
           </h1>
         </div>
         <div class="register-button">
-          <?php $user = wp_get_current_user();?>
-          <?php if($user->ID == 0) : ?>
-          <a  class="original-button" href="<?= bloginfo('url');?>/connexion">Se connecter</a>
-          <a  class="original-button" href="<?= bloginfo('url');?>/inscription">S'inscrire</a>
-          <?php else:?>
-            Salutation <?= $user->user_login; ?>
-          <a href="<?= bloginfo('url');?>/deconnexion" class="btn btn-danger">Deconnexion</a>
-          <?php endif?>
+          <?php $user = wp_get_current_user(); ?>
+          <?php if ($user->ID == 0) : ?>
+            <a class="original-button" href="<?= bloginfo('url'); ?>/connexion">Se connecter</a>
+            <a class="original-button" href="<?= bloginfo('url'); ?>/inscription">S'inscrire</a>
+          <?php else : ?>
+            <div class="hello">
+              Salutation <?= $user->user_login; ?>
+            </div>
+            <a href="<?= bloginfo('url'); ?>/profil" class="btn btn-success"><i class="fas fa-user-edit user"></i> Mon pofil</a>
+            <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger">Deconnexion</a>
+          <?php endif ?>
         </div>
       </div>
     </section>
@@ -49,7 +52,7 @@
           'menu_class' => 'lists'
         ]);
         ?>
-          <?= get_search_form() ?>
+        <?= get_search_form() ?>
       </div>
     </nav>
   </section>

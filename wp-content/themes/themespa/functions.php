@@ -19,7 +19,7 @@ function spa_register_styles()
 
     wp_enqueue_style('style', get_template_directory_uri() . '/style.css', ['bootstrap-css'], false, 'all');
 
-    wp_enqueue_style('icon-css', get_template_directory_uri() . '/public/css/all.css', ['style'], false, 'all');
+    wp_enqueue_style('icon-css', get_template_directory_uri() . '/public/css/all.css', [], false, 'all');
 
     // JSS
     wp_deregister_script('jquery');
@@ -27,6 +27,8 @@ function spa_register_styles()
     wp_enqueue_script('jquery', get_template_directory_uri() . '/public/js/jquery.js', [], '3.7.0', true);
     wp_enqueue_script('bootstrap-js', get_template_directory_uri() . '/public/js/bootstrap.js', ['jquery'], false, true);
     wp_enqueue_script('index-js', get_template_directory_uri() . '/public/js/index.js', ['jquery'], false, true);
+    wp_enqueue_script('icon-js', get_template_directory_uri() . '/public/js/all.js', [], false, true);
+
 }
 function spa_bloginfo($show)
 {

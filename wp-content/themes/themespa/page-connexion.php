@@ -25,7 +25,7 @@ if (!empty($_POST)) {
 
 <?php if ($error) : ?>
 
-  <div class="error">
+  <div class="error text-danger text-center">
     <?= $error ;?>
   </div>
 
