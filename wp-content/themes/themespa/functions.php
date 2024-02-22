@@ -71,10 +71,10 @@ function traiter_formulaire_contact() {
     if (isset($_POST['submit_formulaire_contact'])) {
         $email_admin = get_option('admin_email'); // Récupérer l'e-mail de l'administrateur
 
-        $sujet = 'Sujet: ' . sanitize_text_field($_POST['subject']);
-        $message = 'Nom: ' . sanitize_text_field($_POST['nom']) . "\n";
-        $message .= 'E-mail: ' . sanitize_email($_POST['email']) . "\n";
-        $message .= 'Message: ' . esc_textarea($_POST['message']);
+        $sujet = 'Sujet: ' . sanitize_text_field($_POST['subject']) . '</br>';
+        $message = 'Nom: ' . sanitize_text_field($_POST['nom']) . "\n" . '</br>';
+        $message .= 'E-mail: ' . sanitize_email($_POST['email']) . "\n" . '</br>';
+        $message .= 'Message: ' . esc_textarea($_POST['message']) . '</br>';
 
         $headers = array('Content-Type: text/html; charset=UTF-8');
 
