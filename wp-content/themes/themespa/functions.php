@@ -12,6 +12,19 @@ function spa_supports()
 }
 
 
+function spa_custom_post_type()
+{
+    register_post_type('article' , [
+        'label' => 'Actualités' ,
+        'menu_position' => 3 ,
+        'menu_icon' => 'dashicons-building' ,
+        'supports' => ['title' , 'editor' , 'thumbnail' , 'excerpt'] ,
+        'has_archive' => true , 
+        'show_in_rest' => true , 
+        'public' => true ,
+    ]) ;
+    }
+
 
 function spa_register_styles()
 {
@@ -91,6 +104,7 @@ add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
 add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
+add_action('init' , 'spa_custom_post_type') ;
 
 // FILTRE
 add_filter('bloginfo', 'spa_bloginfo');
@@ -157,4 +171,31 @@ function site_router(){
         die();
     }
     
+}
+
+function spa_pagination()
+{
+    $pages = paginate_links(['type' => 'array']);
+
+    if ($pages === null) {
+        return;
+    }
+
+echo '<ul class= "pagination">';
+
+foreach ($pages as $page) {
+    $active = strpos($page, 'current');
+
+    $class = "page-item";
+
+    if ($active) {
+        $class .= 'active';
+
+
+        echo '<li class=" ' . $class .  '">';
+        echo str_replace('page-numbers', 'page-link', $page);
+        echo "</li>";
+    }
+    echo '</ul>';
+}
 }

@@ -289,9 +289,8 @@ article {
 
 /* Offres */
 .offres {
-  height: 1200px;
+  height: auto;
   width: 100%;
-  background-color: #d2bd96;
 }
 
 .title-section {
