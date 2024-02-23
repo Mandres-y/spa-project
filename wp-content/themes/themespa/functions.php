@@ -96,8 +96,6 @@ function traiter_formulaire_contact() {
     }
 }
 
-// Hook pour traiter le formulaire lorsqu'il est soumis
-add_action('init', 'traiter_formulaire_contact');
 
 
 
@@ -107,6 +105,8 @@ add_action('wp_enqueue_scripts', 'spa_register_styles');
 add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('init' , 'spa_custom_post_type') ;
+// Hook pour traiter le formulaire lorsqu'il est soumis
+add_action('init', 'traiter_formulaire_contact');
 
 // FILTRE
 add_filter('bloginfo', 'spa_bloginfo');
