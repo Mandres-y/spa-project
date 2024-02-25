@@ -19,7 +19,7 @@
                             <div class="cards-text">
                                 <?php the_excerpt() ?>
                                 <p class="tarif">
-                                    <b> Tarif :</b>À partir de 50 € pour 60 minutes.
+                                    <b> Tarif :</b><?= show_meta_price() ?>
                                 </p>
                             </div>
                         </div>
