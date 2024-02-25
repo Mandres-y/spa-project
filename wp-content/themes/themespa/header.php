@@ -17,6 +17,9 @@
             <?php bloginfo('name') ?>
           </h1>
         </div>
+        <div class="translate">
+          <?= do_shortcode('[gtranslate]') ?>
+        </div>
         <div class="register-button">
           <?php $user = wp_get_current_user(); ?>
           <?php if ($user->ID == 0) : ?>
@@ -26,7 +29,7 @@
             <div class="hello">
               Salutation <?= $user->user_login; ?>
             </div>
-            <a href="<?= bloginfo('url'); ?>/profil" class="btn btn-success"><i class="fas fa-user-edit user"></i> Mon pofil</a>
+            <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success"><i class="fas fa-user-edit user"></i> Mon pofil</a>
             <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger">Deconnexion</a>
           <?php endif ?>
         </div>

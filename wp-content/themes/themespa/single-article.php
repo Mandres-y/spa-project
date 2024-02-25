@@ -2,10 +2,10 @@
 <?php
 if (have_posts()) : the_post();
 ?>
-<div class="container">
+    <div class="container">
 
-    <div id="articles">
-        <div class="row">
+        <div id="articles">
+            <div class="row">
                 <div class="col-md-8 my-3">
                     <h4 class="card-title mt-2"><?php the_title() ?></h4>
                     <img class="card-img-top" src="<?php the_post_thumbnail_url() ?>" alt="Card image">
@@ -22,41 +22,41 @@ if (have_posts()) : the_post();
                         </div>
                     </div>
                 </div>
-            <div class="col-md-4 my-3">
-                <h2>Actualités récent</h2>
+                <div class="col-md-4 my-3">
+                    <h2>Actualités récent</h2>
 
-                <?php
-                $query = new WP_Query([
-                    'post_type' => 'article',
-                    'posts_per_page' => 2,
-                    'post__not_in' => [get_the_ID()]
-                ]);
-                ?>
-                <?php if ($query->have_posts()) : ?>
-                    <div class="posts">
-                        <?php while ($query->have_posts()) : $query->the_post(); ?>
-                            <div class="row card my-3">
-                                <div class="col-3">
-                                    <div class="images mt-2" style="width: 80px ;">
-                                        <img style="width: 100%; height: auto;" src="<?php the_post_thumbnail_url() ?>" alt="">
+                    <?php
+                    $query = new WP_Query([
+                        'post_type' => 'article',
+                        'posts_per_page' => 2,
+                        'post__not_in' => [get_the_ID()]
+                    ]);
+                    ?>
+                    <?php if ($query->have_posts()) : ?>
+                        <div class="posts">
+                            <?php while ($query->have_posts()) : $query->the_post(); ?>
+                                <div class="row card my-3">
+                                    <div class="col-3">
+                                        <div class="images mt-2" style="width: 80px ;">
+                                            <img style="width: 100%; height: auto;" src="<?php the_post_thumbnail_url() ?>" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="col-9">
+                                        <h5><?php the_title() ?></h5>
+                                        <div class="content small"><?php the_excerpt() ?></div>
+                                        <div class="link mb-3">
+                                            <a href="<?php the_permalink() ?>" class="btn btn-success small">Lire la suite...</a>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-9">
-                                    <h5><?php the_title() ?></h5>
-                                    <div class="content small"><?php the_excerpt() ?></div>
-                                    <div class="link mb-3">
-                                        <a href="<?php the_permalink() ?>" class="btn btn-success small">Lire la suite...</a>
-                                    </div>
-                                </div>
-                            </div>
-                        <?php endwhile; ?>
-                    </div>
+                            <?php endwhile; ?>
+                        </div>
 
-                <?php else : ?>
-                    <p>Pas d'article</p>
-                        
-</div>
-                <?php endif ?>
+                </div>
+            <?php else : ?>
+                <p>Pas d'article</p>
+
+            <?php endif ?>
             </div>
         </div>
     </div>

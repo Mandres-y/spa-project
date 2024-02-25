@@ -17,7 +17,7 @@ function spa_custom_post_type()
     register_post_type('article' , [
         'label' => 'Actualités' ,
         'menu_position' => 3 ,
-        'menu_icon' => 'dashicons-building' ,
+        'menu_icon' => 'dashicons-text-page' ,
         'supports' => ['title' , 'editor' , 'thumbnail' , 'excerpt'] ,
         'has_archive' => true , 
         'show_in_rest' => true , 
@@ -160,9 +160,6 @@ function site_router(){
     
     if(count($url) == 1 && $url[0] == 'connexion'){
         require 'page-connexion.php';
-        die();
-    }else if(count($url) == 1 && $url[0] == 'profil'){
-        require 'page-profil.php';
         die();
     }else if(count($url) == 1 && $url[0] == 'deconnexion'){
         wp_logout();

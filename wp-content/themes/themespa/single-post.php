@@ -25,8 +25,6 @@
         }
         ?>
     </div>
-
-
 <?php else : ?>
     <div class="element">
         <h1>Page intouvable</h1>

@@ -1,5 +1,5 @@
-<?php get_header() ?>
-<?php if (have_posts()): ?>
+<?php get_header(); ?>
+<?php if (have_posts()) : ?>
 
     <header>
         <div class="contenu">
@@ -8,17 +8,15 @@
                     Booking & <i>SPA</i>.
                 </h2>
                 <p>
-                    <?php the_content() ?>
+                    <?php the_content(); ?>
                 </p>
                 <button class="booking">RESERVER ></button>
-
             </div>
         </div>
     </header>
 
     <article>
         <section>
-
             <div class="temoignage">
                 <section>
                     <div class="contenu">
@@ -26,7 +24,6 @@
                     </div>
 
                     <div id="demo" class="carousel slide" data-ride="carousel">
-
                         <!-- Indicators -->
                         <ul class="carousel-indicators">
                             <li data-target="#demo" data-slide-to="0" class="active"></li>
@@ -34,29 +31,41 @@
                             <li data-target="#demo" data-slide-to="2"></li>
                         </ul>
                         <div class="carousel-inner">
-                            <?php while (have_posts()):
-                                the_post() ?>
 
-                                <div class="carousel-item active">
-                                    <figure class="snip1390">
-                                        <img src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/331810/profile-sample3.jpg"
-                                            alt="profile-sample3" class="profile" />
-                                        <figcaption>
-                                            <h2>Eleanor Crisp</h2>
-                                            <h4>UX Design</h4>
-                                            <blockquote>Dad buried in landslide! Jubilant throngs fill streets! Stunned father
-                                                inconsolable -
-                                                demands
-                                                recount!</blockquote>
-                                        </figcaption>
-                                    </figure>
-                                </div>
+                            <?php
+                            // Récupérer tous les commentaires
+                            $comments = get_comments();
 
-                            <?php endwhile ?>
+                            // Vérifier s'il y a des commentaires
+                            if ($comments) {
+                                // Boucle à travers chaque commentaire
+                                foreach ($comments as $comment) : setup_postdata($comment);
+                                    // Obtenez le texte du commentaire
+                                    $comment_text = get_comment_text($comment);
+                                    ?>
+                                    <div class="carousel-item active">
+                                        <figure class="snip1390">
+                                            <img src="<?php echo get_avatar_url($comment->comment_author_email); ?>" alt="profile-sample3" class="profile" />
+                                            <figcaption>
+                                                <h2><?php echo $comment->comment_author; ?></h2>
+                                                <blockquote>
+                                                    <?php echo '<p>' . $comment_text . '</p>'; ?>
+                                                </blockquote>
+                                            </figcaption>
+                                        </figure>
+                                    </div>
+                                <?php endforeach;
+                            } else {
+                                // Aucun commentaire trouvé.
+                                echo '<p>Aucun commentaire trouvé.</p>';
+                            }
+                            ?>
                         </div>
-
+                    </div>
                 </section>
+            </div>
+        </section>
     </article>
 
-<?php endif ?>
-<?php get_footer() ?>
+<?php endif; ?>
+<?php get_footer(); ?>
