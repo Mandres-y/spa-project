@@ -1,6 +1,7 @@
 <?php get_header() ?>
 <?php if (have_posts()) : ?>
-
+    
+    <div class="container">
     <?php if (get_post_meta(get_the_ID(), PromoMetaBox::META_KEY, true) === '1') : ?>
         <div class="alert alert-info">
 
@@ -9,7 +10,7 @@
         </div>
 
     <?php endif ?>
-    <div class="container">
+    <?= show_meta_price() ?>
         <?php if (have_posts()) : while (have_posts()) : the_post(); ?>
                 <h1 class="text-center my-3"><?php the_title() ?></h1>
                 <p>

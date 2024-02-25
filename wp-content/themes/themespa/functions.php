@@ -1,6 +1,8 @@
 <?php
 
 require_once('metaboxes/promo.php');
+require_once('metaboxes/Price.php');
+PrixMetaBox::register();
 PromoMetaBox::register();
 
 function spa_supports()
@@ -34,6 +36,8 @@ function spa_register_styles()
     wp_enqueue_style('style', get_template_directory_uri() . '/style.css', ['bootstrap-css'], false, 'all');
 
     wp_enqueue_style('icon-css', get_template_directory_uri() . '/public/css/all.css', [], false, 'all');
+    
+    wp_enqueue_style('responsive-css', get_template_directory_uri() . '/public/css/responsive.css', [], false, 'all');
 
     // JSS
     wp_deregister_script('jquery');
@@ -200,4 +204,16 @@ foreach ($pages as $page) {
     }
     echo '</ul>';
 }
+}
+
+
+// affichage prix d'article
+function show_meta_price() {
+    $prix_value = get_post_meta(get_the_ID(), PrixMetaBox::PRIX_META_KEY, true);
+
+    if (!empty($prix_value)) {
+        // echo '<div>';
+        echo ' ' . esc_html($prix_value) . ' € /h';
+        // echo '</div>';
+    }
 }
