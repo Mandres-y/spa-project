@@ -1,6 +1,8 @@
 <?php
 
 require_once('metaboxes/promo.php');
+require_once('metaboxes/Price.php');
+PrixMetaBox::register();
 PromoMetaBox::register();
 
 function spa_supports()
@@ -9,6 +11,7 @@ function spa_supports()
     add_theme_support("menus");
     add_theme_support('post-thumbnails');
     register_nav_menu('header', 'En tête');
+    register_nav_menu('footer', 'Pieds de ');
 }
 
 
@@ -17,7 +20,7 @@ function spa_custom_post_type()
     register_post_type('article' , [
         'label' => 'Actualités' ,
         'menu_position' => 3 ,
-        'menu_icon' => 'dashicons-text-page' ,
+        'menu_icon' => 'dashicons-building' ,
         'supports' => ['title' , 'editor' , 'thumbnail' , 'excerpt'] ,
         'has_archive' => true , 
         'show_in_rest' => true , 
@@ -34,6 +37,8 @@ function spa_register_styles()
     wp_enqueue_style('style', get_template_directory_uri() . '/style.css', ['bootstrap-css'], false, 'all');
 
     wp_enqueue_style('icon-css', get_template_directory_uri() . '/public/css/all.css', [], false, 'all');
+    
+    wp_enqueue_style('responsive-css', get_template_directory_uri() . '/public/css/responsive.css', [], false, 'all');
 
     // JSS
     wp_deregister_script('jquery');
@@ -96,8 +101,6 @@ function traiter_formulaire_contact() {
     }
 }
 
-// Hook pour traiter le formulaire lorsqu'il est soumis
-add_action('init', 'traiter_formulaire_contact');
 
 
 
@@ -107,6 +110,8 @@ add_action('wp_enqueue_scripts', 'spa_register_styles');
 add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('init' , 'spa_custom_post_type') ;
+// Hook pour traiter le formulaire lorsqu'il est soumis
+add_action('init', 'traiter_formulaire_contact');
 
 // FILTRE
 add_filter('bloginfo', 'spa_bloginfo');
@@ -161,6 +166,9 @@ function site_router(){
     if(count($url) == 1 && $url[0] == 'connexion'){
         require 'page-connexion.php';
         die();
+    }else if(count($url) == 1 && $url[0] == 'profil'){
+        require 'page-profil.php';
+        die();
     }else if(count($url) == 1 && $url[0] == 'deconnexion'){
         wp_logout();
         header('location:' . $root);
@@ -197,4 +205,16 @@ foreach ($pages as $page) {
     }
     echo '</ul>';
 }
+}
+
+
+// affichage prix d'article
+function show_meta_price() {
+    $prix_value = get_post_meta(get_the_ID(), PrixMetaBox::PRIX_META_KEY, true);
+
+    if (!empty($prix_value)) {
+        // echo '<div>';
+        echo ' ' . esc_html($prix_value) . ' € /h';
+        // echo '</div>';
+    }
 }
