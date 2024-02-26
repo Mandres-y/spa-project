@@ -2,11 +2,11 @@
 <?php
 if (have_posts()):
     ?>
-    <h2 class="text-center">Actualités : </h2>
+    <h2 class="text-center my-5">Actualités : </h2>
 
     <?php while (have_posts()):
         the_post(); ?>
-        <div class="offres">
+        <div class="offres mb-5">
             <section>
                 <div class="offre-parent">
                     <div class="offre-content">
@@ -27,7 +27,7 @@ if (have_posts()):
                                     <?php the_author() ?>
                                 </span>
                             </div>
-                            <a href="<?php the_permalink() ?>" class="btn btn-success">Lire la suite</a>
+                            <a href="<?php the_permalink() ?>" class="btn btn-success btn_readmore">Lire la suite</a>
 
                         </div>
                     </div>

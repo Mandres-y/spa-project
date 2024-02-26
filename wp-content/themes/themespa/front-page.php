@@ -17,9 +17,9 @@
 
     <article>
         <section>
-            <div class="temoignage">
+            <div class="temoignage pb-5">
                 <section>
-                    <div class="contenu">
+                    <div class="contenu mb-3">
                         <h2>Ce que nos clients disent</h2>
                     </div>
 

@@ -7,8 +7,8 @@
                     <div class="single-cta">
                         <i class="fas fa-map-marker-alt"></i>
                         <div class="cta-text">
-                            <h4>Find us</h4>
-                            <span>1010 Avenue, sw 54321, chandigarh</span>
+                            <h4>Notre Adresse</h4>
+                            <span>1010 Avenue, sy 87654, garchandi</span>
                         </div>
                     </div>
                 </div>
@@ -16,8 +16,8 @@
                     <div class="single-cta">
                         <i class="fas fa-phone"></i>
                         <div class="cta-text">
-                            <h4>Call us</h4>
-                            <span>9876543210 0</span>
+                            <h4>Nous appeler</h4>
+                            <span> +261 33 60 515 50</span>
                         </div>
                     </div>
                 </div>
@@ -25,8 +25,8 @@
                     <div class="single-cta">
                         <i class="far fa-envelope-open"></i>
                         <div class="cta-text">
-                            <h4>Mail us</h4>
-                            <span>mail@info.com</span>
+                            <h4>Notre email</h4>
+                            <span>grazafindramonjy@gmail.com</span>
                         </div>
                     </div>
                 </div>
@@ -37,7 +37,7 @@
                 <div class="col-xl-4 col-lg-4 mb-50">
                     <div class="footer-widget">
                         <div class="footer-logo">
-                            <a href="index.html"><img src="https://i.ibb.co/QDy827D/ak-logo.png" class="img-fluid" alt="logo"></a>
+                            <a href="index.html"><img src="image/pngegg.png" class="img-fluid" alt="logo"></a>
                         </div>
                         <div class="footer-text">
                             <p>Lorem ipsum dolor sit amet, consec tetur adipisicing elit, sed do eiusmod tempor incididuntut consec tetur adipisicing

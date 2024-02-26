@@ -1,6 +1,6 @@
 <?php get_header() ?>
 <?php if (have_posts()): ?>
-    <article>
+    <article class="pb-5">
         <section>
             <div class="services">
                 <h2 class="s_title"> <?php single_post_title()?> </h2>
@@ -19,14 +19,13 @@
                             <div class="cards-text">
                                 <?php the_excerpt() ?>
                                 <p class="tarif">
-                                    <b> Tarif :</b><?= show_meta_price() ?>
+                                    <b> Tarif :</b> À partir de<?= show_meta_price() ?>
                                 </p>
                             </div>
                         </div>
                         <div class="view-more">
-                            <a href="<?php the_permalink() ?>">Voir plus</a>
+                            <a href="<?php the_permalink() ?>" class=" btn btn_readmore">Voir plus</a>
                         </div>
-                        <a href="#" name="addToChart" class="btn btn-success">Ajouter</a>
 
                     </div>
                 <?php endwhile ?>

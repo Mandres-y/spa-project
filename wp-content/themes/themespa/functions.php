@@ -20,7 +20,7 @@ function spa_custom_post_type()
     register_post_type('article' , [
         'label' => 'Actualités' ,
         'menu_position' => 3 ,
-        'menu_icon' => 'dashicons-building' ,
+        'menu_icon' => 'dashicons-text-page' ,
         'supports' => ['title' , 'editor' , 'thumbnail' , 'excerpt'] ,
         'has_archive' => true , 
         'show_in_rest' => true , 

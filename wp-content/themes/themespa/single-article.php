@@ -45,7 +45,7 @@ if (have_posts()) : the_post();
                                         <h5><?php the_title() ?></h5>
                                         <div class="content small"><?php the_excerpt() ?></div>
                                         <div class="link mb-3">
-                                            <a href="<?php the_permalink() ?>" class="btn btn-success small">Lire la suite...</a>
+                                            <a href="<?php the_permalink() ?>" class="btn btn-success small btn_readmore">Lire la suite...</a>
                                         </div>
                                     </div>
                                 </div>

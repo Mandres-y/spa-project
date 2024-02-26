@@ -23,8 +23,7 @@
             <?php endwhile;
         endif; ?>
         <div class="alert alert-warning text-center">
-            <b>Tarif: </b>
-            <?= show_meta_price() ?>
+        <b> Tarif :</b> À partir de<?= show_meta_price() ?>
         </div>
         <?php
         if (comments_open() || get_comments_number()) {
