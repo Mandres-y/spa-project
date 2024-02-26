@@ -11,7 +11,7 @@ function spa_supports()
     add_theme_support("menus");
     add_theme_support('post-thumbnails');
     register_nav_menu('header', 'En tête');
-    register_nav_menu('footer', 'Pieds de ');
+    register_nav_menu('footer', 'Pieds de page');
 }
 
 

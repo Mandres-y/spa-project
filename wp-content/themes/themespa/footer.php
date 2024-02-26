@@ -26,7 +26,7 @@
                         <i class="far fa-envelope-open"></i>
                         <div class="cta-text">
                             <h4>Notre email</h4>
-                            <span>grazafindramonjy@gmail.com</span>
+                            <span><?= get_option('admin_email')?></span>
                         </div>
                     </div>
                 </div>
@@ -51,10 +51,10 @@
                         <div class="footer-widget-heading">
                             <h3>Useful Links</h3>
                         </div>
-                        <ul>
+                        <!-- <ul>
                             <li><a href="#">Home</a></li>
                             <li><a href="#">about</a></li>
-                            <li><a href="#">services</a></li>
+                            <li><a href="#">services</a></li> -->
                             <!-- <li><a href="#">portfolio</a></li>
                             <li><a href="#">Contact</a></li>
                             <li><a href="#">About us</a></li>
@@ -62,15 +62,20 @@
                             <li><a href="#">Expert Team</a></li>
                             <li><a href="#">Contact us</a></li>
                             <li><a href="#">Latest News</a></li> -->
-                        </ul>
+                        <!-- </ul> -->
+                        <?php wp_nav_menu([
+                            'theme_location' => 'footer',
+                            'container' => 'ul',
+                            'depth' => 2
+                        ]) ?>
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-4 col-md-6 mb-50">
                 <div class="footer-social-icon">
                             <span>Follow us</span>
-                            <a href="#"><i class="fab fa-facebook-f facebook-bg"></i></a>
-                            <a href="#"><i class="fab fa-twitter twitter-bg"></i></a>
-                            <a href="#"><i class="fab fa-google-plus-g google-bg"></i></a>
+                            <a href="#"><i class="fab fa-facebook-square facebook-bg"></i></a>
+                            <a href="#"><i class="fab fa-twitter-square twitter-bg"></i></a>
+                            <a href="#"><i class="fab fa-google-plus-square google-bg"></i></a>
                         </div>
                 </div>
             </div>
