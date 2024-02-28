@@ -17,9 +17,14 @@
             <?php bloginfo('name') ?>
           </h1>
         </div>
+
+
+        <!-- option pour charsetnger de langue -->
         <div class="translate">
           <?= do_shortcode('[gtranslate]') ?>
         </div>
+
+        <!-- bouton pour naviguer à la page d'inscription , à la page de connexion , deconnexion, et edit profil -->
         <div class="register-button">
           <?php $user = wp_get_current_user(); ?>
           <?php if ($user->ID == 0) : ?>
@@ -38,6 +43,7 @@
   </div>
 
   <section>
+    <!-- barre de navigation -->
     <nav>
       <div class="navbar">
         <!-- <ul class="lists">
@@ -55,7 +61,17 @@
           'menu_class' => 'lists'
         ]);
         ?>
+        <!-- bouton pour afficher la barre de recherche -->
+        <div>
+          <button class="btn btn-success" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
+        </div>
+      </div>
+
+      <!-- barre de recherche -->
+      <div class="search-bar">
         <?= get_search_form() ?>
+        <div class="red ml-2" id="close-btn"><i class="fas fa-times"></i></div>
+
       </div>
     </nav>
   </section>
