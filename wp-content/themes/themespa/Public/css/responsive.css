@@ -1,3 +1,73 @@
 /*
 fichier qui gere la partie responsive du site
 */
+@media screen and (max-width: 1200px) {
+    section {
+        width: 1024px;
+    }
+    .contact {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+    .box-block {
+        background-color: #eae2b74b;
+        height: 50vh;
+        width: 50%;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.87);
+    }
+}
+@media screen and (max-width: 1200px) {
+    section {
+        width: 996px;
+    }
+}
+@media screen and (max-width: 996px) {
+    section {
+        width: 768px;
+    }
+    h1{
+        font-size: 28px;
+    }
+    /*
+    .gt_float_switcher .gt-selected {
+        position: relative;
+        z-index: 888;
+        background-color: beige;
+        text-transform: uppercase;
+        overflow: hidden;
+        height: 40px;
+        width: 60px;
+        font-size: 16px;
+        
+    } */
+}
+
+@media screen and (max-width: 789px) {
+    section{
+        width: 696px;
+    }
+    h1{
+        font-size: 18px;
+    }
+    .original-button {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 4px;
+        line-height: 1;
+        text-decoration: none;
+        color: #ffffff;
+        font-size: 18px;
+        border-radius: 0px;
+        width: 150px;
+        height: 30px;
+        font-weight: bold;
+        border: none;
+        transition: 0.3s;
+        box-shadow: 5px 5px 0px 0px #ddc88288;
+        background-color: #97724780;
+    }
+}
