@@ -38,12 +38,15 @@
 
                             // Vérifier s'il y a des commentaires
                             if ($comments) {
+                                // Initialiser un compteur pour suivre l'index du commentaire
+                                $comment_index = 0;
+
                                 // Boucle à travers chaque commentaire
                                 foreach ($comments as $comment) : setup_postdata($comment);
                                     // Obtenez le texte du commentaire
                                     $comment_text = get_comment_text($comment);
-                                    ?>
-                                    <div class="carousel-item active">
+                            ?>
+                                    <div class="carousel-item <?php echo ($comment_index === 0) ? 'active' : ''; ?>">
                                         <figure class="snip1390">
                                             <img src="<?php echo get_avatar_url($comment->comment_author_email); ?>" alt="profile-sample3" class="profile" />
                                             <figcaption>
@@ -54,12 +57,16 @@
                                             </figcaption>
                                         </figure>
                                     </div>
-                                <?php endforeach;
+                            <?php
+                                    // Incrémenter le compteur
+                                    $comment_index++;
+                                endforeach;
                             } else {
                                 // Aucun commentaire trouvé.
                                 echo '<p>Aucun commentaire trouvé.</p>';
                             }
                             ?>
+
                         </div>
                     </div>
                 </section>

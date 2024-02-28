@@ -781,12 +781,3 @@ ul {
 .translate {
   margin-left: 50px;
 }
-
-.gt_float_switcher {
-  position: relative;
-  z-index: 888;
-  background-color: beige;
-  cursor: pointer;
-  text-transform: uppercase;
-  overflow: hidden;
-}
