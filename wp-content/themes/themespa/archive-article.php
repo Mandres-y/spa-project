@@ -1,38 +1,39 @@
 <?php get_header() ?>
 <?php
-if (have_posts()):
-    ?>
+if (have_posts()) :
+?>
     <h2 class="text-center my-5">Actualités : </h2>
 
-    <?php while (have_posts()):
+    <?php while (have_posts()) :
         the_post(); ?>
-        <div class="offres mb-5">
-            <section>
-                <div class="offre-parent">
-                    <div class="offre-content">
-                        <img class="card-img-top" src="<?php the_post_thumbnail_url() ?>" alt="Card image">
-                        <div class="offre-title">
-                            <h3>
-                                <?php the_title() ?>
-                            </h3>
-                            <p class="offre-text">
-                                <?php the_excerpt() ?>
-                            </p>
-                            <div class="small">
-                                <span class="date">
-                                    <?= get_the_date('j M Y', get_the_ID()) ?>
-                                </span>
-                                par
-                                <span class="author">
-                                    <?php the_author() ?>
-                                </span>
-                            </div>
-                            <a href="<?php the_permalink() ?>" class="btn btn-success btn_readmore">Lire la suite</a>
-
-                        </div>
+        <section class="light">
+        <div class="container py-2">
+    
+            <div class="postcard light blue">
+                <a class="postcard__img_link" href="#">
+                    <img class="postcard__img" src="<?php the_post_thumbnail_url()?>" alt="Image Title" />
+                </a>    
+                <div class="postcard__text t-dark">
+                    <h1 class="postcard__title blue"><a href="#"><?php the_title()?></a></h1>
+                    <div class="postcard__subtitle small">
+                        <time datetime="2020-05-25 12:00:00">
+                            <i class="fas fa-calendar-alt mr-2"></i><?= get_the_date('j M Y', get_the_ID())?>
+                        </time>
                     </div>
+                    <div class="postcard__bar"></div>
+                    <div class="postcard__preview-txt"><?php the_excerpt()?></div>
+                    <ul class="postcard__tagbox">
+                        <li class="tag__item"><i class="fas fa-tag mr-2"></i><?php the_category()?></li>
+                        <li class="tag__item play blue">
+                            <a href="#"><i class="fas fa-user mr-2"></i><?php the_author()?></a>
+                        </li>
+                        <li class="tag__item"><a href="<?php the_permalink()?>">Lire la suite</a></li>
+                    </ul>
                 </div>
-            <?php endwhile; ?>
+            </div>
+        </div>
+    </section>
+    <?php endwhile; ?>
     </div>
     </div>
 
@@ -40,7 +41,7 @@ if (have_posts()):
         <?= spa_pagination() ?>
     </div>
     </div>
-<?php else: ?>
+<?php else : ?>
     <p>Pas d'article disponible...</p>
 <?php endif; ?>
 <?php get_footer() ?>
