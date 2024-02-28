@@ -57,33 +57,6 @@ function spa_bloginfo($show)
     return $show;
 }
 
-function add_to_chart_ajax() {
-    if (isset($_POST['article_id'])) {
-        $article_id = intval($_POST['article_id']);
-        $quantite = 1; // Vous pouvez ajuster la quantité au besoin
-
-        // Récupérer le panier actuel depuis les cookies
-        $panier = isset($_COOKIE['panier']) ? json_decode(stripslashes($_COOKIE['panier']), true) : array();
-
-        if (isset($panier[$article_id])) {
-            // Si l'article est déjà dans le panier, mise à jour de la quantité
-            $panier[$article_id]['quantite'] += $quantite;
-        } else {
-            // Sinon, ajouter l'article au panier
-            $panier[$article_id] = array('quantite' => $quantite);
-        }
-
-        // Mise à jour des cookies avec le nouveau panier
-        setcookie('panier', json_encode($panier), time() + 3600, '/'); // Expire dans 1 heure
-
-        // Retournez une réponse (peut être un message de succès ou d'erreur)
-        echo 'Article ajouté au panier avec succès !';
-
-        // Assurez-vous de terminer la requête Ajax
-        wp_die();
-    }
-}
-
 // Fonction pour traiter le formulaire de contact
 function traiter_formulaire_contact() {
     if (isset($_POST['submit_formulaire_contact'])) {
@@ -107,11 +80,13 @@ function traiter_formulaire_contact() {
 // HOOK
 add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
-add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
-add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
+// add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
+// add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
 add_action('init' , 'spa_custom_post_type') ;
 // Hook pour traiter le formulaire lorsqu'il est soumis
 add_action('init', 'traiter_formulaire_contact');
+
+
 
 // FILTRE
 add_filter('bloginfo', 'spa_bloginfo');
@@ -212,9 +187,7 @@ foreach ($pages as $page) {
 function show_meta_price() {
     $prix_value = get_post_meta(get_the_ID(), PrixMetaBox::PRIX_META_KEY, true);
 
-    if (!empty($prix_value)) {
-        // echo '<div>';
+    if (!empty($prix_value)) {      
         echo ' ' . esc_html($prix_value) . ' € /h';
-        // echo '</div>';
     }
 }

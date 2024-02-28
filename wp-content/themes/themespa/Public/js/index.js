@@ -1,21 +1,18 @@
-$(document).ready(() => {
+$(document).ready(function() {
 
-    // gestion boutton d'ajout au panier
-    $('.addToChart').on('click', function() {
-        const article_id = $(this).data('article-id')
+    // verification si la bouton pour afficher la barre de recherche est cliquer
+    $('#search-btn').on('click', function(){
+        
+        $('.search-bar').fadeIn(2000)
+        $('.search-bar').css({
+            'display': 'flex',
+            'align-items': 'center',
+            'justify-content': 'center'   
 
-        // AJAX pour ajouter l'article au pannier
-        $.ajax({
-            type: 'post',
-            url: ajax_object.ajax_url,
-            data: {action: 'add_article_to_chart',
-                    article_id: article_id},
-            success: (datas) => {
-                if(datas === 'add_to_chart_done') {
-                    alert('article ajouter!')
-                }
-            },
-            error: () => alert('error')
-        })
+        });
+
+    })
+    $('#close-btn').on('click', function(){
+       $('.search-bar').fadeOut(2000)
     })
 })

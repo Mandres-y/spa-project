@@ -20,9 +20,9 @@
     <div class="box-block">
         <h3 class="msg"> LEAVE A MESSAGE</h3>
 
-        <input type="text" placeholder="Name*" name='nom' required><br>
-        <input type="e-mail" placeholder="Email*" name='email' required><br>
-        <input type="text" placeholder="Subject*" name='subject' required><br>
+        <input class="input" type="text" placeholder="Name*" name='nom' required><br>
+        <input class="input" type="e-mail" placeholder="Email*" name='email' required><br>
+        <input class="input" type="text" placeholder="Subject*" name='subject' required><br>
         <textarea name="message" id="" cols="30" rows="10" placeholder="Message*" required></textarea>
         <button class="send" name='submit_formulaire_contact'>Envoyer</button>
     </div>        
@@ -31,14 +31,13 @@
 
 <div class="adr1">
     <div class="adress1">
-        <br> <b> PHONE </b><br> <br>
-        <p>+261 80 080 08</p> <br>
+        <b> PHONE </b>
+        <p>+261 80 080 08</p>
         <p>+261 80 080 08</p>
     </div>
     <div class="adress2">
-        <br> <b>WEB</b> <br> <br>
-        <p>MaiL: akondro@gmail.com</p> <br>
-        <p>Website: driblle.com/alysaed</p>
+        <b>WEB</b>
+        <p>MaiL: <?= get_option('admin_email') ?></p>
     </div>
 
 </div>
