@@ -32,12 +32,11 @@
 <div class="adr1">
     <div class="adress1">
         <b> PHONE </b>
-        <p>+261 80 080 08</p>
-        <p>+261 80 080 08</p>
+        <p><?= get_admin_number() ?></p>
     </div>
     <div class="adress2">
         <b>WEB</b>
-        <p>MaiL: <?= get_option('admin_email') ?></p>
+        <p>Email: <?= get_option('admin_email') ?></p>
     </div>
 
 </div>

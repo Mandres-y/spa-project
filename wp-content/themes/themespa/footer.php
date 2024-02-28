@@ -17,7 +17,7 @@
                         <i class="fas fa-phone"></i>
                         <div class="cta-text">
                             <h4>Nous appeler</h4>
-                            <span> +261 33 60 515 50</span>
+                            <span><?= get_admin_number() ?></span>
                         </div>
                     </div>
                 </div>

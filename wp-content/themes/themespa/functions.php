@@ -75,6 +75,41 @@ function traiter_formulaire_contact() {
 }
 
 
+// Ajouter le champ de numéro de téléphone dans la page de profil de l'administrateur
+function ajouter_champ_telephone($user_contact_methods) {
+    $user_contact_methods['telephone'] = 'Numéro de téléphone';
+    return $user_contact_methods;
+}
+add_filter('user_contactmethods', 'ajouter_champ_telephone');
+
+// Afficher la valeur du champ de numéro de téléphone dans la page de profil de l'administrateur
+function afficher_champ_telephone($user_contact) {
+    ?>
+    <tr>
+        <th><label for="telephone">Numéro de téléphone</label></th>
+        <td>
+            <input hidden type="tel" id="telephone" name="telephone" value="<?= esc_attr(get_user_meta($user_contact->ID, 'telephone', true)); ?>" class="regular-text" />
+        </td>
+    </tr>
+    <?php
+}
+add_action('show_user_profile', 'afficher_champ_telephone');
+add_action('edit_user_profile', 'afficher_champ_telephone');
+
+// Enregistrer la valeur du champ de numéro de téléphone lors de la mise à jour du profil
+function sauvegarder_champ_telephone($user_id) {
+    if (current_user_can('edit_user', $user_id)) {
+        update_user_meta($user_id, 'telephone', sanitize_text_field($_POST['telephone']));
+    }
+}
+add_action('personal_options_update', 'sauvegarder_champ_telephone');
+add_action('edit_user_profile_update', 'sauvegarder_champ_telephone');
+
+
+
+// fonction pour ajouter une adresse dans la partie edit profil
+
+
 
 
 // HOOK
@@ -191,3 +226,17 @@ function show_meta_price() {
         echo ' ' . esc_html($prix_value) . ' € /h';
     }
 }
+
+
+
+// Récupérer le numéro de téléphone de l'administrateur
+function get_admin_number() {
+    // Obtenez l'ID de l'administrateur
+    $admin_id = get_user_by('email', get_option('admin_email'))->ID;
+
+    // Obtenez le numéro de téléphone de l'administrateur
+    $telephone_admin = get_user_meta($admin_id, 'telephone', true);
+
+    return $telephone_admin;
+}
+
