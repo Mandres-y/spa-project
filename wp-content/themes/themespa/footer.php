@@ -73,9 +73,9 @@
                 <div class="col-xl-4 col-lg-4 col-md-6 mb-50">
                 <div class="footer-social-icon">
                             <span>Follow us</span>
-                            <a href="#"><i class="fab fa-facebook-square facebook-bg"></i></a>
-                            <a href="#"><i class="fab fa-twitter-square twitter-bg"></i></a>
-                            <a href="#"><i class="fab fa-google-plus-square google-bg"></i></a>
+                            <a href="https://facebook.com"><i class="fab fa-facebook-square facebook-bg"></i></a>
+                            <a href="https://twitter.com"><i class="fab fa-twitter-square twitter-bg"></i></a>
+                            <a href="https://www.google.fr/"><i class="fab fa-google-plus-square google-bg"></i></a>
                         </div>
                 </div>
             </div>
