@@ -8,7 +8,7 @@
                         <i class="fas fa-map-marker-alt"></i>
                         <div class="cta-text">
                             <h4>Notre Adresse</h4>
-                            <span>1010 Avenue, sy 87654, garchandi</span>
+                            <span><?= get_spa_location() ?></span>
                         </div>
                     </div>
                 </div>

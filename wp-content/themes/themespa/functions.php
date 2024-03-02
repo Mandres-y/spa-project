@@ -17,16 +17,16 @@ function spa_supports()
 
 function spa_custom_post_type()
 {
-    register_post_type('article' , [
-        'label' => 'Actualités' ,
-        'menu_position' => 3 ,
-        'menu_icon' => 'dashicons-text-page' ,
-        'supports' => ['title' , 'editor' , 'thumbnail' , 'excerpt'] ,
-        'has_archive' => true , 
-        'show_in_rest' => true , 
-        'public' => true ,
-    ]) ;
-    }
+    register_post_type('article', [
+        'label' => 'Actualités',
+        'menu_position' => 3,
+        'menu_icon' => 'dashicons-text-page',
+        'supports' => ['title', 'editor', 'thumbnail', 'excerpt'],
+        'has_archive' => true,
+        'show_in_rest' => true,
+        'public' => true,
+    ]);
+}
 
 
 function spa_register_styles()
@@ -37,7 +37,7 @@ function spa_register_styles()
     wp_enqueue_style('style', get_template_directory_uri() . '/style.css', ['bootstrap-css'], false, 'all');
 
     wp_enqueue_style('icon-css', get_template_directory_uri() . '/public/css/all.css', [], false, 'all');
-    
+
     wp_enqueue_style('responsive-css', get_template_directory_uri() . '/public/css/responsive.css', [], false, 'all');
 
     // JSS
@@ -58,7 +58,8 @@ function spa_bloginfo($show)
 }
 
 // Fonction pour traiter le formulaire de contact
-function traiter_formulaire_contact() {
+function traiter_formulaire_contact()
+{
     if (isset($_POST['submit_formulaire_contact'])) {
         $email_admin = get_option('admin_email'); // Récupérer l'e-mail de l'administrateur
 
@@ -76,28 +77,32 @@ function traiter_formulaire_contact() {
 
 
 // Ajouter le champ de numéro de téléphone dans la page de profil de l'administrateur
-function ajouter_champ_telephone($user_contact_methods) {
+function ajouter_champ_telephone($user_contact_methods)
+{
     $user_contact_methods['telephone'] = 'Numéro de téléphone';
     return $user_contact_methods;
 }
 add_filter('user_contactmethods', 'ajouter_champ_telephone');
 
 // Afficher la valeur du champ de numéro de téléphone dans la page de profil de l'administrateur
-function afficher_champ_telephone($user_contact) {
+function afficher_champ_telephone($user_contact)
+{
     ?>
     <tr>
         <th><label for="telephone">Numéro de téléphone</label></th>
         <td>
-            <input hidden type="tel" id="telephone" name="telephone" value="<?= esc_attr(get_user_meta($user_contact->ID, 'telephone', true)); ?>" class="regular-text" />
+            <input hidden type="tel" id="telephone" name="telephone"
+                value="<?= esc_attr(get_user_meta($user_contact->ID, 'telephone', true)); ?>" class="regular-text" />
         </td>
     </tr>
     <?php
 }
-add_action('show_user_profile', 'afficher_champ_telephone');
+// add_action('show_user_profile', 'afficher_champ_telephone');
 add_action('edit_user_profile', 'afficher_champ_telephone');
 
 // Enregistrer la valeur du champ de numéro de téléphone lors de la mise à jour du profil
-function sauvegarder_champ_telephone($user_id) {
+function sauvegarder_champ_telephone($user_id)
+{
     if (current_user_can('edit_user', $user_id)) {
         update_user_meta($user_id, 'telephone', sanitize_text_field($_POST['telephone']));
     }
@@ -108,7 +113,38 @@ add_action('edit_user_profile_update', 'sauvegarder_champ_telephone');
 
 
 // fonction pour ajouter une adresse dans la partie edit profil
+function add_location($user_contact_methods)
+{
+    $user_contact_methods['location'] = 'Localisation';
+    return $user_contact_methods;
+}
+add_filter('user_contactmethods', 'add_location');
 
+// Affichage du champs pour ajouter l'adresse
+function show_location_field($user_contact)
+{
+    ?>
+    <tr>
+        <th><label for="location">location</label></th>
+        <td>
+            <input type="text" id="location" name="location"
+                value="<?= esc_attr(get_user_meta($user_contact->ID, 'location', true)); ?>" class="regular-text"/>
+        </td>
+    </tr>
+    <?php
+}
+// add_action('show_user_profile', 'show_location_field');
+add_action('edit_user_profile', 'show_location_field');
+
+// Enregistrer la valeur du champ d'adresse lors de la mise à jour du profil
+function save_location_field($user_id)
+{
+    if (current_user_can('edit_user', $user_id)) {
+        update_user_meta($user_id, 'location', sanitize_text_field($_POST['location']));
+    }
+}
+add_action('personal_options_update', 'save_location_field');
+add_action('edit_user_profile_update', 'save_location_field');
 
 
 
@@ -117,7 +153,7 @@ add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
 // add_action('wp_ajax_add_article_to_chart', 'add_article_to_chart_ajax');
 // add_action('wp_ajax_nopriv_add_article_to_chart', 'add_article_to_chart_ajax');
-add_action('init' , 'spa_custom_post_type') ;
+add_action('init', 'spa_custom_post_type');
 // Hook pour traiter le formulaire lorsqu'il est soumis
 add_action('init', 'traiter_formulaire_contact');
 
@@ -166,28 +202,29 @@ function spa_custom_submit_button($btn)
     return $btn;
 }
 
-add_action('send_headers','site_router');
+add_action('send_headers', 'site_router');
 
-function site_router(){
-    $root = str_replace('index.php', '' ,$_SERVER['SCRIPT_NAME']);
-    $url = str_replace($root, '' ,$_SERVER['REQUEST_URI']);
+function site_router()
+{
+    $root = str_replace('index.php', '', $_SERVER['SCRIPT_NAME']);
+    $url = str_replace($root, '', $_SERVER['REQUEST_URI']);
     $url = explode('/', $url);
-    
-    if(count($url) == 1 && $url[0] == 'connexion'){
+
+    if (count($url) == 1 && $url[0] == 'connexion') {
         require 'page-connexion.php';
         die();
-    }else if(count($url) == 1 && $url[0] == 'profil'){
+    } else if (count($url) == 1 && $url[0] == 'profil') {
         require 'page-profil.php';
         die();
-    }else if(count($url) == 1 && $url[0] == 'deconnexion'){
+    } else if (count($url) == 1 && $url[0] == 'deconnexion') {
         wp_logout();
         header('location:' . $root);
         die();
-    }else if(count($url) == 1 && $url[0] == 'inscription'){
+    } else if (count($url) == 1 && $url[0] == 'inscription') {
         require 'page-inscription.php';
         die();
     }
-    
+
 }
 
 function spa_pagination()
@@ -198,31 +235,32 @@ function spa_pagination()
         return;
     }
 
-echo '<ul class= "pagination">';
+    echo '<ul class= "pagination">';
 
-foreach ($pages as $page) {
-    $active = strpos($page, 'current');
+    foreach ($pages as $page) {
+        $active = strpos($page, 'current');
 
-    $class = "page-item";
+        $class = "page-item";
 
-    if ($active) {
-        $class .= 'active';
+        if ($active) {
+            $class .= 'active';
 
 
-        echo '<li class=" ' . $class .  '">';
-        echo str_replace('page-numbers', 'page-link', $page);
-        echo "</li>";
+            echo '<li class=" ' . $class . '">';
+            echo str_replace('page-numbers', 'page-link', $page);
+            echo "</li>";
+        }
+        echo '</ul>';
     }
-    echo '</ul>';
-}
 }
 
 
 // affichage prix d'article
-function show_meta_price() {
+function show_meta_price()
+{
     $prix_value = get_post_meta(get_the_ID(), PrixMetaBox::PRIX_META_KEY, true);
 
-    if (!empty($prix_value)) {      
+    if (!empty($prix_value)) {
         echo ' ' . esc_html($prix_value) . ' € /h';
     }
 }
@@ -230,7 +268,8 @@ function show_meta_price() {
 
 
 // Récupérer le numéro de téléphone de l'administrateur
-function get_admin_number() {
+function get_admin_number()
+{
     // Obtenez l'ID de l'administrateur
     $admin_id = get_user_by('email', get_option('admin_email'))->ID;
 
@@ -238,5 +277,17 @@ function get_admin_number() {
     $telephone_admin = get_user_meta($admin_id, 'telephone', true);
 
     return $telephone_admin;
+}
+
+// Récupérer l'adresse du spa
+function get_spa_location()
+{
+    // Obtenez l'ID de l'administrateur
+    $admin_id = get_user_by('email', get_option('admin_email'))->ID;
+
+    // Obtenez l'adresse du spa
+    $Location_admin = get_user_meta($admin_id, 'location', true);
+
+    return $Location_admin;
 }
 
