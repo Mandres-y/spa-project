@@ -166,7 +166,9 @@ nav {
 .red {
   color: red;
 }
-
+.btn{
+  border-color: #dfd289;
+}
 
 /*Header */
 header {
@@ -318,6 +320,7 @@ article {
 .btn_readmore {
   background-color: rgb(99, 226, 82);
   border: rgb(99, 226, 82);
+  color: #fff;
 }
 
 a, a:hover {
@@ -513,15 +516,15 @@ a, a:hover {
 }
 
 .postcard .postcard__tagbox .blue.play:hover {
-  background: #bd005e;
+  background:  rgb(99, 226, 82);
 }
 
 .blue .postcard__title:hover {
-  color: #bd005e;
+  color:  rgb(99, 226, 82);
 }
 
 .blue .postcard__bar {
-  background-color: #bd005e;
+  background-color:  rgb(99, 226, 82);
 }
 
 .blue::before {

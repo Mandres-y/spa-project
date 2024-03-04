@@ -63,7 +63,7 @@
         ?>
         <!-- bouton pour afficher la barre de recherche -->
         <div>
-          <button class="btn btn-success" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
+          <button class="btn btn_readmore" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
         </div>
       </div>
 
