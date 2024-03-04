@@ -16,3 +16,9 @@ $(document).ready(function() {
        $('.search-bar').fadeOut(2000)
     })
 })
+
+$(document).ready(function() {
+    $('#icons').on('click', function() {
+        $('#nav').toggleClass('active')
+    })
+})

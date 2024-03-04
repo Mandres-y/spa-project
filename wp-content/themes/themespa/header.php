@@ -44,7 +44,7 @@
 
   <section>
     <!-- barre de navigation -->
-    <nav>
+    <nav id="nav">
       <div class="navbar">
         <!-- <ul class="lists">
           <li> <a href="#"> ACCEUIL</a></li>
@@ -61,6 +61,8 @@
           'menu_class' => 'lists'
         ]);
         ?>
+
+        <div id="icons"></div>
         <!-- bouton pour afficher la barre de recherche -->
         <div>
           <button class="btn btn-success" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
