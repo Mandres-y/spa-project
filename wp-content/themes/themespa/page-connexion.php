@@ -19,7 +19,7 @@ if (!empty($_POST)) {
 
 
 ?>
-<?php wp_head(); ?>
+<?php get_header() ?>
 
 <h1 class="text-center my-5">Page de connexion</h1>
 
@@ -31,7 +31,7 @@ if (!empty($_POST)) {
 
 <?php endif ?>
 
-<div class="container col-6 ">
+<div class="container col-6 mb-5">
   <div class="card col-12">
     <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
       <div class="form-group mt-5">
@@ -47,7 +47,7 @@ if (!empty($_POST)) {
           <input class="form-check-input" type="checkbox"> Remember me
         </label>
       </div>
-      <button type="submit" class="btn btn-primary w-100 mb-5">Submit</button>
+      <button type="submit" class="btn btn-primary w-100 mb-5">Envoyer</button>
     </form>
 
   </div>
@@ -55,6 +55,4 @@ if (!empty($_POST)) {
 
 
 
-<?php wp_footer();
-die();
-?>
+<?php get_footer()?>

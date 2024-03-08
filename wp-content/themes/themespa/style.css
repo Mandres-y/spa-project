@@ -942,7 +942,7 @@ ul {
 }
 
 .copyright-text p a {
-  color: #0a4677;
+  color: #162f44;
 }
 
 .footer-menu li a {
@@ -1028,44 +1028,4 @@ ul {
 
 .translate {
   margin-left: 50px;
-}
-
-
-
-@media (max-width: 650px) {
-  #icons {
-    display: block;
-  }
-  #icons:before {
-    content: "\2630" " " "menu";
-  }
-  .active #icons:before {
-    content: "\2715" " " "menu";
-  } 
-  nav ul {
-    position: fixed;
-    left: -100%;
-    top: 14%;
-    flex-direction: column;
-    background: #e6e472;
-    color: white;
-    width: 100%;
-    text-align: center;
-    transition: 0.25s;
-  }
-  nav li {
-    padding: 3px 0;
-  }
-  nav li:hover {
-    background: rgb(48, 46, 46);
-  }
-  nav.active ul {
-    left: 0;
-    width: 310px;
-  } 
-  .lists li {
-    padding: 5px 50px;
-    font-size: 12px;
-    text-transform: uppercase;
-}
 }

@@ -26,25 +26,25 @@ if (!empty($_POST)) {
             $error2 = '<p class="text-danger">Email invalide</p>';
         } else {
 
-           $user =  wp_insert_user(array(
+            $user =  wp_insert_user(array(
                 'user_login' => $d['user_login'],
                 'user_pass' => $d['user_pass'],
                 'user_email' => $d['user_email'],
                 'user_registered' => date('Y-m-d H:i:s')
 
             ));
-            if(is_wp_error($user)){
+            if (is_wp_error($user)) {
                 $error = $user->get_error_message();
-            }else{
+            } else {
 
                 // Génération d'un jeton unique pour la confirmation
                 $confiramtion_token = md5(uniqid());
                 // Contruire le lien de confirmation
-                $confirmation_link = site_url('/confirmation-page?token='.$confiramtion_token);
+                $confirmation_link = site_url('/confirmation-page?token=' . $confiramtion_token);
                 //Message html avec le lien de confirmation
 
-                $msg_html = 'Merci pour votre inscription. Cliquez sur le lien suivant pour confirmez votre compte :<a href="'.$confirmation_link.'">Confirmer votre compte</a>';
-                $headers [] = 'Content-type: text/html; charset=UTF-8';
+                $msg_html = 'Merci pour votre inscription. Cliquez sur le lien suivant pour confirmez votre compte :<a href="' . $confirmation_link . '">Confirmer votre compte</a>';
+                $headers[] = 'Content-type: text/html; charset=UTF-8';
                 // $headers = 'From: '.get_option('admin_email')."\r\n" ;
                 wp_mail($d['user_email'], 'Inscription réussie', $msg_html, $headers);
                 $d = array();
@@ -55,19 +55,19 @@ if (!empty($_POST)) {
     }
 }
 ?>
-<?php wp_head(); ?>
+<?php get_header(); ?>
 
 <h1 class="text-center my-2">Page d'Inscription</h1>
 
 <?php if ($error) : ?>
 
-<div class="error text-center">
-    <?= $error; ?>
-</div>
+    <div class="error text-center">
+        <?= $error; ?>
+    </div>
 
 <?php endif ?>
 
-<div class="container col-6 ">
+<div class="container col-6 mb-5">
     <div class="card col-12">
         <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
             <div class="form-group mt-5">
@@ -115,7 +115,7 @@ if (!empty($_POST)) {
                 <?php endif ?>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 mb-5">Submit</button>
+            <button type="submit" class="btn btn-primary w-100 mb-5">Envoyer</button>
         </form>
 
     </div>
@@ -123,6 +123,4 @@ if (!empty($_POST)) {
 
 
 
-<?php wp_footer();
-die();
-?>
+<?php get_footer()?>
