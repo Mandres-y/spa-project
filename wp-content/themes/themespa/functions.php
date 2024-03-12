@@ -291,3 +291,13 @@ function get_spa_location()
     return $Location_admin;
 }
 
+
+// connexion apres inscription
+function custom_registration_login($user_id)
+{
+    $user= get_user_by('ID', $user_id);
+    wp_set_current_user($user_id, $user->user_login);
+    wp_set_auth_cookie($user_id);
+    do_action('wp_login', $user->user_login, $user);
+}
+add_action('user_register', 'custom_registration_login', 10, 1);
