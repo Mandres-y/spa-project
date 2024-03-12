@@ -36,20 +36,34 @@ if (!empty($_POST)) {
             if (is_wp_error($user)) {
                 $error = $user->get_error_message();
             } else {
-
-                // Génération d'un jeton unique pour la confirmation
-                $confiramtion_token = md5(uniqid());
-                // Contruire le lien de confirmation
-                $confirmation_link = site_url('/confirmation-page?token=' . $confiramtion_token);
-                //Message html avec le lien de confirmation
+                // Générer le lien de confirmation
+                $confirmation_link = site_url('/confirmation-page/?user_email=' . $d['user_email']);
 
                 $msg_html = 'Merci pour votre inscription. Cliquez sur le lien suivant pour confirmez votre compte :<a href="' . $confirmation_link . '">Confirmer votre compte</a>';
                 $headers[] = 'Content-type: text/html; charset=UTF-8';
-                // $headers = 'From: '.get_option('admin_email')."\r\n" ;
+                // $headers = 'From: ' . get_option('admin_email') . "\r\n";
                 wp_mail($d['user_email'], 'Inscription réussie', $msg_html, $headers);
-                $d = array();
-                wp_signon($_POST);
-                header('location:index.php');
+
+                // Do not reset $d here
+                // $d = array();
+
+                // Instead, construct an array with user credentials for wp_signon
+                $credentials = array(
+                    'user_login'    => $d['user_login'],
+                    'user_password' => $d['user_pass'],
+                    'remember'      => true,
+                );
+
+                // Sign in the user
+                $user_signon = wp_signon($credentials, false);
+
+                if (is_wp_error($user_signon)) {
+                    $error = $user_signon->get_error_message();
+                } else {
+                    // Redirect to the desired location
+                    wp_safe_redirect(home_url('/')); // Change 'home_url' as needed
+                    exit();
+                }
             }
         }
     }
@@ -123,4 +137,4 @@ if (!empty($_POST)) {
 
 
 
-<?php get_footer()?>
+<?php get_footer() ?>
