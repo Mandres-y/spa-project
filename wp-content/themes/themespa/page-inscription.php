@@ -14,41 +14,36 @@ if (!empty($_POST)) {
         $error5 = '<p class="text-danger">Les 2 mots de passe ne correspondent pas</p>';
     } else {
         if (empty($d['user_login'])) {
-            $error1 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+            $error1 = '<p class="text-danger">Veuillez le nom d\'utilisateur</p>';
         }
         if (empty($d['user_pass'])) {
-            $error3 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+            $error3 = '<p class="text-danger">Veuillez entrer le mot de passe</p>';
         }
         if (empty($d['user_pass2'])) {
-            $error4 = '<p class="text-danger">Veuillez renseigner ce champ</p>';
+            $error4 = '<p class="text-danger">Veuillez le mot de passe de confirmation/p>';
         }
         if (!is_email($d['user_email'])) {
             $error2 = '<p class="text-danger">Email invalide</p>';
         } else {
 
-            $user =  wp_insert_user(array(
-                'user_login' => $d['user_login'],
-                'user_pass' => $d['user_pass'],
-                'user_email' => $d['user_email'],
-                'user_registered' => date('Y-m-d H:i:s')
+            $user = wp_insert_user(
+                array(
+                    'user_login' => $d['user_login'],
+                    'user_pass' => $d['user_pass'],
+                    'user_email' => $d['user_email'],
+                    'user_registered' => date('Y-m-d H:i:s')
 
-            ));
+                )
+            );
             if (is_wp_error($user)) {
                 $error = $user->get_error_message();
             } else {
-
-                // Génération d'un jeton unique pour la confirmation
-                $confiramtion_token = md5(uniqid());
-                // Contruire le lien de confirmation
-                $confirmation_link = site_url('/confirmation-page?token=' . $confiramtion_token);
-                //Message html avec le lien de confirmation
-
-                $msg_html = 'Merci pour votre inscription. Cliquez sur le lien suivant pour confirmez votre compte :<a href="' . $confirmation_link . '">Confirmer votre compte</a>';
-                $headers[] = 'Content-type: text/html; charset=UTF-8';
-                // $headers = 'From: '.get_option('admin_email')."\r\n" ;
-                wp_mail($d['user_email'], 'Inscription réussie', $msg_html, $headers);
+                $msg = 'Merci pour votre inscription!';
+                // $headers[] = 'Content-type: text/html; charset=UTF-8';
+                $headers = 'From: '.get_option('admin_email')."\r\n" ;
+                wp_mail($d['user_email'], 'Inscription réussie', $msg, $headers);
                 $d = array();
-                wp_signon($_POST);
+                wp_signon($d);
                 header('location:index.php');
             }
         }
@@ -59,7 +54,7 @@ if (!empty($_POST)) {
 
 <h1 class="text-center my-2">Page d'Inscription</h1>
 
-<?php if ($error) : ?>
+<?php if ($error): ?>
 
     <div class="error text-center">
         <?= $error; ?>
@@ -73,16 +68,18 @@ if (!empty($_POST)) {
             <div class="form-group mt-5">
                 <div class="form-group mt-3">
                     <label for="user_login">Votre Pseudo:</label>
-                    <input type="user_login" class="form-control" id="user_login" name="user_login" value="<?= isset($d['user_login']) ? $d['user_login'] : '' ?>">
-                    <?php if ($error1) : ?>
+                    <input type="user_login" class="form-control" id="user_login" name="user_login"
+                        value="<?= isset($d['user_login']) ? $d['user_login'] : '' ?>">
+                    <?php if ($error1): ?>
                         <div class="error">
                             <?= $error1; ?>
                         </div>
                     <?php endif ?>
                 </div>
                 <label for="user_email">Votre email:</label>
-                <input type="user_email" class="form-control" id="user_email" name="user_email" value="<?= isset($d['user_email']) ? $d['user_email'] : '' ?>">
-                <?php if ($error2) : ?>
+                <input type="user_email" class="form-control" id="user_email" name="user_email"
+                    value="<?= isset($d['user_email']) ? $d['user_email'] : '' ?>">
+                <?php if ($error2): ?>
                     <div class="error">
                         <?= $error2; ?>
                     </div>
@@ -91,7 +88,7 @@ if (!empty($_POST)) {
             <div class="form-group mt-3">
                 <label for="password">Mots de passe:</label>
                 <input type="password" class="form-control" id="user_pass" name="user_pass">
-                <?php if ($error3) : ?>
+                <?php if ($error3): ?>
                     <div class="error">
                         <?= $error3; ?>
                     </div>
@@ -101,12 +98,12 @@ if (!empty($_POST)) {
                 <label for="password">Confirmez votre mots de passe:</label>
                 <input type="password" class="form-control" id="user_pass2" name="user_pass2">
 
-                <?php if ($error4) : ?>
+                <?php if ($error4): ?>
                     <div class="error">
                         <?= $error4; ?>
                     </div>
                 <?php endif ?>
-                <?php if ($error5) : ?>
+                <?php if ($error5): ?>
 
                     <div class="error">
                         <?= $error5; ?>
@@ -123,4 +120,4 @@ if (!empty($_POST)) {
 
 
 
-<?php get_footer()?>
+<?php get_footer() ?>
