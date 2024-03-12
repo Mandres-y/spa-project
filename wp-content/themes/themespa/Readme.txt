@@ -1,7 +1,4 @@
-Copy code
-# Nom du Projet
-
-Une brève description de ton site.
+#   BOOKING & SPA
 
 ## Table des matières
 
@@ -15,7 +12,14 @@ Une brève description de ton site.
 
 ## Introduction
 
-Explique brièvement de quoi il s'agit, quel est le but de ton site, et ce qu'il offre aux utilisateurs.
+Une site WordPress axé sur la réservation de services dans un Spa, avec des fonctionnalités de réservation intuitives,
+une conception responsive,
+une page d'articles pour partager du contenu informatif, et une prise en charge multilingue(Plugin).
+
+
+Espace Client Création de comptes clients avec historique des réservations.
+Possibilité pour les clients de gérer leurs informations personnelles.
+
 
 ## Installation
 
