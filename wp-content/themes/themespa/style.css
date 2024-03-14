@@ -47,7 +47,6 @@ a {
   width: 100%;
   height: 400px;
   background-size: cover;
-  margin-top: -70px;
 }
 
 @font-face {
@@ -717,20 +716,15 @@ figure.snip1390 .profile {
 .box-msg {
   background-color: #bda8364b;
   color: white;
-  width: 45%;
+  width: 50%;
   height: 450px;
-}
-
-.box-block {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  /* background-color: #bda8364b; */
-  color: white;
-  /* width: 45%; */
-  height: 435px;
+
 }
+
 
 .msg {
   width: 90%;
