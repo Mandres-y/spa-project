@@ -10,7 +10,7 @@
                 <p>
                     <?php the_content(); ?>
                 </p>
-                <button class="booking">RESERVER ></button>
+                <a href="http://spa.local/book-appointment/"> <button class="booking"> RESERVER ></button></a>
             </div>
         </div>
     </header>

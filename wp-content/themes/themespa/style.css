@@ -53,7 +53,24 @@ a {
   font-family: 'cookie_regular';
   src: url(../themespa/fonts/Cookie/Cookie-Regular.ttf);
 }
-
+@font-face {
+  font-family: 'lato_regular';
+  src: url(../themespa/fonts/Lato/Lato-Regular.ttf);
+}
+@font-face {
+  font-family: 'lato_bold';
+  src: url(../themespa/fonts/Lato/Lato-Bold.ttf);
+}
+@font-face {
+  font-family: 'lato_thin';
+  src: url(../themespa/fonts/Lato/Lato-Thin.ttf);
+}
+h1, h2, h3 {
+  font-family: 'lato_bold';
+}
+p,a{
+  font-family: 'lato_regular';
+}
 .hello {
   font-family: 'cookie_regular';
   font-size: 24px;
@@ -224,11 +241,15 @@ header {
   background-color: #dac379;
   color: #ffffff;
   border: none;
-  border-style: solid;
-  border-radius: 7px;
+  font-weight: bolder;
   margin-bottom: 42px;
+  outline: none;
 }
-
+.booking:active{
+  color: #dac379;
+  background-color: #ffffff;
+  outline: none;
+}
 /* NOS SEVRICES */
 
 /* ARTICLES */
