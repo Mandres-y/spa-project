@@ -154,17 +154,23 @@ nav {
   display: flex;
   justify-content: center;
   align-items: center;
+  height: 150px;
 }
 
 .lists {
   display: flex;
-  justify-content: center;
+  justify-content: space-around;
   align-items: center;
   list-style-type: none;
+  width: 90%;
 }
 
 .lists li {
-  padding: 60px 50px;
+  /* padding: 60px 50px; */
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .lists a {
