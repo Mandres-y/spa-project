@@ -4,7 +4,7 @@
         <section>
             <div class="services">
                 <h2 class="s_title"> <?php single_post_title()?> </h2>
-                <p class="s_text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum modi voluptatibus aliquam.</p>
+                <p class="s_text"><?php the_content()?></p>
             </div>
             <div class="parent_card">
 

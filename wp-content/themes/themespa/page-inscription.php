@@ -21,7 +21,7 @@ if (!empty($_POST)) {
             $error3 = '<p class="text-danger">Veuillez entrer le mot de passe</p>';
         }
         if (empty($d['user_pass2'])) {
-            $error4 = '<p class="text-danger">Veuillez le mot de passe de confirmation/p>';
+            $error4 = '<p class="text-danger">Veuillez vérifier le mot de passe de confirmation</p>';
         }
         if (!is_email($d['user_email'])) {
             $error2 = '<p class="text-danger">Email invalide</p>';
@@ -64,12 +64,12 @@ if (!empty($_POST)) {
 <?php endif ?>
 
 <div class="container col-6 mb-5">
-    <div class="card col-12">
+    <div class="card col-12 bgc-connect">
         <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
             <div class="form-group mt-5">
                 <div class="form-group mt-3">
                     <label for="user_login">Votre Pseudo:</label>
-                    <input type="user_login" class="form-control" id="user_login" name="user_login"
+                    <input type="user_login" class="form-control input-connect" id="user_login" name="user_login"
                         value="<?= isset($d['user_login']) ? $d['user_login'] : '' ?>">
                     <?php if ($error1): ?>
                         <div class="error">
@@ -78,7 +78,7 @@ if (!empty($_POST)) {
                     <?php endif ?>
                 </div>
                 <label for="user_email">Votre email:</label>
-                <input type="user_email" class="form-control" id="user_email" name="user_email"
+                <input type="user_email" class="form-control input-connect" id="user_email" name="user_email"
                     value="<?= isset($d['user_email']) ? $d['user_email'] : '' ?>">
                 <?php if ($error2): ?>
                     <div class="error">
@@ -88,7 +88,7 @@ if (!empty($_POST)) {
             </div>
             <div class="form-group mt-3">
                 <label for="password">Mots de passe:</label>
-                <input type="password" class="form-control" id="user_pass" name="user_pass">
+                <input type="password" class="form-control input-connect" id="user_pass" name="user_pass">
                 <?php if ($error3): ?>
                     <div class="error">
                         <?= $error3; ?>
@@ -97,7 +97,7 @@ if (!empty($_POST)) {
             </div>
             <div class="form-group mt-3">
                 <label for="password">Confirmez votre mots de passe:</label>
-                <input type="password" class="form-control" id="user_pass2" name="user_pass2">
+                <input type="password" class="form-control input-connect" id="user_pass2" name="user_pass2">
 
                 <?php if ($error4): ?>
                     <div class="error">
@@ -113,7 +113,7 @@ if (!empty($_POST)) {
                 <?php endif ?>
             </div>
 
-            <button type="submit" class="btn btn-primary w-100 mb-5">Envoyer</button>
+            <button type="submit" class="btn btn_readmore w-100 mb-5">Envoyer</button>
         </form>
 
     </div>

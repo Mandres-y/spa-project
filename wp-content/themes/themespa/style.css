@@ -261,7 +261,12 @@ article {
   background-color: #F5F5DC;
   height: auto;
 }
-
+.bgc-connect{
+  background-color: #F5F5DC;
+}
+.input-connect{
+  background-color:#a7a79c3d ;
+}
 /* Nos services */
 
 .services {
