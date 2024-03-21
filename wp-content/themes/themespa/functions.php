@@ -1,5 +1,6 @@
 <?php
 
+require_once 'walker/wp_bootstrap_navwalker.php';
 require_once('metaboxes/promo.php');
 require_once('metaboxes/Price.php');
 PrixMetaBox::register();
