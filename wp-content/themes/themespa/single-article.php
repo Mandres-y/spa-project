@@ -7,7 +7,7 @@ if (have_posts()) : the_post();
         <div id="articles">
             <div class="row">
                 <div class="col-md-8 my-3">
-                    <h4 class="card-title mt-2"><?php the_title() ?></h4>
+                    <h4 class="card-title mt-2 text-capitalize"><?php the_title() ?></h4>
                     <img class="card-img-top" src="<?php the_post_thumbnail_url() ?>" alt="Card image">
                     <div class="card-body">
                         <div class="desc">

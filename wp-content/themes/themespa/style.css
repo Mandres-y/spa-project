@@ -54,22 +54,25 @@ a {
   src: url(../themespa/fonts/Cookie/Cookie-Regular.ttf);
 }
 @font-face {
-  font-family: 'lato_regular';
-  src: url(../themespa/fonts/Lato/Lato-Regular.ttf);
+  font-family: 'lato_italic';
+  src: url(../themespa/fonts/Lato/Lato-Italic.ttf);
 }
 @font-face {
-  font-family: 'lato_bold';
-  src: url(../themespa/fonts/Lato/Lato-Bold.ttf);
+  font-family: 'lato_black';
+  src: url(../themespa/fonts/Lato/Lato-Black.ttf);
 }
 @font-face {
-  font-family: 'lato_thin';
-  src: url(../themespa/fonts/Lato/Lato-Thin.ttf);
+  font-family: 'lato_boldItalic';
+  src: url(../themespa/fonts/Lato/Lato-BoldItalic.ttf);
 }
 h1, h2, h3 {
-  font-family: 'lato_bold';
+  font-family: 'lato_black';
 }
-p,a{
-  font-family: 'lato_regular';
+p{
+  font-family: 'lato_italic';
+}
+a{
+  font-family: 'lato_boldItalic'
 }
 .hello {
   font-family: 'cookie_regular';
