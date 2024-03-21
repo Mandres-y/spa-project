@@ -58,7 +58,9 @@
           'theme_location' => 'header',
           'container' => 'ul',
           'depth' => 2,
-          'menu_class' => 'lists'
+          'menu_class' => 'lists',
+          'fallback_cb' => 'wp_bootstrap_navwalker::fallback',
+          'walker' => new wp_bootstrap_navwalker()
         ]);
         ?>
 
