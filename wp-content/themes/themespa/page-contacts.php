@@ -26,24 +26,17 @@
                     </form>
 
                     <div class="adr1">
-                        <div class="adress1">
-                            <b> PHONE </b>
-                            <p>
-                                <?= get_admin_number() ?>
-                            </p>
-                        </div>
-                        <div class="adress2">
-                            <b>WEB</b>
-                            <p>Email:
-                                <?= get_option('admin_email') ?>
-                            </p>
-                        </div>
-
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d120759.47626158594!2d47.5267072!3d-18.943180799999997!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sfr!2smg!4v1711101794178!5m2!1sfr!2smg"
+                            class="map" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
 
                 </div>
 
-            </section>
+        </div>
+
+        </section>
         </div>
     </article>
 

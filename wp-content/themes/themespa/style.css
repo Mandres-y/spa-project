@@ -736,6 +736,13 @@ figure.snip1390 .profile {
 
 
 /* Nos Contacts */
+
+.map {
+  width: 100%;
+  height: 450px;
+  border:0;
+}
+
 .nos-contacts {
   height: auto;
 }
