@@ -1,4 +1,11 @@
 /*
+* Prefixed by https://autoprefixer.github.io
+* PostCSS: v8.4.14,
+* Autoprefixer: v10.4.7
+* Browsers: last 4 version
+*/
+
+/*
 fichier qui gere la partie responsive du site
 */
 @media screen and (max-width: 1200px) {
@@ -6,9 +13,15 @@ fichier qui gere la partie responsive du site
         width: 1024px;
     }
     .contact {
+        display: -webkit-box;
+        display: -ms-flexbox;
         display: flex;
-        justify-content: space-between;
-        align-items: center;
+        -webkit-box-pack: justify;
+            -ms-flex-pack: justify;
+                justify-content: space-between;
+        -webkit-box-align: center;
+            -ms-flex-align: center;
+                align-items: center;
         width: 100%;
     }
     .box-block {
@@ -44,9 +57,15 @@ fichier qui gere la partie responsive du site
         font-size: 18px;
     }
     .original-button {
+        display: -webkit-box;
+        display: -ms-flexbox;
         display: flex;
-        align-items: center;
-        justify-content: center;
+        -webkit-box-align: center;
+            -ms-flex-align: center;
+                align-items: center;
+        -webkit-box-pack: center;
+            -ms-flex-pack: center;
+                justify-content: center;
         margin-right: 4px;
         line-height: 1;
         text-decoration: none;
@@ -57,8 +76,11 @@ fichier qui gere la partie responsive du site
         height: 30px;
         font-weight: bold;
         border: none;
+        -webkit-transition: 0.3s;
+        -o-transition: 0.3s;
         transition: 0.3s;
-        box-shadow: 5px 5px 0px 0px #ddc88288;
+        -webkit-box-shadow: 5px 5px 0px 0px #ddc88288;
+                box-shadow: 5px 5px 0px 0px #ddc88288;
         background-color: #97724780;
     }
 }
@@ -82,11 +104,16 @@ fichier qui gere la partie responsive du site
       position: fixed;
       left: -100%;
       top: 14%;
-      flex-direction: column;
+      -webkit-box-orient: vertical;
+      -webkit-box-direction: normal;
+          -ms-flex-direction: column;
+              flex-direction: column;
       background: #e6e472;
       color: white;
       width: 100%;
       text-align: center;
+      -webkit-transition: 0.25s;
+      -o-transition: 0.25s;
       transition: 0.25s;
     }
     nav li {
