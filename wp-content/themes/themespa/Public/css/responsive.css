@@ -111,9 +111,17 @@ fichier qui gere la partie responsive du site
       color: red;
     } 
     .active .navbar {
+        display: -webkit-box;
+        display: -ms-flexbox;
         display: flex;
-        justify-content: flex-end;
-        align-items: center;
+        -webkit-box-pack: end;
+            -ms-flex-pack: end;
+                justify-content: flex-end;
+        -webkit-box-align: center;
+            -ms-flex-align: center;
+                align-items: center;
+        -webkit-transition: 2s;
+        -o-transition: 2s;
         transition: 2s;
     }
     nav ul {
