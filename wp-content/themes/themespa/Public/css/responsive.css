@@ -88,6 +88,15 @@ fichier qui gere la partie responsive du site
     section{
         width: 600px;
     }
+    .gt_float_switcher {
+        font-size: 13px;
+        height: 35px;
+    }
+    .gt_float_switcher .gt-selected .gt-current-lang {
+        display: flex;
+        height: 35px;
+
+    }
 }
 
 @media (max-width: 650px) {
@@ -134,7 +143,7 @@ fichier qui gere la partie responsive du site
   }
 @media screen and (max-width: 600px) {
     section{
-        width: 592px;
+        width: 500px;
     }
     p{
         font-size: 12px;
@@ -152,4 +161,14 @@ fichier qui gere la partie responsive du site
         height: 30px;
         font-size: 12px;
     }
-}
+    }
+    @media screen and (max-width:500px) {
+        section{
+            width: 420px;
+        }
+        .original-button{
+            width: 70px;
+            height: 30px;
+            font-size: small;
+        }
+    }
