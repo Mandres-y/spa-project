@@ -970,7 +970,7 @@ figure.snip1390 .profile {
 .box-msg {
   background-color: #bda8364b;
   color: white;
-  width: 50%;
+  width: 70%;
   height: 450px;
   display: -webkit-box;
   display: -ms-flexbox;
@@ -1347,7 +1347,7 @@ ul {
 }
 .map{
   height: 370px;
-  width: 100%;
+  width: 90%;
   border: none;
   border-radius: 20px;
   box-shadow:7px 9px 30px -9px black;
