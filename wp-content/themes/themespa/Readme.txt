@@ -56,7 +56,8 @@ Serveur local : WampServer
 Contributions
 
 Projets publiés en privées dans Github, conçus par : 
- Ravalison Mandresy (pseudo github: Mandres-y mail:ravmandresy@gmail.com) et Gino Razafindramonjy (pseudo github : Ulquiorah mail: grazafindramonjy@gmail.com)
+ Ravalison Mandresy (pseudo github: Mandres-y mail:ravmandresy@gmail.com) et
+ Gino Razafindramonjy (pseudo github : Ulquiorah mail: grazafindramonjy@gmail.com)
 
 
 Licence

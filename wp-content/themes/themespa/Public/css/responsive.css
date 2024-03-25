@@ -130,6 +130,7 @@ fichier qui gere la partie responsive du site
         content: "\2715";
         color: red;
     }
+
     .active #icons {
         border: 2px solid red;
         width: 35px;
@@ -172,8 +173,8 @@ fichier qui gere la partie responsive du site
     }
 
     nav li:hover {
-      background: rgb(230, 169, 4);
-      width: 100%;
+        background: rgb(230, 169, 4);
+        width: 100%;
         background: rgb(230, 169, 4);
     }
 
@@ -188,7 +189,32 @@ fichier qui gere la partie responsive du site
         text-transform: uppercase;
     }
 }
-
+@media screen and (max-width: 709px){
+    .cards{
+        width: 43%;
+    }
+}
+@media screen and (max-width: 585px){
+    .cards{
+        width: 90%;
+    }
+    .parent_card {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+    }
+}
+@media screen and (max-width: 530px) {
+    .register-button {
+        height: 100px;
+        width: 233px;
+        display: flex;
+        justify-content: space-evenly;     
+}
+}
 @media screen and (max-width: 600px) {
     section {
         width: 500px;
@@ -213,6 +239,7 @@ fichier qui gere la partie responsive du site
         height: 30px;
         font-size: 12px;
     }
+
     .hello {
         font-size: 12px;
         margin-left: 3px;
@@ -228,5 +255,35 @@ fichier qui gere la partie responsive du site
         width: 70px;
         height: 30px;
         font-size: small;
+    }
+}
+
+@media screen and (max-width:420px) {
+    section {
+        width: 200px;
+    }
+
+    .register-button {
+        height: 73px;
+        width: 175px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: justify;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
+    }
+
+    .translate {
+        margin-left: 15px;
+        margin-right: 15px;
+    }
+}
+@media screen and (max-width: 350px) {
+    .register-button{
+        flex-direction: column;
     }
 }

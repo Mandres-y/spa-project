@@ -201,7 +201,9 @@ nav {
   align-items: center;
   height: 150px;
 }
-
+.space{
+  display: none;
+}
 .lists {
   display: -webkit-box;
   display: -ms-flexbox;

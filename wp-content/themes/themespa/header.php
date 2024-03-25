@@ -10,7 +10,6 @@
 
 <body>
   <div class="background">
-    <section>
       <div class="head">
         <div class="logo">
           <h1 class="logo-title">
@@ -23,7 +22,6 @@
         <div class="translate">
           <?= do_shortcode('[gtranslate]') ?>
         </div>
-
         <!-- bouton pour naviguer à la page d'inscription , à la page de connexion , deconnexion, et edit profil -->
         <div class="register-button">
           <?php $user = wp_get_current_user(); ?>
@@ -39,7 +37,6 @@
           <?php endif ?>
         </div>
       </div>
-    </section>
   </div>
 
   <section>
