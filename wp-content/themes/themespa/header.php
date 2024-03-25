@@ -65,6 +65,7 @@
         ?>
 
         <div id="icons"></div>
+        <div class="space"></div>
         <!-- bouton pour afficher la barre de recherche -->
         <div>
           <button class="btn btn_readmore" id="search-btn"><i class="fas fa-search srch-icon"></i></button>

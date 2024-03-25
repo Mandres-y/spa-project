@@ -12,18 +12,20 @@ fichier qui gere la partie responsive du site
     section {
         width: 1024px;
     }
+
     .contact {
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
         -webkit-box-pack: justify;
-            -ms-flex-pack: justify;
-                justify-content: space-between;
+        -ms-flex-pack: justify;
+        justify-content: space-between;
         -webkit-box-align: center;
-            -ms-flex-align: center;
-                align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
         width: 100%;
     }
+
     .box-block {
         background-color: #eae2b74b;
         height: 50vh;
@@ -32,40 +34,46 @@ fichier qui gere la partie responsive du site
         color: rgba(255, 255, 255, 0.87);
     }
 }
+
 @media screen and (max-width: 1200px) {
     section {
         width: 996px;
     }
 }
+
 @media screen and (max-width: 996px) {
     section {
         width: 768px;
     }
-    h1{
+
+    h1 {
         font-size: 28px;
     }
+
     .lists li {
         width: 120px;
     }
 }
 
 @media screen and (max-width: 770px) {
-    section{
+    section {
         width: 696px;
     }
-    h1{
+
+    h1 {
         font-size: 18px;
     }
+
     .original-button {
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
         -webkit-box-align: center;
-            -ms-flex-align: center;
-                align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
         -webkit-box-pack: center;
-            -ms-flex-pack: center;
-                justify-content: center;
+        -ms-flex-pack: center;
+        justify-content: center;
         margin-right: 4px;
         line-height: 1;
         text-decoration: none;
@@ -80,18 +88,21 @@ fichier qui gere la partie responsive du site
         -o-transition: 0.3s;
         transition: 0.3s;
         -webkit-box-shadow: 5px 5px 0px 0px #ddc88288;
-                box-shadow: 5px 5px 0px 0px #ddc88288;
+        box-shadow: 5px 5px 0px 0px #ddc88288;
         background-color: #97724780;
     }
 }
-@media screen and (max-width: 770px){
-    section{
+
+@media screen and (max-width: 770px) {
+    section {
         width: 600px;
     }
+
     .gt_float_switcher {
         font-size: 13px;
         height: 35px;
     }
+
     .gt_float_switcher .gt-selected .gt-current-lang {
         display: flex;
         height: 35px;
@@ -101,89 +112,110 @@ fichier qui gere la partie responsive du site
 
 @media (max-width: 650px) {
     #icons {
-      display: block;
+        display: block;
     }
+
+    .space {
+        display: block;
+        width: 10px;
+    }
+
     #icons:before {
-      content: "\2630" " " "menu";
+        content: "\2630" " " "menu";
     }
+
     .active #icons:before {
-      content: "\2715" " " "fermer";
-      color: red;
-    } 
+        content: "\2715" " " "fermer";
+        color: red;
+    }
+
     .active .navbar {
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
         -webkit-box-pack: end;
-            -ms-flex-pack: end;
-                justify-content: flex-end;
+        -ms-flex-pack: end;
+        justify-content: flex-end;
         -webkit-box-align: center;
-            -ms-flex-align: center;
-                align-items: center;
+        -ms-flex-align: center;
+        align-items: center;
         -webkit-transition: 2s;
         -o-transition: 2s;
         transition: 2s;
     }
+
     nav ul {
-      position: fixed;
-      left: -100%;
-      top: 14%;
-      -webkit-box-orient: vertical;
-      -webkit-box-direction: normal;
-          -ms-flex-direction: column;
-              flex-direction: column;
-      background: #e6e472;
-      color: white;
-      width: 100%;
-      text-align: center;
-      -webkit-transition: 0.25s;
-      -o-transition: 0.25s;
-      transition: 0.25s;
+        position: fixed;
+        left: -100%;
+        top: 14%;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+        background: #e6e472;
+        color: white;
+        width: 100%;
+        text-align: center;
+        -webkit-transition: 0.25s;
+        -o-transition: 0.25s;
+        transition: 0.25s;
     }
+
     nav li {
-      padding: 3px 0;
+        padding: 3px 0;
     }
+
     nav li:hover {
-      background: rgb(48, 46, 46);
+        background: rgb(48, 46, 46);
+        width: 100%;
     }
+
     nav.active ul {
-      left: 0;
-      width: 310px;
-    } 
+        left: 0;
+        width: 310px;
+    }
+
     .lists li {
-      padding: 5px 50px;
-      font-size: 12px;
-      text-transform: uppercase;
-  }
-  }
+        padding: 5px 50px;
+        font-size: 12px;
+        text-transform: uppercase;
+    }
+}
+
 @media screen and (max-width: 600px) {
-    section{
+    section {
         width: 500px;
     }
-    p{
+
+    p {
         font-size: 12px;
     }
-    h2{
+
+    h2 {
         font-size: 14px;
     }
-    .booking{
+
+    .booking {
         width: 150px;
         height: 30px;
         font-size: 16px;
     }
-    .btn_readmore{
+
+    .btn_readmore {
         width: 100px;
         height: 30px;
         font-size: 12px;
     }
+}
+
+@media screen and (max-width:500px) {
+    section {
+        width: 420px;
     }
-    @media screen and (max-width:500px) {
-        section{
-            width: 420px;
-        }
-        .original-button{
-            width: 70px;
-            height: 30px;
-            font-size: small;
-        }
+
+    .original-button {
+        width: 70px;
+        height: 30px;
+        font-size: small;
     }
+}
