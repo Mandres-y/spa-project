@@ -78,7 +78,6 @@ function ajouter_champ_telephone($user_contact_methods)
     $user_contact_methods['telephone'] = 'Numéro de téléphone';
     return $user_contact_methods;
 }
-add_filter('user_contactmethods', 'ajouter_champ_telephone');
 
 // Afficher la valeur du champ de numéro de téléphone dans la page de profil de l'administrateur
 function afficher_champ_telephone($user_contact)
@@ -89,12 +88,10 @@ function afficher_champ_telephone($user_contact)
         <td>
             <input hidden type="tel" id="telephone" name="telephone"
                 value="<?= esc_attr(get_user_meta($user_contact->ID, 'telephone', true)); ?>" class="regular-text" />
-        </td>
-    </tr>
+            </td>
+        </tr>
     <?php
 }
-// add_action('show_user_profile', 'afficher_champ_telephone');
-add_action('edit_user_profile', 'afficher_champ_telephone');
 
 // Enregistrer la valeur du champ de numéro de téléphone lors de la mise à jour du profil
 function sauvegarder_champ_telephone($user_id)
@@ -103,8 +100,6 @@ function sauvegarder_champ_telephone($user_id)
         update_user_meta($user_id, 'telephone', sanitize_text_field($_POST['telephone']));
     }
 }
-add_action('personal_options_update', 'sauvegarder_champ_telephone');
-add_action('edit_user_profile_update', 'sauvegarder_champ_telephone');
 
 
 
@@ -114,7 +109,6 @@ function add_location($user_contact_methods)
     $user_contact_methods['location'] = 'Localisation';
     return $user_contact_methods;
 }
-add_filter('user_contactmethods', 'add_location');
 
 // Affichage du champs pour ajouter l'adresse
 function show_location_field($user_contact)
@@ -129,8 +123,6 @@ function show_location_field($user_contact)
     </tr>
     <?php
 }
-// add_action('show_user_profile', 'show_location_field');
-add_action('edit_user_profile', 'show_location_field');
 
 // Enregistrer la valeur du champ d'adresse lors de la mise à jour du profil
 function save_location_field($user_id)
@@ -139,8 +131,6 @@ function save_location_field($user_id)
         update_user_meta($user_id, 'location', sanitize_text_field($_POST['location']));
     }
 }
-add_action('personal_options_update', 'save_location_field');
-add_action('edit_user_profile_update', 'save_location_field');
 
 
 
@@ -152,13 +142,23 @@ add_action('wp_enqueue_scripts', 'spa_register_styles');
 add_action('init', 'spa_custom_post_type');
 // Hook pour traiter le formulaire lorsqu'il est soumis
 add_action('init', 'traiter_formulaire_contact');
+add_action('edit_user_profile', 'afficher_champ_telephone');
+add_action('personal_options_update', 'sauvegarder_champ_telephone');
+add_action('edit_user_profile_update', 'sauvegarder_champ_telephone');
+add_action('edit_user_profile', 'show_location_field');
+add_action('personal_options_update', 'save_location_field');
+add_action('edit_user_profile_update', 'save_location_field');
+add_action('send_headers', 'site_router');
+add_action('user_register', 'custom_registration_login', 10, 1);
 
 
 
 // FILTRE
 add_filter('comment_form_submit_button', 'spa_custom_submit_button');
 add_filter('comment_form_fields', function ($fields) {
-
+add_filter('user_contactmethods', 'ajouter_champ_telephone');
+add_filter('user_contactmethods', 'add_location');
+    
     $fields['comment'] = <<<HTML
     <div class="form-group w-50">
       <label for="comment"> Votre commentaire * :</label>
@@ -197,7 +197,6 @@ function spa_custom_submit_button($btn)
     return $btn;
 }
 
-add_action('send_headers', 'site_router');
 
 function site_router()
 {
@@ -295,4 +294,3 @@ function custom_registration_login($user_id)
     wp_set_auth_cookie($user_id);
     do_action('wp_login', $user->user_login, $user);
 }
-add_action('user_register', 'custom_registration_login', 10, 1);
