@@ -52,11 +52,6 @@ function spa_register_styles()
     wp_enqueue_script('icon-js', get_template_directory_uri() . '/public/js/all.js', [], false, true);
 
 }
-function spa_bloginfo($show)
-{
-    $show = 'SPA CENTELL';
-    return $show;
-}
 
 // Fonction pour traiter le formulaire de contact
 function traiter_formulaire_contact()
@@ -161,7 +156,6 @@ add_action('init', 'traiter_formulaire_contact');
 
 
 // FILTRE
-add_filter('bloginfo', 'spa_bloginfo');
 add_filter('comment_form_submit_button', 'spa_custom_submit_button');
 add_filter('comment_form_fields', function ($fields) {
 

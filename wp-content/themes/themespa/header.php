@@ -34,8 +34,8 @@
             <div class="hello">
               Salutation <?= $user->user_login; ?>
             </div>
-            <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success btn_readmore"><i class="fas fa-user-edit user"></i> Mon pofil</a>
-            <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger">Deconnexion</a>
+            <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success btn_readmore"><i class="fas fa-user-edit user"></i>Mon pofil</a>
+            <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger rouge">Deconnexion</a>
           <?php endif ?>
         </div>
       </div>
@@ -68,7 +68,7 @@
         <div class="space"></div>
         <!-- bouton pour afficher la barre de recherche -->
         <div>
-          <button class="btn btn_readmore" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
+          <button class="btn btn_bar" id="search-btn"><i class="fas fa-search srch-icon"></i></button>
         </div>
       </div>
 

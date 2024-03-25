@@ -1,14 +1,6 @@
 #   BOOKING & SPA
 
-## Table des matières
 
-1. [Introduction](#introduction)
-2. [Installation](#installation)
-3. [Utilisation](#utilisation)
-4. [Fonctionnalités](#fonctionnalités)
-5. [Configuration](#configuration)
-6. [Contributions](#contributions)
-7. [Licence](#licence)
 
 ## Introduction
 
@@ -23,25 +15,49 @@ Possibilité pour les clients de gérer leurs informations personnelles.
 
 ## Installation
 
-Décris les étapes d'installation de ton site. Assure-toi d'inclure les dépendances nécessaires, les commandes pour l'installation, etc.
-
-Exemple :
-
 ```bash
-git clone https://github.com/ton-utilisateur/ton-projet.git
-cd ton-projet
+git clone https://github.com/ravmandresy@gmail.com/PROJET-SPA.git
+cd PROJET-SPA
 npm install
-Utilisation
-Explique comment utiliser ton site. Fournis des exemples de commandes, de paramètres, et donne des indications pour obtenir les meilleurs résultats.
 
-Fonctionnalités
-Liste les fonctionnalités principales de ton site. Peut-être que tu pourrais diviser cette section en sous-sections pour plus de clarté.
+## Utilisation
+
+ 1 - En tête du site : 
+	_ Identité du site modifiable en cliquant sur "Personnaliser"
+	_ La traduction du site est chargée par Google translate(vous pouvez ajouter les langues nécessaire dans votre back office) 
+	or si besoin installer un autre plugin de traduction 
+ 2 - Bar de navigation :
+	_ Ajouter vos menus dans back office
+ 3 - Commentaires: 
+	_ Elle affiche tous les commentaires des clients qui sont dans le site 
+ 4 - Pied de page :
+	_ Modifier les informations sur le pied de page dans le Profil dans administrateur
+	_ Modifier les menus du pieds de page dans Menus -> Apparence ->Sélectionnez le menu à modifier et Pied de page (apporter vos modifications)
+ 5 - Page d'actualités :
+	_Publier vos actualités conseils, etc... dans la back office -> Actualités
+ 6 - Page de Service : 
+	_ Ajouter des services dans Articles 
+	_ En ajoutant un article, vous pouvez mettre en promotion et n'oublier d'ajouter une prix
+7 - Page de Contacts : 
+	_ Vous pouvez modifier votre Maps en important votre mise à jour dans la modification de page
+	_ Les messages envoyer par L'envoie de message seront envoyer dans l'email de l'administrateur
+8 - Page de Résevation: 
+	_ Nom de Plugin : BookinPress
+	_ Suivez les informations de BookingPress et vous pouvez ajouter des services.
+	_ Suivez les réservations des clients dans le plugin.
+
+## Fonctionnalités
 
 Configuration
-Si ton site nécessite une configuration particulière, explique comment la faire. Peut-être qu'il y a des fichiers de configuration ou des variables d'environnement à prendre en compte.
+Version PHP 8.0.23 
+Serveur local : WampServer
+
 
 Contributions
-Indique comment les autres développeurs peuvent contribuer à ton projet. Explique le processus de soumission des pull requests, les guidelines de codage, etc.
+
+Projets publiés en privées dans Github, conçus par : 
+ Ravalison Mandresy (pseudo github: Mandres-y mail:ravmandresy@gmail.com) et Gino Razafindramonjy (pseudo github : Ulquiorah mail: grazafindramonjy@gmail.com)
+
 
 Licence
-Indique la licence sous laquelle ton projet est distribué. Assure-toi de respecter toutes les licences des dépendances que tu utilises.
+####

@@ -122,11 +122,17 @@ fichier qui gere la partie responsive du site
 
     #icons:before {
         content: "\2630" " " "menu";
+        position: relative;
+        top: -23px;
     }
 
     .active #icons:before {
-        content: "\2715" " " "fermer";
+        content: "\2715";
         color: red;
+    }
+    .active #icons {
+        border: 2px solid red;
+        width: 35px;
     }
 
     .active .navbar {
@@ -168,6 +174,7 @@ fichier qui gere la partie responsive du site
     nav li:hover {
       background: rgb(230, 169, 4);
       width: 100%;
+        background: rgb(230, 169, 4);
     }
 
     nav.active ul {
@@ -205,6 +212,10 @@ fichier qui gere la partie responsive du site
         width: 100px;
         height: 30px;
         font-size: 12px;
+    }
+    .hello {
+        font-size: 12px;
+        margin-left: 3px;
     }
 }
 
