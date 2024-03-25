@@ -215,6 +215,15 @@ fichier qui gere la partie responsive du site
         justify-content: space-evenly;     
 }
 }
+@media screen and (max-width:634px) {
+    .contact{
+        flex-direction: column;
+        height: auto;
+    }
+    .adr1{
+        padding-top: 50px;
+    }
+}
 @media screen and (max-width: 600px) {
     section {
         width: 500px;
