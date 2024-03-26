@@ -269,7 +269,7 @@ fichier qui gere la partie responsive du site
 
 @media screen and (max-width:420px) {
     section {
-        width: 200px;
+        width: 340px;
     }
 
     .register-button {
@@ -294,5 +294,13 @@ fichier qui gere la partie responsive du site
 @media screen and (max-width: 350px) {
     .register-button{
         flex-direction: column;
+    }
+    section{
+        width: 250px;
+    }
+}
+@media screen and (max-width: 271px) {
+    section{
+        width: 100%;
     }
 }
