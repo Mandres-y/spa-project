@@ -274,7 +274,7 @@ fichier qui gere la partie responsive du site
 
     .register-button {
         height: 73px;
-        width: 175px;
+        /* width: 175px; */
         display: -webkit-box;
         display: -ms-flexbox;
         display: flex;
@@ -285,10 +285,17 @@ fichier qui gere la partie responsive du site
         -ms-flex-pack: justify;
         justify-content: space-between;
     }
+    .btn_readmore {
+        height: 30px;
+        font-size: 12px;
+    }
 
     .translate {
         margin-left: 15px;
         margin-right: 15px;
+    }
+    span {
+        display: none;
     }
 }
 @media screen and (max-width: 350px) {

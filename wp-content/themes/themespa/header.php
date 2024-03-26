@@ -29,11 +29,8 @@
             <a class="original-button" href="<?= bloginfo('url'); ?>/connexion">Se connecter</a>
             <a class="original-button" href="<?= bloginfo('url'); ?>/inscription">S'inscrire</a>
           <?php else : ?>
-            <div class="hello">
-              Salutation <?= $user->user_login; ?>
-            </div>
-            <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success btn_readmore"><i class="fas fa-user-edit user"></i>Mon pofil</a>
-            <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger rouge">Deconnexion</a>
+            <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success btn_readmore"><i class="fas fa-user-edit user"></i><span>Mon pofil</span></a>
+            <a href="<?= bloginfo('url'); ?>/deconnexion" class="btn btn-danger rouge"><i class="fas fa-share-square"></i><span>Deconnexion</span></a>
           <?php endif ?>
         </div>
       </div>
