@@ -63,7 +63,7 @@ if (!empty($_POST)) {
 
 <?php endif ?>
 
-<div class="container col-6 mb-5">
+<div class="container col-10 mb-5">
     <div class="card col-12 bgc-connect">
         <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
             <div class="form-group mt-5">
