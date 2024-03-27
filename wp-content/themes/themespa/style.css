@@ -473,6 +473,7 @@ article {
   border: rgb(99, 226, 82);
   color: #fff;
   box-shadow: #504f4b88 0 2px 2px 0;
+
 }
 
 .btn_bar {
@@ -484,6 +485,8 @@ article {
 .rouge {
   background: rgb(243, 56, 56);
   margin-left: 2px;
+  box-shadow: #504f4b88 0 2px 2px 0;
+  border: none;
 }
 
 a,

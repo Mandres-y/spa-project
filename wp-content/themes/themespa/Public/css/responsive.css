@@ -285,6 +285,7 @@ fichier qui gere la partie responsive du site
         justify-content: space-between;
     }
     .btn_readmore {
+        width: 44px;
         height: 30px;
         font-size: 12px;
     }
