@@ -175,7 +175,6 @@ fichier qui gere la partie responsive du site
     nav li:hover {
         background: rgb(230, 169, 4);
         width: 100%;
-        background: rgb(230, 169, 4);
     }
 
     nav.active ul {
