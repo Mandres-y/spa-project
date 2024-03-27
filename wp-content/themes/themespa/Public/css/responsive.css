@@ -306,8 +306,3 @@ fichier qui gere la partie responsive du site
         width: 250px;
     }
 }
-@media screen and (max-width: 271px) {
-    section{
-        width: 100%;
-    }
-}
