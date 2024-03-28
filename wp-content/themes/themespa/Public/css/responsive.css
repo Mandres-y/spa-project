@@ -242,10 +242,10 @@ fichier qui gere la partie responsive du site
         font-size: 16px;
     }
 
-    .btn_readmore {
+    .btn_readmore, .rouge {
         width: 100px;
         height: 30px;
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .hello {
@@ -273,18 +273,15 @@ fichier qui gere la partie responsive du site
 
     .register-button {
         height: 73px;
-        /* width: 175px; */
-        display: -webkit-box;
-        display: -ms-flexbox;
         display: flex;
         -webkit-box-align: center;
         -ms-flex-align: center;
         align-items: center;
         -webkit-box-pack: justify;
         -ms-flex-pack: justify;
-        justify-content: space-between;
+        justify-content: space-evenly;
     }
-    .btn_readmore {
+    .btn_readmore, .rouge {
         width: 44px;
         height: 30px;
         font-size: 12px;
