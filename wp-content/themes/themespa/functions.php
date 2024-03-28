@@ -71,65 +71,16 @@ function traiter_formulaire_contact()
     }
 }
 
-
-// Ajouter le champ de numéro de téléphone dans la page de profil de l'administrateur
-function ajouter_champ_telephone($user_contact_methods)
-{
-    $user_contact_methods['telephone'] = 'Numéro de téléphone';
-    return $user_contact_methods;
+function custom_user_contactmethods($user_contactmethods){
+    // Ajoute un nouveau champ de numéro de téléphone
+    $user_contactmethods['telephone'] = 'Numéro de téléphone';
+    return $user_contactmethods;
 }
-
-// Afficher la valeur du champ de numéro de téléphone dans la page de profil de l'administrateur
-function afficher_champ_telephone($user_contact)
-{
-    ?>
-    <tr>
-        <th><label for="telephone">Numéro de téléphone</label></th>
-        <td>
-            <input hidden type="tel" id="telephone" name="telephone"
-                value="<?= esc_attr(get_user_meta($user_contact->ID, 'telephone', true)); ?>" class="regular-text" />
-            </td>
-        </tr>
-    <?php
-}
-
-// Enregistrer la valeur du champ de numéro de téléphone lors de la mise à jour du profil
-function sauvegarder_champ_telephone($user_id)
-{
-    if (current_user_can('edit_user', $user_id)) {
-        update_user_meta($user_id, 'telephone', sanitize_text_field($_POST['telephone']));
-    }
-}
-
-
-
-// fonction pour ajouter une adresse dans la partie edit profil
-function add_location($user_contact_methods)
-{
-    $user_contact_methods['location'] = 'Localisation';
-    return $user_contact_methods;
-}
-
-// Affichage du champs pour ajouter l'adresse
-function show_location_field($user_contact)
-{
-    ?>
-    <tr>
-        <th><label for="location">location</label></th>
-        <td>
-            <input type="text" id="location" name="location"
-                value="<?= esc_attr(get_user_meta($user_contact->ID, 'location', true)); ?>" class="regular-text"/>
-        </td>
-    </tr>
-    <?php
-}
-
-// Enregistrer la valeur du champ d'adresse lors de la mise à jour du profil
-function save_location_field($user_id)
-{
-    if (current_user_can('edit_user', $user_id)) {
-        update_user_meta($user_id, 'location', sanitize_text_field($_POST['location']));
-    }
+// Fonction pour ajouter un champ de numéro de téléphone au profil utilisateur
+function custom_user_contactmethods_location($user_contactmethods){
+    // Ajoute un nouveau champ de numéro de téléphone
+    $user_contactmethods['location'] = 'Localisation';
+    return $user_contactmethods;
 }
 
 
@@ -142,12 +93,6 @@ add_action('wp_enqueue_scripts', 'spa_register_styles');
 add_action('init', 'spa_custom_post_type');
 // Hook pour traiter le formulaire lorsqu'il est soumis
 add_action('init', 'traiter_formulaire_contact');
-add_action('edit_user_profile', 'afficher_champ_telephone');
-add_action('personal_options_update', 'sauvegarder_champ_telephone');
-add_action('edit_user_profile_update', 'sauvegarder_champ_telephone');
-add_action('edit_user_profile', 'show_location_field');
-add_action('personal_options_update', 'save_location_field');
-add_action('edit_user_profile_update', 'save_location_field');
 add_action('send_headers', 'site_router');
 add_action('user_register', 'custom_registration_login', 10, 1);
 
@@ -155,9 +100,9 @@ add_action('user_register', 'custom_registration_login', 10, 1);
 
 // FILTRE
 add_filter('comment_form_submit_button', 'spa_custom_submit_button');
+add_filter('user_contactmethods', 'custom_user_contactmethods');
+add_filter('user_contactmethods', 'custom_user_contactmethods_location');
 add_filter('comment_form_fields', function ($fields) {
-add_filter('user_contactmethods', 'ajouter_champ_telephone');
-add_filter('user_contactmethods', 'add_location');
     
     $fields['comment'] = <<<HTML
     <div class="form-group w-50">
