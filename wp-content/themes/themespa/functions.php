@@ -83,8 +83,6 @@ function custom_user_contactmethods_location($user_contactmethods){
     return $user_contactmethods;
 }
 
-
-
 // HOOK
 add_action('after_setup_theme', 'spa_supports');
 add_action('wp_enqueue_scripts', 'spa_register_styles');
@@ -97,11 +95,18 @@ add_action('send_headers', 'site_router');
 add_action('user_register', 'custom_registration_login', 10, 1);
 
 
-
 // FILTRE
 add_filter('comment_form_submit_button', 'spa_custom_submit_button');
 add_filter('user_contactmethods', 'custom_user_contactmethods');
 add_filter('user_contactmethods', 'custom_user_contactmethods_location');
+add_filter('show_admin_bar', 'show_admin_bar_for_admin_only');
+
+function show_admin_bar_for_admin_only($show) {
+    if (current_user_can('administrator')) {
+        return true; // Afficher la barre d'administration pour l'administrateur
+    }
+    return false; // Cacher la barre d'administration pour les autres utilisateurs
+}
 add_filter('comment_form_fields', function ($fields) {
     
     $fields['comment'] = <<<HTML
