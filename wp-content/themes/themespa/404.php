@@ -1,8 +1,8 @@
 <?php get_header() ?>
     <article>
         <section class="position">
-            <div class="error404"></div>
-            <h1>Page introuvable</h1>
+            <h1 class="text-warning text-error">Page introuvable</h1>
+            <div class="error404 my-5"></div>
         </section>
     </article>
 

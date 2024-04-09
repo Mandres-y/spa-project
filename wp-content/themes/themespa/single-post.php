@@ -3,9 +3,9 @@
 
     <div class="container">
     <?php if (get_post_meta(get_the_ID(), PromoMetaBox::META_KEY, true) === '1'): ?>
-        <div class="alert alert-info">
+        <div class="alert alert-info text-center mt-4">
 
-            <h1>Promotion</h1>
+            <h4 class="font-weight-bold">Promotion</h4>
 
         </div>
 

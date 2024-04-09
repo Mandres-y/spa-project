@@ -4,7 +4,6 @@
         <section>
             <div class="services">
                 <h2 class="s_title"> <?php single_post_title()?> </h2>
-                <p class="s_text">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ipsum modi voluptatibus aliquam.</p>
             </div>
 
                 <?php while (have_posts()):

@@ -291,7 +291,7 @@ fichier qui gere la partie responsive du site
         margin-left: 15px;
         margin-right: 15px;
     }
-    span {
+    .span{
         display: none;
     }
 }

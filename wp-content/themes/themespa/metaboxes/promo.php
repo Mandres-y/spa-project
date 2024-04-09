@@ -22,18 +22,21 @@ class PromoMetaBox
     {
 
         $value = get_post_meta($post->ID, self::META_KEY, true);
+        wp_nonce_field(self::NONCE, self::NONCE);
 
-        ?>
+?>
         <input type="hidden" value="0" name="<?= self::META_KEY ?>">
-        <input type="checkbox" value="1" name="<?= self::META_KEY ?>"<?php checked($value, '1') ?>>
+        <input type="checkbox" value="1" name="<?= self::META_KEY ?>" <?php checked($value, '1') ?>>
         <label for="spapromo">Promotion</label>
-        <?php
+<?php
     }
 
     public static function save($post)
     {
-        if (array_key_exists(self::META_KEY, $_POST) &&
-        wp_verify_nonce($_POST[self::NONCE], self::NONCE)) {
+        if (
+            array_key_exists(self::META_KEY, $_POST) &&
+            wp_verify_nonce($_POST[self::NONCE], self::NONCE)
+        ) {
             if ($_POST[self::META_KEY] === '0') {
                 delete_post_meta($post, self::META_KEY);
             } else {
