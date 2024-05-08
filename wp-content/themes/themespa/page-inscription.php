@@ -51,9 +51,9 @@ if (!empty($_POST)) {
     }
 }
 ?>
-<?php get_header(); ?>
+<?php wp_head(); ?>
 
-<h1 class="text-center my-2">Page d'Inscription</h1>
+<h1 class="text-center my-5">Page d'Inscription</h1>
 
 <?php if ($error): ?>
 
@@ -63,9 +63,12 @@ if (!empty($_POST)) {
 
 <?php endif ?>
 
-<div class="container col-10 mb-5">
+<div class="container col-4">
     <div class="card col-12 bgc-connect">
         <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
+        <div class="web_name text-center mt-4 display-4 btn_readmore">
+        <?php bloginfo('name') ?>
+        </div>
             <div class="form-group mt-5">
                 <div class="form-group mt-3">
                     <label for="user_login">Votre Pseudo:</label>
@@ -121,4 +124,4 @@ if (!empty($_POST)) {
 
 
 
-<?php get_footer() ?>
+<?php wp_footer() ?>

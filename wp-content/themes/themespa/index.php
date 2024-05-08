@@ -1,5 +1,6 @@
 <?php get_header() ?>
 <?php if (have_posts()) : ?>
+
     <article class="pb-5">
         <section>
             <div class="services">
@@ -38,6 +39,7 @@
                     </div>
                 <?php endwhile ?>
             </div>
+            <?= spa_pagination();?>
         </section>
     </article>
 <?php else : ?>

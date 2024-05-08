@@ -179,24 +179,25 @@ function spa_pagination()
         return;
     }
 
-    echo '<ul class= "pagination">';
+    echo '<ul class="pagination">';
 
     foreach ($pages as $page) {
         $active = strpos($page, 'current');
 
         $class = "page-item";
 
-        if ($active) {
-            $class .= 'active';
-
-
-            echo '<li class=" ' . $class . '">';
-            echo str_replace('page-numbers', 'page-link', $page);
-            echo "</li>";
+        if ($active !== false) {
+            $class .= ' active';
         }
-        echo '</ul>';
+
+        echo '<li class="' . $class . '">';
+        echo str_replace('page-numbers', 'page-link', $page);
+        echo '</li>';
     }
+
+    echo '</ul>';
 }
+
 
 
 // affichage prix d'article

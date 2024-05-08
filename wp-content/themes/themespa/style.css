@@ -1370,11 +1370,13 @@ ul {
 }
 .arrow-rigth {
   position: absolute;
-  left: 90%;
-  top: -38px;
+  left: 86%;
+  top: -112px;
 }
 .arrow-left{
   position: absolute;
-  left: -5%;
-  top: -38px;
+  left: -2%;
+  top: -112px;
 }
+
+/* Front page Service carousel */

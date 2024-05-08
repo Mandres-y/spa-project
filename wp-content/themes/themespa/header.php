@@ -10,6 +10,7 @@
 
 <body>
   <div class="background">
+    <section>
       <div class="head">
         <div class="logo">
           <h1 class="logo-title">
@@ -18,7 +19,7 @@
         </div>
 
 
-        <!-- option pour charsetnger de langue -->
+        <!-- option pour changer de langue -->
         <div class="translate">
           <?= do_shortcode('[gtranslate]') ?>
         </div>
@@ -26,7 +27,7 @@
         <div class="register-button">
           <?php $user = wp_get_current_user(); ?>
           <?php if ($user->ID == 0) : ?>
-            <a class="original-button" href="<?= bloginfo('url'); ?>/connexion">Se connecter</a>
+            <a class="original-button mr-3" href="<?= bloginfo('url'); ?>/connexion">Se connecter</a>
             <a class="original-button" href="<?= bloginfo('url'); ?>/inscription">S'inscrire</a>
           <?php else : ?>
             <a href="<?= bloginfo('url'); ?>/wp-admin/profile.php" class="btn btn-success btn_readmore"><i class="fas fa-user-edit user"></i><span class="span">Mon pofil</span></a>
@@ -34,19 +35,13 @@
           <?php endif ?>
         </div>
       </div>
+      </section>
   </div>
 
   <section>
     <!-- barre de navigation -->
     <nav id="nav">
       <div class="navbar">
-        <!-- <ul class="lists">
-          <li> <a href="#"> ACCEUIL</a></li>
-          <li> <a href="#"> PAGES</a></li>
-          <li> <a href="#"> OFFRES</a></li>
-          <li> <a href="#"> CONTACTS</a></li>
-          <li> <a href="#"> PANIER</a></li>
-        </ul> -->
         <?php
         wp_nav_menu([
           'theme_location' => 'header',

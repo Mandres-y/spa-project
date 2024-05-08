@@ -15,6 +15,59 @@
         </div>
     </header>
 
+    <!-- <article class="pb-5">
+    <section>
+        <?php
+        $query = new WP_Query([
+            'post_type' => '', // Ajoutez ici votre type de publication personnalisé
+            'posts_per_page' => 3,
+            'post__not_in' => [get_the_ID()],
+        ]);
+        ?>
+        <?php if ($query->have_posts()) : ?>
+            <div class="services">
+                <h2 class="mt-5">Nos services</h2>
+            </div>
+            <div class="parent_card">
+                <?php while ($query->have_posts()) : $query->the_post(); ?>
+                    <div class="cards">
+                        <div class="card-thumbnails">
+                            <img src="<?php the_post_thumbnail_url() ?>">
+                            <?php if (get_post_meta(get_the_ID(), PromoMetaBox::META_KEY, true) === '1') : ?>
+                                <div class="promo">promo</div>
+                            <?php endif ?>
+                        </div>
+                        <div class="cards-content">
+                            <div class="cards-title">
+                                <?php the_title() ?>
+                            </div>
+                            <div class="cards-text">
+                                <?php the_excerpt() ?>
+                                <p class="tarif">
+                                    <b>Tarif :</b> À partir de <?= show_meta_price() ?>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="view-more">
+                            <a href="<?php the_permalink() ?>" class="btn btn_readmore">Voir plus</a>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
+            </div>
+            <?php
+            // Vérifier si le nombre total d'articles est supérieur à 3 pour afficher la pagination
+            if ($query->found_posts > 3) {
+                echo spa_pagination();
+            }
+            ?>
+        <?php else : ?>
+            <p>Pas d'article</p>
+        <?php endif ?>
+    </section>
+</article> -->
+
+
+
     <article>
         <section>
             <div class="temoignage pb-5">

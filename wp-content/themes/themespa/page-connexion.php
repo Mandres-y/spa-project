@@ -19,7 +19,7 @@ if (!empty($_POST)) {
 
 
 ?>
-<?php get_header() ?>
+<?php wp_head() ?>
 
 <h1 class="text-center my-5">Page de connexion</h1>
 
@@ -31,9 +31,12 @@ if (!empty($_POST)) {
 
 <?php endif ?>
 
-<div class="container col-10 mb-5">
-  <div class="card col-12 bgc-connect">
-    <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post">
+<div class="container col-4">
+  <div class="card col-12 align bgc-connect">
+    <form action="<?= $_SERVER['REQUEST_URI']; ?>" method="post" class="">
+    <div class="web_name text-center mt-4 display-4 btn_readmore">
+        <?php bloginfo('name') ?>
+        </div>
       <div class="form-group mt-5">
         <label for="user_login">Votre Pseudo:</label>
         <input type="user_login" class="form-control input-connect" id="user_login" name="user_login">
@@ -44,6 +47,9 @@ if (!empty($_POST)) {
       </div>
       <a href="<?= bloginfo('url'); ?>/wp-login.php?action=lostpassword">
         <label for="forgot_pwd" class="text-primary">Mots de passe oublier?</label>
+      </a>
+      <a href="<?= bloginfo('url'); ?>/inscription">
+        <label for="register_user" class="text-primary float-right">S'inscrire</label>
       </a>
       <div class="form-group form-check mt-3">
         <label class="form-check-label ">
@@ -57,4 +63,4 @@ if (!empty($_POST)) {
 </div>
 
 
-<?php get_footer() ?>
+<?php wp_footer() ?>

@@ -264,6 +264,9 @@ fichier qui gere la partie responsive du site
         height: 30px;
         font-size: small;
     }
+    .s_title{
+        font-size:32px;
+    }
 }
 
 @media screen and (max-width:420px) {
@@ -289,7 +292,7 @@ fichier qui gere la partie responsive du site
 
     .translate {
         margin-left: 15px;
-        margin-right: 15px;
+        margin-right: 2px;
     }
     .span{
         display: none;
@@ -301,5 +304,8 @@ fichier qui gere la partie responsive du site
     }
     section{
         width: 250px;
+    }
+    .s_title{
+        font-size: 22px;
     }
 }

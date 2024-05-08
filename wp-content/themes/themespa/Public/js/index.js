@@ -22,3 +22,4 @@ $(document).ready(function() {
         $('#nav').toggleClass('active')
     })
 })
+/* Front page Service carousel */
