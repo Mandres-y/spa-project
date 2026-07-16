@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Réservation en ligne — Lumeo Spa</title>
+  <meta name="description" content="Réservez votre soin en ligne : choix du soin, de la date et du créneau, puis paiement sécurisé. Confirmation immédiate par email.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-lumeo fixed-top" aria-label="Navigation principale">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Lumeo <span>Spa</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="soins.html">Nos soins</a></li>
+          <li class="nav-item"><a class="nav-link" href="spa.html">Le Spa</a></li>
+          <li class="nav-item"><a class="nav-link" href="offres.html">Offres &amp; Forfaits</a></li>
+          <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-lumeo-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span data-lang-label>FR</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" data-lang="fr">Français</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-lumeo active" aria-current="page" href="reservation.html">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-hero" aria-label="Titre de page">
+      <div class="container">
+        <span class="section-eyebrow">Réservation en ligne</span>
+        <h1 class="section-title">Réservez votre moment de détente</h1>
+        <p class="section-lead">Choisissez vos soins, votre créneau, et réglez en ligne : votre place est confirmée immédiatement par email.</p>
+      </div>
+    </header>
+
+    <section class="section pt-4" id="resa" aria-label="Tunnel de réservation">
+      <div class="container" style="max-width: 56rem;">
+
+        <div id="resa-tunnel">
+          <!-- ======================= STEPPER ======================= -->
+          <ol class="stepper list-unstyled mb-5" aria-label="Étapes de la réservation">
+            <li class="step is-active" data-etape="1"><span class="step-num">1</span>Soins</li>
+            <li class="step" data-etape="2"><span class="step-num">2</span>Date &amp; créneau</li>
+            <li class="step" data-etape="3"><span class="step-num">3</span>Vos coordonnées</li>
+            <li class="step" data-etape="4"><span class="step-num">4</span>Paiement</li>
+          </ol>
+
+          <!-- ======================= ÉTAPE 1 : SOINS ======================= -->
+          <div class="resa-panel is-active" data-etape="1">
+            <h2 class="h4 mb-1">Sélectionnez un ou plusieurs soins</h2>
+            <p class="soin-meta mb-4">Le règlement intégral en ligne est requis pour confirmer la réservation.</p>
+
+            <div class="list-group mb-3">
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="massage-signature" data-nom="Massage Signature Lumeo" data-prix="95" data-duree="60">
+                <span class="flex-grow-1">Massage Signature Lumeo <small class="text-muted">— 60 min</small></span><strong>95 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="deep-tissue" data-nom="Massage Deep Tissue" data-prix="130" data-duree="90">
+                <span class="flex-grow-1">Massage Deep Tissue <small class="text-muted">— 90 min</small></span><strong>130 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="duo-complicite" data-nom="Massage Duo Complicité" data-prix="180" data-duree="60">
+                <span class="flex-grow-1">Massage Duo Complicité <small class="text-muted">— 60 min, 2 pers.</small></span><strong>180 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="reflexologie" data-nom="Réflexologie plantaire" data-prix="55" data-duree="30">
+                <span class="flex-grow-1">Réflexologie plantaire <small class="text-muted">— 30 min</small></span><strong>55 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="eclat-express" data-nom="Soin Éclat Coup d'Œil" data-prix="50" data-duree="30">
+                <span class="flex-grow-1">Soin Éclat Coup d'Œil <small class="text-muted">— 30 min</small></span><strong>50 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="visage-hydra" data-nom="Soin Visage Hydra-Lumière" data-prix="85" data-duree="60">
+                <span class="flex-grow-1">Soin Visage Hydra-Lumière <small class="text-muted">— 60 min</small></span><strong>85 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="anti-age" data-nom="Soin Anti-Âge Précieux" data-prix="120" data-duree="75">
+                <span class="flex-grow-1">Soin Anti-Âge Précieux <small class="text-muted">— 75 min</small></span><strong>120 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="gommage-corps" data-nom="Gommage Fleur de Frangipanier" data-prix="70" data-duree="45">
+                <span class="flex-grow-1">Gommage Fleur de Frangipanier <small class="text-muted">— 45 min</small></span><strong>70 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="enveloppement" data-nom="Enveloppement Cocon de Soie" data-prix="90" data-duree="60">
+                <span class="flex-grow-1">Enveloppement Cocon de Soie <small class="text-muted">— 60 min</small></span><strong>90 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="rituel-evasion" data-nom="Rituel Évasion Polynésienne" data-prix="190" data-duree="120">
+                <span class="flex-grow-1">Rituel Évasion Polynésienne <small class="text-muted">— 120 min</small></span><strong>190 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="rituel-supreme" data-nom="Rituel Lumeo Suprême" data-prix="240" data-duree="150">
+                <span class="flex-grow-1">Rituel Lumeo Suprême <small class="text-muted">— 150 min</small></span><strong>240 €</strong>
+              </label>
+              <label class="list-group-item d-flex gap-3 align-items-center">
+                <input class="form-check-input flex-shrink-0" type="checkbox" name="soin" value="acces-piscine" data-nom="Accès Piscine &amp; Hammam" data-prix="45" data-duree="240">
+                <span class="flex-grow-1">Accès Piscine &amp; Hammam <small class="text-muted">— demi-journée</small></span><strong>45 €</strong>
+              </label>
+            </div>
+
+            <p class="text-danger d-none resa-erreur" role="alert"></p>
+            <div class="d-flex justify-content-end">
+              <button class="btn btn-lumeo" type="button" data-suivant>Continuer<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- ======================= ÉTAPE 2 : DATE & CRÉNEAU ======================= -->
+          <div class="resa-panel" data-etape="2">
+            <h2 class="h4 mb-1">Choisissez votre date et votre créneau</h2>
+            <p class="soin-meta mb-4">Calendrier de démonstration — en production, les disponibilités proviendront du planning global en temps réel.</p>
+
+            <div class="card card-lumeo p-3 p-md-4 mb-4">
+              <div class="mb-4">
+                <label class="form-label" for="resa-date">Date souhaitée</label>
+                <select class="form-select" id="resa-date">
+                  <option value="" selected>— Sélectionner une date —</option>
+                </select>
+              </div>
+              <fieldset>
+                <legend class="form-label fs-6">Créneaux disponibles</legend>
+                <div id="resa-creneaux"></div>
+              </fieldset>
+            </div>
+
+            <p class="text-danger d-none resa-erreur" role="alert"></p>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-lumeo-outline" type="button" data-precedent><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Retour</button>
+              <button class="btn btn-lumeo" type="button" data-suivant>Continuer<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- ======================= ÉTAPE 3 : COORDONNÉES ======================= -->
+          <div class="resa-panel" data-etape="3">
+            <h2 class="h4 mb-4">Vos coordonnées</h2>
+            <form class="card card-lumeo p-3 p-md-4 mb-4" id="resa-form-client" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="client-nom">Nom complet *</label>
+                  <input class="form-control" type="text" id="client-nom" required autocomplete="name">
+                  <div class="invalid-feedback">Merci d'indiquer votre nom.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="client-email">Email *</label>
+                  <input class="form-control" type="email" id="client-email" required autocomplete="email">
+                  <div class="invalid-feedback">Merci d'indiquer un email valide (confirmation envoyée par email).</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="client-tel">Téléphone *</label>
+                  <input class="form-control" type="tel" id="client-tel" required autocomplete="tel" pattern="[0-9+ ]{6,20}">
+                  <div class="invalid-feedback">Merci d'indiquer un numéro de téléphone valide.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="client-demandes">Demandes spécifiques <span class="fw-normal text-muted">(optionnel)</span></label>
+                  <textarea class="form-control" id="client-demandes" rows="3" placeholder="Allergies, femme enceinte, préférence d'intensité du massage…"></textarea>
+                </div>
+              </div>
+            </form>
+            <div class="d-flex justify-content-between">
+              <button class="btn btn-lumeo-outline" type="button" data-precedent><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Retour</button>
+              <button class="btn btn-lumeo" type="button" data-suivant>Continuer<i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <!-- ======================= ÉTAPE 4 : RÉCAP + PAIEMENT ======================= -->
+          <div class="resa-panel" data-etape="4">
+            <h2 class="h4 mb-4">Récapitulatif &amp; paiement</h2>
+            <div class="row g-4">
+              <div class="col-lg-6">
+                <div class="card card-lumeo p-3 p-md-4 h-100">
+                  <h3 class="h6 text-uppercase" style="letter-spacing:.08em;">Votre réservation</h3>
+                  <ul class="list-group list-group-flush mb-3" id="recap-soins"></ul>
+                  <p class="mb-1"><i class="bi bi-calendar3 me-2 text-primary" aria-hidden="true"></i><span id="recap-date">—</span></p>
+                  <p class="mb-3"><i class="bi bi-person me-2 text-primary" aria-hidden="true"></i><span id="recap-client">—</span></p>
+                  <p class="d-flex justify-content-between border-top pt-3 mb-0">
+                    <strong>Total à régler</strong><span class="soin-prix" id="recap-total">0 €</span>
+                  </p>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <form class="card card-lumeo p-3 p-md-4 h-100" id="resa-form-paiement" novalidate>
+                  <h3 class="h6 text-uppercase" style="letter-spacing:.08em;">Paiement sécurisé <i class="bi bi-shield-lock ms-1 text-primary" aria-hidden="true"></i></h3>
+                  <p class="soin-meta">Démonstration — aucune transaction réelle. Le prestataire (Stripe, PayPal…) sera intégré en production.</p>
+                  <div class="mb-3">
+                    <label class="form-label" for="cb-nom">Titulaire de la carte *</label>
+                    <input class="form-control" type="text" id="cb-nom" required autocomplete="cc-name">
+                    <div class="invalid-feedback">Merci d'indiquer le titulaire de la carte.</div>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label" for="cb-numero">Numéro de carte *</label>
+                    <input class="form-control" type="text" id="cb-numero" required inputmode="numeric" pattern="[0-9 ]{12,23}" placeholder="1234 5678 9012 3456">
+                    <div class="invalid-feedback">Merci d'indiquer un numéro de carte valide.</div>
+                  </div>
+                  <div class="row g-3 mb-4">
+                    <div class="col-6">
+                      <label class="form-label" for="cb-exp">Expiration *</label>
+                      <input class="form-control" type="text" id="cb-exp" required pattern="(0[1-9]|1[0-2])/[0-9]{2}" placeholder="MM/AA">
+                      <div class="invalid-feedback">Format attendu : MM/AA.</div>
+                    </div>
+                    <div class="col-6">
+                      <label class="form-label" for="cb-cvc">CVC *</label>
+                      <input class="form-control" type="text" id="cb-cvc" required inputmode="numeric" pattern="[0-9]{3,4}" placeholder="123">
+                      <div class="invalid-feedback">3 ou 4 chiffres au dos de la carte.</div>
+                    </div>
+                  </div>
+                  <button class="btn btn-lumeo w-100" type="submit"><i class="bi bi-lock me-2" aria-hidden="true"></i>Payer et confirmer</button>
+                </form>
+              </div>
+            </div>
+            <div class="d-flex justify-content-start mt-4">
+              <button class="btn btn-lumeo-outline" type="button" data-precedent><i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Retour</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================= CONFIRMATION ======================= -->
+        <div class="d-none text-center" id="resa-confirmation">
+          <div class="card card-lumeo p-4 p-md-5">
+            <div class="icon-circle mx-auto mb-3" style="width:4.5rem;height:4.5rem;font-size:2rem;"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+            <h2 class="section-title">Réservation confirmée !</h2>
+            <p class="section-lead mx-auto mb-1">Nous vous attendons le <strong id="conf-date"></strong>.</p>
+            <p class="section-lead mx-auto">Un email de confirmation vient de vous être envoyé, avec le détail de vos soins et notre politique d'annulation.</p>
+            <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+              <a class="btn btn-lumeo" href="index.html">Retour à l'accueil</a>
+              <a class="btn btn-lumeo-outline" href="spa.html">Préparer votre venue</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lumeo" aria-label="Pied de page">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <p class="navbar-brand d-block mb-2" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;">Lumeo <span style="color:var(--lumeo-secondary);">Spa</span></p>
+          <p class="mb-3">L'écrin bien-être du Canopée Resort : massages, soins, rituels signature, piscine intérieure et hammam.</p>
+          <div class="d-flex gap-2">
+            <a class="social-link" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5 class="mb-3">Navigation</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="soins.html">Nos soins</a></li>
+            <li class="mb-2"><a href="reservation.html">Réservation</a></li>
+            <li class="mb-2"><a href="offres.html">Offres &amp; Forfaits</a></li>
+            <li class="mb-2"><a href="galerie.html">Galerie</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Contact</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Route des Plages, Nosy Be</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+261200000000">+261 20 00 000 00</a></li>
+            <li class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:contact@lumeospa.com">contact@lumeospa.com</a></li>
+            <li class="mb-2"><i class="bi bi-clock me-2" aria-hidden="true"></i>7j/7 — 9h00 à 19h30</li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Informations légales</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="legal.html#mentions">Mentions légales</a></li>
+            <li class="mb-2"><a href="legal.html#cgv">Conditions générales de vente</a></li>
+            <li class="mb-2"><a href="legal.html#confidentialite">Politique de confidentialité</a></li>
+            <li class="mb-2"><a href="legal.html#annulation">Politique d'annulation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
+        <span>Maquette front — HTML / CSS / Bootstrap / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

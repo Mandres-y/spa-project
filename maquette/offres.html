@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offres &amp; Forfaits — Lumeo Spa</title>
+  <meta name="description" content="Forfaits duo, journée détente et offres saisonnières : les formules bien-être de Lumeo Spa à prix doux.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-lumeo fixed-top" aria-label="Navigation principale">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Lumeo <span>Spa</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="soins.html">Nos soins</a></li>
+          <li class="nav-item"><a class="nav-link" href="spa.html">Le Spa</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="offres.html">Offres &amp; Forfaits</a></li>
+          <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-lumeo-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span data-lang-label>FR</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" data-lang="fr">Français</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-lumeo" href="reservation.html">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-hero" aria-label="Titre de page">
+      <div class="container">
+        <span class="section-eyebrow">Formules &amp; bons plans</span>
+        <h1 class="section-title">Offres &amp; Forfaits</h1>
+        <p class="section-lead">Des formules pensées pour prolonger le plaisir : à deux, à la journée, ou au fil des saisons.</p>
+      </div>
+    </header>
+
+    <section class="section pt-4" aria-labelledby="titre-forfaits">
+      <div class="container">
+        <h2 class="visually-hidden" id="titre-forfaits">Nos forfaits</h2>
+        <div class="row g-4">
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-lumeo text-center h-100">
+              <img class="card-img-top" src="assets/img/massage.svg" alt="Cabine double pour le forfait duo" loading="lazy">
+              <div class="card-body p-4">
+                <span class="badge-lumeo mb-3">À deux</span>
+                <h3 class="h4">Forfait Duo Harmonie</h3>
+                <p class="soin-meta">Massage duo 60 min, accès piscine &amp; hammam et coupe de champagne à la tisanerie.</p>
+                <p class="offre-prix mb-0">220 €</p>
+                <p class="soin-meta mb-3">pour 2 personnes — <s>270 €</s></p>
+                <a class="btn btn-lumeo" href="reservation.html?soin=duo-complicite">Réserver ce forfait</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-lumeo text-center border-2 h-100" style="border-color: var(--lumeo-cta);">
+              <img class="card-img-top" src="assets/img/repos.svg" alt="Salle de repos pour la journée détente" loading="lazy">
+              <div class="card-body p-4">
+                <span class="badge-lumeo mb-3" style="background-color: var(--lumeo-cta); color: #fff; border-color: var(--lumeo-cta);">Le plus demandé</span>
+                <h3 class="h4">Journée Détente</h3>
+                <p class="soin-meta">Accès aux espaces bien-être toute la journée, massage signature 60 min, déjeuner léger et infusions.</p>
+                <p class="offre-prix mb-0">165 €</p>
+                <p class="soin-meta mb-3">par personne — <s>195 €</s></p>
+                <a class="btn btn-lumeo" href="reservation.html?soin=massage-signature">Réserver ce forfait</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <article class="card card-lumeo text-center h-100">
+              <img class="card-img-top" src="assets/img/rituel.svg" alt="Rituel saisonnier aux fleurs" loading="lazy">
+              <div class="card-body p-4">
+                <span class="badge-lumeo mb-3">Édition limitée</span>
+                <h3 class="h4">Évasion d'Hiver Austral</h3>
+                <p class="soin-meta">Jusqu'au 31 août : gommage chauffant, enveloppement cocon et massage aux pierres chaudes 75 min.</p>
+                <p class="offre-prix mb-0">145 €</p>
+                <p class="soin-meta mb-3">par personne — <s>175 €</s></p>
+                <a class="btn btn-lumeo" href="reservation.html?soin=enveloppement">Réserver ce forfait</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= AVANTAGES FORFAITS ======================= -->
+    <section class="section section-alt" aria-labelledby="titre-inclus">
+      <div class="container">
+        <div class="text-center mb-5">
+          <span class="section-eyebrow">Toujours inclus</span>
+          <h2 class="section-title" id="titre-inclus">Dans chaque forfait</h2>
+        </div>
+        <div class="row g-4 text-center">
+          <div class="col-sm-6 col-lg-3">
+            <div class="icon-circle mb-3"><i class="bi bi-cup-hot" aria-hidden="true"></i></div>
+            <h3 class="h6">Tisanerie à volonté</h3>
+            <p class="soin-meta">Infusions détox, thés parfumés et fruits frais.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="icon-circle mb-3"><i class="bi bi-basket" aria-hidden="true"></i></div>
+            <h3 class="h6">Kit bien-être</h3>
+            <p class="soin-meta">Peignoir, serviettes et chaussons fournis.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="icon-circle mb-3"><i class="bi bi-water" aria-hidden="true"></i></div>
+            <h3 class="h6">Espaces d'eau</h3>
+            <p class="soin-meta">Piscine, hammam et sauna en accès libre.</p>
+          </div>
+          <div class="col-sm-6 col-lg-3">
+            <div class="icon-circle mb-3"><i class="bi bi-arrow-repeat" aria-hidden="true"></i></div>
+            <h3 class="h6">Report flexible</h3>
+            <p class="soin-meta">Report gratuit jusqu'à 48 h avant votre venue.</p>
+          </div>
+        </div>
+        <div class="text-center mt-5">
+          <a class="btn btn-lumeo btn-lg" href="reservation.html">Réserver maintenant</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lumeo" aria-label="Pied de page">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <p class="navbar-brand d-block mb-2" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;">Lumeo <span style="color:var(--lumeo-secondary);">Spa</span></p>
+          <p class="mb-3">L'écrin bien-être du Canopée Resort : massages, soins, rituels signature, piscine intérieure et hammam.</p>
+          <div class="d-flex gap-2">
+            <a class="social-link" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5 class="mb-3">Navigation</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="soins.html">Nos soins</a></li>
+            <li class="mb-2"><a href="reservation.html">Réservation</a></li>
+            <li class="mb-2"><a href="offres.html">Offres &amp; Forfaits</a></li>
+            <li class="mb-2"><a href="galerie.html">Galerie</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Contact</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Route des Plages, Nosy Be</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+261200000000">+261 20 00 000 00</a></li>
+            <li class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:contact@lumeospa.com">contact@lumeospa.com</a></li>
+            <li class="mb-2"><i class="bi bi-clock me-2" aria-hidden="true"></i>7j/7 — 9h00 à 19h30</li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Informations légales</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="legal.html#mentions">Mentions légales</a></li>
+            <li class="mb-2"><a href="legal.html#cgv">Conditions générales de vente</a></li>
+            <li class="mb-2"><a href="legal.html#confidentialite">Politique de confidentialité</a></li>
+            <li class="mb-2"><a href="legal.html#annulation">Politique d'annulation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
+        <span>Maquette front — HTML / CSS / Bootstrap / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

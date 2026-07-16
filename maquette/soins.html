@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nos soins &amp; prestations — Lumeo Spa</title>
+  <meta name="description" content="Massages, soins du visage, soins du corps, rituels signature et accès piscine/hammam : découvrez la carte des soins de Lumeo Spa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-lumeo fixed-top" aria-label="Navigation principale">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Lumeo <span>Spa</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="soins.html">Nos soins</a></li>
+          <li class="nav-item"><a class="nav-link" href="spa.html">Le Spa</a></li>
+          <li class="nav-item"><a class="nav-link" href="offres.html">Offres &amp; Forfaits</a></li>
+          <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-lumeo-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span data-lang-label>FR</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" data-lang="fr">Français</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-lumeo" href="reservation.html">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-hero" aria-label="Titre de page">
+      <div class="container">
+        <span class="section-eyebrow">La carte des soins</span>
+        <h1 class="section-title">Nos soins &amp; prestations</h1>
+        <p class="section-lead">Massages, soins du visage et du corps, rituels signature, accès aux espaces bien-être : composez votre moment de détente.</p>
+      </div>
+    </header>
+
+    <!-- ======================= FILTRES ======================= -->
+    <section class="section pt-4" aria-labelledby="titre-filtres">
+      <div class="container">
+        <h2 class="visually-hidden" id="titre-filtres">Filtrer les soins</h2>
+        <form class="card card-lumeo p-3 p-md-4 mb-5">
+          <div class="row g-3 align-items-end">
+            <div class="col-md-4">
+              <label class="form-label" for="filtre-categorie">Catégorie</label>
+              <select class="form-select" id="filtre-categorie">
+                <option value="toutes" selected>Toutes les catégories</option>
+                <option value="massages">Massages</option>
+                <option value="visage">Soins du visage</option>
+                <option value="corps">Soins du corps</option>
+                <option value="rituels">Rituels signature</option>
+                <option value="acces">Piscine &amp; hammam</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="filtre-duree">Durée</label>
+              <select class="form-select" id="filtre-duree">
+                <option value="toutes" selected>Toutes les durées</option>
+                <option value="court">30 min ou moins</option>
+                <option value="moyen">30 à 60 min</option>
+                <option value="long">Plus de 60 min</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="filtre-prix">Budget</label>
+              <select class="form-select" id="filtre-prix">
+                <option value="tous" selected>Tous les budgets</option>
+                <option value="eco">Moins de 60 €</option>
+                <option value="confort">60 € à 100 €</option>
+                <option value="premium">Plus de 100 €</option>
+              </select>
+            </div>
+            <div class="col-md-2 text-md-end">
+              <p class="mb-0 soin-meta"><strong id="soins-count">12</strong> soin(s)</p>
+            </div>
+          </div>
+        </form>
+
+        <!-- ======================= GRILLE DES SOINS ======================= -->
+        <div class="row g-4" id="soins-grid">
+
+          <div class="col-sm-6 col-lg-4" data-categorie="massages" data-duree="60" data-prix="95">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/massage.svg" alt="Massage aux huiles chaudes" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Massage</span>
+                <h3 class="h5">Massage Signature Lumeo</h3>
+                <p class="soin-meta">Notre massage emblématique aux huiles tièdes de frangipanier, alliant gestes enveloppants et pressions profondes.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</p>
+                <p class="soin-prix mb-3">95 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=massage-signature">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="massages" data-duree="90" data-prix="130">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/massage.svg" alt="Massage deep tissue du dos" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Massage</span>
+                <h3 class="h5">Massage Deep Tissue</h3>
+                <p class="soin-meta">Un travail musculaire profond pour dénouer les tensions installées, idéal après le sport ou un long voyage.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>90 min</p>
+                <p class="soin-prix mb-3">130 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=deep-tissue">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="massages" data-duree="60" data-prix="180">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/massage.svg" alt="Cabine duo pour massage en couple" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Massage</span>
+                <h3 class="h5">Massage Duo Complicité</h3>
+                <p class="soin-meta">Un moment à deux dans notre cabine double, avec massage relaxant synchronisé et tisanerie privative.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min — 2 personnes</p>
+                <p class="soin-prix mb-3">180 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=duo-complicite">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="massages" data-duree="30" data-prix="55">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/repos.svg" alt="Réflexologie plantaire" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Massage</span>
+                <h3 class="h5">Réflexologie plantaire</h3>
+                <p class="soin-meta">Stimulation des zones réflexes du pied pour relancer l'énergie et apaiser le corps tout entier.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</p>
+                <p class="soin-prix mb-3">55 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=reflexologie">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="visage" data-duree="30" data-prix="50">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/visage.svg" alt="Soin du visage express" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Visage</span>
+                <h3 class="h5">Soin Éclat Coup d'Œil</h3>
+                <p class="soin-meta">Nettoyage, gommage doux et masque éclat : le coup de frais express avant une soirée.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>30 min</p>
+                <p class="soin-prix mb-3">50 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=eclat-express">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="visage" data-duree="60" data-prix="85">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/visage.svg" alt="Soin du visage hydratant" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Visage</span>
+                <h3 class="h5">Soin Visage Hydra-Lumière</h3>
+                <p class="soin-meta">Soin hydratant complet aux actifs naturels, modelage du visage et masque repulpant.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</p>
+                <p class="soin-prix mb-3">85 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=visage-hydra">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="visage" data-duree="75" data-prix="120">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/visage.svg" alt="Soin du visage anti-âge" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Visage</span>
+                <h3 class="h5">Soin Anti-Âge Précieux</h3>
+                <p class="soin-meta">Protocole liftant et régénérant : massage kobido, sérum précieux et masque tenseur.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>75 min</p>
+                <p class="soin-prix mb-3">120 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=anti-age">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="corps" data-duree="45" data-prix="70">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/corps.svg" alt="Gommage du corps aux fleurs" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Corps</span>
+                <h3 class="h5">Gommage Fleur de Frangipanier</h3>
+                <p class="soin-meta">Exfoliation délicate au sucre de canne et fleurs, pour une peau douce et satinée.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>45 min</p>
+                <p class="soin-prix mb-3">70 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=gommage-corps">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="corps" data-duree="60" data-prix="90">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/corps.svg" alt="Enveloppement du corps" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Corps</span>
+                <h3 class="h5">Enveloppement Cocon de Soie</h3>
+                <p class="soin-meta">Enveloppement nourrissant au beurre de karité, sous une couverture chauffante, avec massage du cuir chevelu.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>60 min</p>
+                <p class="soin-prix mb-3">90 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=enveloppement">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="rituels" data-duree="120" data-prix="190">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/rituel.svg" alt="Rituel bien-être polynésien" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Rituel</span>
+                <h3 class="h5">Rituel Évasion Polynésienne</h3>
+                <p class="soin-meta">Gommage au monoï, massage lomi-lomi et soin du visage éclat : deux heures de voyage sensoriel.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>120 min</p>
+                <p class="soin-prix mb-3">190 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=rituel-evasion">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="rituels" data-duree="150" data-prix="240">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/rituel.svg" alt="Rituel signature complet" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Rituel</span>
+                <h3 class="h5">Rituel Lumeo Suprême</h3>
+                <p class="soin-meta">L'expérience absolue : hammam privatif, gommage, massage signature 90 min et soin du visage complet.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>150 min</p>
+                <p class="soin-prix mb-3">240 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=rituel-supreme">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-sm-6 col-lg-4" data-categorie="acces" data-duree="240" data-prix="45">
+            <article class="card card-lumeo h-100">
+              <img class="card-img-top" src="assets/img/piscine.svg" alt="Piscine intérieure et hammam" loading="lazy">
+              <div class="card-body">
+                <span class="badge-lumeo mb-2">Piscine &amp; hammam</span>
+                <h3 class="h5">Accès Piscine &amp; Hammam</h3>
+                <p class="soin-meta">Demi-journée d'accès libre : piscine intérieure chauffée, hammam, sauna, salle de repos et tisanerie.</p>
+                <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i>Demi-journée (4 h)</p>
+                <p class="soin-prix mb-3">45 €</p>
+                <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=acces-piscine">Réserver ce soin</a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+
+        <p class="text-center soin-meta mt-4 d-none" id="soins-aucun">
+          Aucun soin ne correspond à ces critères — essayez d'élargir vos filtres.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lumeo" aria-label="Pied de page">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <p class="navbar-brand d-block mb-2" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;">Lumeo <span style="color:var(--lumeo-secondary);">Spa</span></p>
+          <p class="mb-3">L'écrin bien-être du Canopée Resort : massages, soins, rituels signature, piscine intérieure et hammam.</p>
+          <div class="d-flex gap-2">
+            <a class="social-link" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5 class="mb-3">Navigation</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="soins.html">Nos soins</a></li>
+            <li class="mb-2"><a href="reservation.html">Réservation</a></li>
+            <li class="mb-2"><a href="offres.html">Offres &amp; Forfaits</a></li>
+            <li class="mb-2"><a href="galerie.html">Galerie</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Contact</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Route des Plages, Nosy Be</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+261200000000">+261 20 00 000 00</a></li>
+            <li class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:contact@lumeospa.com">contact@lumeospa.com</a></li>
+            <li class="mb-2"><i class="bi bi-clock me-2" aria-hidden="true"></i>7j/7 — 9h00 à 19h30</li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Informations légales</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="legal.html#mentions">Mentions légales</a></li>
+            <li class="mb-2"><a href="legal.html#cgv">Conditions générales de vente</a></li>
+            <li class="mb-2"><a href="legal.html#confidentialite">Politique de confidentialité</a></li>
+            <li class="mb-2"><a href="legal.html#annulation">Politique d'annulation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
+        <span>Maquette front — HTML / CSS / Bootstrap / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

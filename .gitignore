@@ -36,6 +36,12 @@ wp-config.php
 # htaccess
 /.htaccess
 
+# AI tools
+.ai*/
+.claude/
+.cursor/
+.context/
+
 # All plugins
 #
 # Note: If you wish to whitelist plugins,

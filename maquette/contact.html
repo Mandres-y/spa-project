@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact &amp; accès — Lumeo Spa</title>
+  <meta name="description" content="Contactez Lumeo Spa : formulaire, téléphone, email, horaires d'ouverture et plan d'accès au Canopée Resort.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-lumeo fixed-top" aria-label="Navigation principale">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Lumeo <span>Spa</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMain">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="soins.html">Nos soins</a></li>
+          <li class="nav-item"><a class="nav-link" href="spa.html">Le Spa</a></li>
+          <li class="nav-item"><a class="nav-link" href="offres.html">Offres &amp; Forfaits</a></li>
+          <li class="nav-item"><a class="nav-link" href="galerie.html">Galerie</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <div class="dropdown">
+            <button class="btn btn-sm btn-lumeo-outline dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Choisir la langue">
+              <i class="bi bi-globe2 me-1" aria-hidden="true"></i><span data-lang-label>FR</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#" data-lang="fr">Français</a></li>
+              <li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
+            </ul>
+          </div>
+          <a class="btn btn-lumeo" href="reservation.html">Réserver</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="page-hero" aria-label="Titre de page">
+      <div class="container">
+        <span class="section-eyebrow">On vous écoute</span>
+        <h1 class="section-title">Contact &amp; accès</h1>
+        <p class="section-lead">Une question sur un soin, une demande particulière, un événement privé ? Écrivez-nous, nous répondons sous 24 h.</p>
+      </div>
+    </header>
+
+    <section class="section pt-4" aria-label="Formulaire et coordonnées">
+      <div class="container">
+        <div class="row g-4 g-lg-5">
+
+          <!-- ======================= FORMULAIRE ======================= -->
+          <div class="col-lg-7">
+            <form class="card card-lumeo p-4 needs-validation" id="contact-form" novalidate>
+              <h2 class="h4 mb-4">Envoyez-nous un message</h2>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label" for="ct-nom">Nom complet *</label>
+                  <input class="form-control" type="text" id="ct-nom" required autocomplete="name">
+                  <div class="invalid-feedback">Merci d'indiquer votre nom.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="ct-email">Email *</label>
+                  <input class="form-control" type="email" id="ct-email" required autocomplete="email">
+                  <div class="invalid-feedback">Merci d'indiquer un email valide.</div>
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="ct-tel">Téléphone <span class="fw-normal text-muted">(optionnel)</span></label>
+                  <input class="form-control" type="tel" id="ct-tel" autocomplete="tel">
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label" for="ct-sujet">Sujet *</label>
+                  <select class="form-select" id="ct-sujet" required>
+                    <option value="" selected>— Choisir un sujet —</option>
+                    <option>Renseignement sur un soin</option>
+                    <option>Réservation de groupe / événement</option>
+                    <option>Modification d'une réservation</option>
+                    <option>Autre demande</option>
+                  </select>
+                  <div class="invalid-feedback">Merci de choisir un sujet.</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="ct-message">Votre message *</label>
+                  <textarea class="form-control" id="ct-message" rows="5" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Votre message doit contenir au moins 10 caractères.</div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check">
+                    <input class="form-check-input" type="checkbox" id="ct-rgpd" required>
+                    <label class="form-check-label" for="ct-rgpd">
+                      J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la <a href="legal.html#confidentialite">politique de confidentialité</a>. *
+                    </label>
+                    <div class="invalid-feedback">Votre consentement est nécessaire pour traiter la demande.</div>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <button class="btn btn-lumeo" type="submit"><i class="bi bi-send me-2" aria-hidden="true"></i>Envoyer le message</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="card card-lumeo p-4 text-center d-none" id="contact-success" role="status">
+              <div class="icon-circle mx-auto mb-3"><i class="bi bi-check-lg" aria-hidden="true"></i></div>
+              <h2 class="h4">Message envoyé !</h2>
+              <p class="soin-meta mb-0">Merci pour votre message — notre équipe vous répondra sous 24 h. (Maquette : aucun email réellement envoyé.)</p>
+            </div>
+          </div>
+
+          <!-- ======================= COORDONNÉES ======================= -->
+          <div class="col-lg-5">
+            <div class="card card-lumeo p-4 mb-4">
+              <h2 class="h5 mb-3">Coordonnées</h2>
+              <ul class="list-unstyled mb-0">
+                <li class="mb-3"><i class="bi bi-geo-alt me-2 text-primary" aria-hidden="true"></i>Lumeo Spa — Hôtel Canopée Resort<br><span class="ms-4">Route des Plages, Nosy Be, Madagascar</span></li>
+                <li class="mb-3"><i class="bi bi-telephone me-2 text-primary" aria-hidden="true"></i><a href="tel:+261200000000">+261 20 00 000 00</a></li>
+                <li class="mb-0"><i class="bi bi-envelope me-2 text-primary" aria-hidden="true"></i><a href="mailto:contact@lumeospa.com">contact@lumeospa.com</a></li>
+              </ul>
+            </div>
+            <div class="card card-lumeo p-4 mb-4">
+              <h2 class="h5 mb-3">Horaires d'ouverture</h2>
+              <ul class="list-unstyled mb-0">
+                <li class="d-flex justify-content-between mb-2"><span>Lundi — Vendredi</span><strong>9h00 – 19h30</strong></li>
+                <li class="d-flex justify-content-between mb-2"><span>Samedi</span><strong>9h00 – 20h00</strong></li>
+                <li class="d-flex justify-content-between mb-0"><span>Dimanche &amp; fériés</span><strong>10h00 – 19h00</strong></li>
+              </ul>
+            </div>
+            <div class="card card-lumeo p-4">
+              <h2 class="h5 mb-3">Suivez-nous</h2>
+              <div class="d-flex gap-2">
+                <a class="btn btn-lumeo-outline btn-sm" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+                <a class="btn btn-lumeo-outline btn-sm" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+                <a class="btn btn-lumeo-outline btn-sm" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ======================= CARTE ======================= -->
+        <div class="mt-5">
+          <div class="map-placeholder" role="img" aria-label="Carte de localisation du spa (intégration Google Maps à venir)">
+            <i class="bi bi-map display-4 mb-2" aria-hidden="true"></i>
+            <p class="mb-0 fw-semibold">Carte Google Maps</p>
+            <p class="mb-0">Intégration prévue lors du passage sur WordPress — Hôtel Canopée Resort, Route des Plages, Nosy Be</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-lumeo" aria-label="Pied de page">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <p class="navbar-brand d-block mb-2" style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;">Lumeo <span style="color:var(--lumeo-secondary);">Spa</span></p>
+          <p class="mb-3">L'écrin bien-être du Canopée Resort : massages, soins, rituels signature, piscine intérieure et hammam.</p>
+          <div class="d-flex gap-2">
+            <a class="social-link" href="#" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
+            <a class="social-link" href="#" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-2">
+          <h5 class="mb-3">Navigation</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="soins.html">Nos soins</a></li>
+            <li class="mb-2"><a href="reservation.html">Réservation</a></li>
+            <li class="mb-2"><a href="offres.html">Offres &amp; Forfaits</a></li>
+            <li class="mb-2"><a href="galerie.html">Galerie</a></li>
+            <li class="mb-2"><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Contact</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Route des Plages, Nosy Be</li>
+            <li class="mb-2"><i class="bi bi-telephone me-2" aria-hidden="true"></i><a href="tel:+261200000000">+261 20 00 000 00</a></li>
+            <li class="mb-2"><i class="bi bi-envelope me-2" aria-hidden="true"></i><a href="mailto:contact@lumeospa.com">contact@lumeospa.com</a></li>
+            <li class="mb-2"><i class="bi bi-clock me-2" aria-hidden="true"></i>7j/7 — 9h00 à 19h30</li>
+          </ul>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <h5 class="mb-3">Informations légales</h5>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a href="legal.html#mentions">Mentions légales</a></li>
+            <li class="mb-2"><a href="legal.html#cgv">Conditions générales de vente</a></li>
+            <li class="mb-2"><a href="legal.html#confidentialite">Politique de confidentialité</a></li>
+            <li class="mb-2"><a href="legal.html#annulation">Politique d'annulation</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
+        <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
+        <span>Maquette front — HTML / CSS / Bootstrap / JS</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
