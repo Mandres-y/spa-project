@@ -49,7 +49,7 @@ function spa_setup() {
 	// This theme uses wp_nav_menu() in one location.
 	register_nav_menus(
 		array(
-			'menu-1' => esc_html__( 'Primary', 'spa' ),
+			'menu' => esc_html__( 'Primary', 'spa' ),
 		)
 	);
 
@@ -114,65 +114,52 @@ function spa_content_width() {
 }
 add_action( 'after_setup_theme', 'spa_content_width', 0 );
 
-/**
- * Register widget area.
- *
- * @link https://developer.wordpress.org/themes/functionality/sidebars/#registering-a-sidebar
- */
-function spa_widgets_init() {
-	register_sidebar(
-		array(
-			'name'          => esc_html__( 'Sidebar', 'spa' ),
-			'id'            => 'sidebar-1',
-			'description'   => esc_html__( 'Add widgets here.', 'spa' ),
-			'before_widget' => '<section id="%1$s" class="widget %2$s">',
-			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="widget-title">',
-			'after_title'   => '</h2>',
-		)
-	);
-}
-add_action( 'widgets_init', 'spa_widgets_init' );
 
-/**
- * Enqueue scripts and styles.
- */
 function spa_scripts() {
-	wp_enqueue_style( 'spa-style', get_stylesheet_uri(), array(), _S_VERSION );
-	wp_style_add_data( 'spa-style', 'rtl', 'replace' );
 
-	wp_enqueue_script( 'spa-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
+	// Bootstrap CSS
+	wp_enqueue_style(
+		'bootstrap',
+		'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
+		array(),
+		'5.3.3'
+	);
 
-	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
-		wp_enqueue_script( 'comment-reply' );
-	}
+	// Bootstrap Icons
+	wp_enqueue_style(
+		'bootstrap-icons',
+		'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css',
+		array(),
+		'1.11.3'
+	);
+
+	// Style du thème
+	wp_enqueue_style(
+		'spa-style',
+		get_template_directory_uri() . '/assets/css/style.css',
+		array('bootstrap'),
+		filemtime(get_template_directory() . '/assets/css/style.css')
+	);
+
+	// Bootstrap JS
+	wp_enqueue_script(
+		'bootstrap',
+		'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js',
+		array(),
+		'5.3.3',
+		true
+	);
+
+	// JS du thème
+	wp_enqueue_script(
+		'spa-main',
+		get_template_directory_uri() . '/assets/js/main.js',
+		array('bootstrap'),
+		filemtime(get_template_directory() . '/assets/js/main.js'),
+		true
+	);
+
 }
 add_action( 'wp_enqueue_scripts', 'spa_scripts' );
 
-/**
- * Implement the Custom Header feature.
- */
-require get_template_directory() . '/inc/custom-header.php';
-
-/**
- * Custom template tags for this theme.
- */
-require get_template_directory() . '/inc/template-tags.php';
-
-/**
- * Functions which enhance the theme by hooking into WordPress.
- */
-require get_template_directory() . '/inc/template-functions.php';
-
-/**
- * Customizer additions.
- */
-require get_template_directory() . '/inc/customizer.php';
-
-/**
- * Load Jetpack compatibility file.
- */
-if ( defined( 'JETPACK__VERSION' ) ) {
-	require get_template_directory() . '/inc/jetpack.php';
-}
 
