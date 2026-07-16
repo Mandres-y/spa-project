@@ -1,0 +1,8 @@
+*
+!.gitignore
+!wp-content/
+!wp-content/themes/
+!wp-content/themes/spa/
+!wp-content/themes/spa/**
+wp-content/themes/*
+!wp-content/themes/spa/
