@@ -1,0 +1,474 @@
+/* ============================================================
+   Lumeo Spa — Design system (ui-ux-pro-max)
+   Style : Soft UI Evolution — ombres douces, contrastes AA+
+   Palette : rose poudré + lavande | Typo : Playfair Display / Inter
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+  --lumeo-primary: #EC4899;
+  --lumeo-primary-dark: #DB2777;
+  --lumeo-secondary: #F9A8D4;
+  --lumeo-cta: #8B5CF6;
+  --lumeo-cta-dark: #7C3AED;
+  --lumeo-bg: #FDF2F8;
+  --lumeo-bg-alt: #FFFFFF;
+  --lumeo-heading: #831843;
+  --lumeo-text: #4A2B3A;
+  --lumeo-muted: #7A5A6B;
+  --lumeo-border: #F3D6E4;
+  --lumeo-shadow-sm: 0 4px 14px rgba(131, 24, 67, 0.07);
+  --lumeo-shadow: 0 10px 30px rgba(131, 24, 67, 0.10);
+  --lumeo-shadow-lg: 0 18px 45px rgba(131, 24, 67, 0.14);
+  --lumeo-radius: 1.25rem;
+
+  /* Surcharges Bootstrap */
+  --bs-primary: var(--lumeo-primary);
+  --bs-body-font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --bs-body-color: var(--lumeo-text);
+  --bs-body-bg: var(--lumeo-bg);
+  --bs-link-color: var(--lumeo-primary-dark);
+  --bs-link-hover-color: var(--lumeo-heading);
+  /* Bootstrap 5.3 colore les liens via les variables -rgb : à surcharger aussi */
+  --bs-link-color-rgb: 219, 39, 119;
+  --bs-link-hover-color-rgb: 131, 24, 67;
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--lumeo-text);
+  background-color: var(--lumeo-bg);
+  line-height: 1.65;
+  font-size: 1rem;
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--lumeo-heading);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--lumeo-primary-dark);
+  margin-bottom: 0.5rem;
+}
+
+.section-title { font-size: clamp(1.75rem, 3.5vw, 2.5rem); margin-bottom: 0.75rem; }
+.section-lead  { color: var(--lumeo-muted); max-width: 42rem; }
+
+a, button, .btn, [data-lightbox], .card-link { cursor: pointer; }
+
+a:focus-visible, button:focus-visible, .btn:focus-visible,
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--lumeo-cta);
+  outline-offset: 2px;
+}
+
+/* ---------- Boutons ---------- */
+.btn { transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+
+.btn-lumeo {
+  background-color: var(--lumeo-cta);
+  border: 1px solid var(--lumeo-cta);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.65rem 1.6rem;
+  box-shadow: var(--lumeo-shadow-sm);
+}
+.btn-lumeo:hover, .btn-lumeo:focus {
+  background-color: var(--lumeo-cta-dark);
+  border-color: var(--lumeo-cta-dark);
+  color: #fff;
+  box-shadow: var(--lumeo-shadow);
+}
+
+.btn-lumeo-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--lumeo-primary);
+  color: var(--lumeo-primary-dark);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.6rem 1.5rem;
+}
+.btn-lumeo-outline:hover, .btn-lumeo-outline:focus {
+  background-color: var(--lumeo-primary);
+  border-color: var(--lumeo-primary);
+  color: #fff;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-lumeo {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.navbar-lumeo.is-scrolled {
+  box-shadow: var(--lumeo-shadow-sm);
+  border-color: var(--lumeo-border);
+}
+.navbar-lumeo .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--lumeo-heading);
+}
+.navbar-lumeo .navbar-brand span { color: var(--lumeo-primary); }
+.navbar-lumeo .nav-link {
+  color: var(--lumeo-text);
+  font-weight: 500;
+  padding-inline: 0.85rem;
+  transition: color 0.2s ease;
+}
+.navbar-lumeo .nav-link:hover,
+.navbar-lumeo .nav-link:focus,
+.navbar-lumeo .nav-link.active { color: var(--lumeo-primary-dark); }
+
+/* ---------- Navbar : bouton hamburger (toggler) ---------- */
+.navbar-lumeo .navbar-toggler {
+  border: 1.5px solid var(--lumeo-border);
+  border-radius: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  background-color: var(--lumeo-bg-alt);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.navbar-lumeo .navbar-toggler:hover {
+  background-color: var(--lumeo-bg);
+  border-color: var(--lumeo-secondary);
+}
+.navbar-lumeo .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.18);
+  border-color: var(--lumeo-cta);
+}
+/* Icône (3 barres) recolorée aux tons de la charte */
+.navbar-lumeo .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%23DB2777' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.4' d='M4 8h22M4 15h22M4 22h22'/%3e%3c/svg%3e");
+}
+/* Menu ouvert : la bordure passe en surbrillance
+   (aria-expanded est le signal fiable — Bootstrap n'ajoute pas .collapsed au chargement) */
+.navbar-lumeo .navbar-toggler[aria-expanded="true"] {
+  background-color: var(--lumeo-bg);
+  border-color: var(--lumeo-cta);
+}
+
+/* ---------- Navbar : menu mobile (< lg) ---------- */
+@media (max-width: 991.98px) {
+  /* Le panneau déplié devient une carte flottante lisible */
+  .navbar-lumeo .navbar-collapse {
+    margin-top: 0.85rem;
+    padding: 0.5rem;
+    background-color: var(--lumeo-bg-alt);
+    border: 1px solid var(--lumeo-border);
+    border-radius: var(--lumeo-radius);
+    box-shadow: var(--lumeo-shadow);
+  }
+  /* Items espacés, avec fond au survol/actif */
+  .navbar-lumeo .navbar-nav .nav-link {
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .navbar-lumeo .navbar-nav .nav-link:hover,
+  .navbar-lumeo .navbar-nav .nav-link:focus,
+  .navbar-lumeo .navbar-nav .nav-link.active {
+    background-color: var(--lumeo-bg);
+    color: var(--lumeo-primary-dark);
+  }
+  /* Zone d'actions : séparateur, éléments en pleine largeur */
+  .navbar-lumeo .navbar-collapse > .d-flex {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 0.6rem !important;
+    margin-top: 0.5rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--lumeo-border);
+  }
+  .navbar-lumeo .navbar-collapse > .d-flex .dropdown { width: 100%; }
+  .navbar-lumeo .navbar-collapse > .d-flex .dropdown-toggle,
+  .navbar-lumeo .navbar-collapse > .d-flex .btn-lumeo {
+    width: 100%;
+    text-align: center;
+  }
+  /* Le sélecteur de langue s'affiche dans le flux du menu
+     (neutralise le `left: auto` de Bootstrap qui le sortait de l'écran) */
+  .navbar-lumeo .dropdown-menu {
+    position: static;
+    width: 100%;
+    margin-top: 0.4rem;
+    box-shadow: none;
+    border: 1px solid var(--lumeo-border);
+    border-radius: 0.75rem;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--lumeo-heading);
+}
+.hero-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(253, 242, 248, 0.94) 0%, rgba(253, 242, 248, 0.72) 45%, rgba(253, 242, 248, 0.25) 100%);
+  z-index: 1;
+}
+.hero .container { position: relative; z-index: 2; }
+.hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); line-height: 1.15; }
+.hero .lead { color: var(--lumeo-text); max-width: 34rem; }
+
+.page-hero {
+  background: linear-gradient(120deg, #FDF2F8 0%, #FCE7F3 55%, #EDE9FE 100%);
+  padding: 6.5rem 0 3.5rem;
+}
+
+/* ---------- Cartes ---------- */
+.card-lumeo {
+  background-color: var(--lumeo-bg-alt);
+  border: 1px solid var(--lumeo-border);
+  border-radius: var(--lumeo-radius);
+  box-shadow: var(--lumeo-shadow-sm);
+  transition: box-shadow 0.25s ease, border-color 0.25s ease;
+  overflow: hidden;
+}
+.card-lumeo:hover { box-shadow: var(--lumeo-shadow-lg); border-color: var(--lumeo-secondary); }
+.card-lumeo .card-img-top { aspect-ratio: 4 / 3; object-fit: cover; }
+
+.badge-lumeo {
+  background-color: var(--lumeo-bg);
+  color: var(--lumeo-primary-dark);
+  border: 1px solid var(--lumeo-border);
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 0.35em 0.9em;
+}
+
+.soin-meta { color: var(--lumeo-muted); font-size: 0.9rem; }
+.soin-prix { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--lumeo-heading); font-weight: 600; }
+
+.icon-circle {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FCE7F3, #EDE9FE);
+  color: var(--lumeo-primary-dark);
+  font-size: 1.4rem;
+  box-shadow: var(--lumeo-shadow-sm);
+}
+
+/* ---------- Galerie ---------- */
+.galerie-item {
+  display: block;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  border-radius: var(--lumeo-radius);
+  overflow: hidden;
+  box-shadow: var(--lumeo-shadow-sm);
+  background: none;
+  transition: box-shadow 0.25s ease, opacity 0.25s ease;
+}
+.galerie-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.galerie-item:hover { box-shadow: var(--lumeo-shadow-lg); opacity: 0.92; }
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1080;
+  background: rgba(74, 13, 42, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.lightbox-backdrop.is-open { display: flex; }
+.lightbox-backdrop img {
+  max-width: min(92vw, 60rem);
+  max-height: 84vh;
+  border-radius: var(--lumeo-radius);
+  box-shadow: var(--lumeo-shadow-lg);
+}
+.lightbox-close {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+/* ---------- Avis clients ---------- */
+.avis-card {
+  background-color: var(--lumeo-bg-alt);
+  border: 1px solid var(--lumeo-border);
+  border-radius: var(--lumeo-radius);
+  box-shadow: var(--lumeo-shadow-sm);
+  padding: 2rem;
+  max-width: 44rem;
+  margin: 0 auto;
+}
+.avis-card .stars { color: var(--lumeo-primary); }
+
+/* ---------- Stepper réservation ---------- */
+.stepper { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.stepper .step {
+  flex: 1 1 8rem;
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.9rem;
+  background-color: var(--lumeo-bg-alt);
+  border: 1px solid var(--lumeo-border);
+  color: var(--lumeo-muted);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.stepper .step .step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background-color: var(--lumeo-bg);
+  border: 1px solid var(--lumeo-border);
+  margin-right: 0.4rem;
+  font-weight: 600;
+}
+.stepper .step.is-active {
+  background-color: var(--lumeo-cta);
+  border-color: var(--lumeo-cta);
+  color: #fff;
+}
+.stepper .step.is-active .step-num { background-color: rgba(255, 255, 255, 0.2); border-color: transparent; color: #fff; }
+.stepper .step.is-done { border-color: var(--lumeo-cta); color: var(--lumeo-cta-dark); }
+
+.resa-panel { display: none; }
+.resa-panel.is-active { display: block; }
+
+.soin-choice { cursor: pointer; }
+.soin-choice input { position: absolute; opacity: 0; pointer-events: none; }
+.soin-choice .card-lumeo { transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.soin-choice input:checked + .card-lumeo { border: 2px solid var(--lumeo-cta); box-shadow: var(--lumeo-shadow); }
+.soin-choice input:focus-visible + .card-lumeo { outline: 3px solid var(--lumeo-cta); outline-offset: 2px; }
+
+.creneau-btn {
+  border: 1.5px solid var(--lumeo-border);
+  background-color: var(--lumeo-bg-alt);
+  color: var(--lumeo-text);
+  border-radius: 0.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.creneau-btn:hover { border-color: var(--lumeo-cta); color: var(--lumeo-cta-dark); }
+.creneau-btn.is-selected { background-color: var(--lumeo-cta); border-color: var(--lumeo-cta); color: #fff; }
+.creneau-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* ---------- Formulaires ---------- */
+.form-control, .form-select {
+  border-radius: 0.75rem;
+  border-color: var(--lumeo-border);
+  padding: 0.65rem 1rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--lumeo-cta);
+  box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.15);
+}
+.form-label { font-weight: 600; color: var(--lumeo-heading); }
+
+/* ---------- Carte / localisation ---------- */
+.map-placeholder {
+  background: linear-gradient(135deg, #EDE9FE, #FCE7F3);
+  border: 1px dashed var(--lumeo-secondary);
+  border-radius: var(--lumeo-radius);
+  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--lumeo-muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ---------- Footer ---------- */
+.footer-lumeo {
+  background-color: #4A0D2A;
+  color: #F6D9E7;
+  padding: 4rem 0 2rem;
+  margin-top: 5rem;
+}
+.footer-lumeo h5 { color: #fff; font-size: 1.05rem; }
+.footer-lumeo a { color: #F6D9E7; text-decoration: none; transition: color 0.2s ease; }
+.footer-lumeo a:hover, .footer-lumeo a:focus { color: #fff; text-decoration: underline; }
+.footer-lumeo .social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 217, 231, 0.4);
+  font-size: 1.1rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.footer-lumeo .social-link:hover, .footer-lumeo .social-link:focus {
+  background-color: rgba(236, 72, 153, 0.35);
+  border-color: var(--lumeo-secondary);
+  text-decoration: none;
+}
+.footer-lumeo .footer-bottom {
+  border-top: 1px solid rgba(246, 217, 231, 0.25);
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #D9A9C2;
+}
+
+/* ---------- Divers ---------- */
+.section { padding: 4.5rem 0; }
+.section-alt { background-color: var(--lumeo-bg-alt); }
+
+.legal-nav .nav-link {
+  color: var(--lumeo-text);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.9rem;
+}
+.legal-nav .nav-link:hover, .legal-nav .nav-link:focus { background-color: var(--lumeo-bg); color: var(--lumeo-primary-dark); }
+
+.offre-prix { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--lumeo-heading); font-weight: 700; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
