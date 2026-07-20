@@ -50,6 +50,8 @@ function spa_setup() {
 	register_nav_menus(
 		array(
 			'menu' => esc_html__( 'Primary', 'spa' ),
+			'footer_nav' => esc_html__( 'Footer Navigation', 'spa' ),
+			'mention' => esc_html__( 'Mention légale', 'spa' )
 		)
 	);
 
@@ -162,4 +164,6 @@ function spa_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'spa_scripts' );
 
+require get_template_directory() . '/inc/custom-fields.php';
+require get_template_directory() . '/inc/theme-options.php';
 
