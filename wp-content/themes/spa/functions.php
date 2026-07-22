@@ -167,3 +167,4 @@ add_action( 'wp_enqueue_scripts', 'spa_scripts' );
 require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
 require get_template_directory() . '/inc/post-types/soins.php';
+require get_template_directory() . '/inc/post-types/gallery.php';
