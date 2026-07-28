@@ -12,7 +12,7 @@
         <div class="row g-3">
             <?php if (have_posts()) :
                 while (have_posts()) : the_post(); ?>
-                    <div class="col-6 col-md-4 col-lg-3"><button class="galerie-item" type="button" data-lightbox aria-label="Agrandir : <?php the_title() ?>"><img src="<?php the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>" loading="lazy"></button></div>
+                    <?php get_template_part('template-parts/cards/gallery'); ?>
             <?php endwhile;
             endif; ?>
         </div>
