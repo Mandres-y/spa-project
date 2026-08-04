@@ -3,10 +3,10 @@
   "apiVersion": 2,
   "name": "spa/hero",
   "version": "1.0.0",
-  "title": "Hero Lumeo",
+  "title": "SPA Hero",
   "category": "design",
   "icon": "format-image",
-  "description": "Section hero réutilisant le design du thème Lumeo Spa.",
+  "description": "Section hero réutilisant le design du thème.",
   "supports": {
     "html": false,
     "anchor": true
