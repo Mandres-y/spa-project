@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/soins-phares",
+  "version": "1.0.0",
+  "title": "SPA Soins Phares",
+  "category": "widgets",
+  "icon": "heart",
+  "description": "Section des soins phares basée sur le CPT soin du thème.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Les soins phares de SPA"
+    },
+    "intro": {
+      "type": "string",
+      "default": "Quatre expériences plébiscitées par nos hôtes, à réserver en quelques clics."
+    },
+    "selectedPosts": {
+      "type": "array",
+      "default": []
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Voir tous nos soins"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "soins.html"
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

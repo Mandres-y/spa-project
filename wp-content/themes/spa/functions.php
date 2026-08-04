@@ -166,6 +166,7 @@ add_action( 'wp_enqueue_scripts', 'spa_scripts' );
 
 function spa_register_blocks() {
 	register_block_type( get_template_directory() . '/blocks/hero' );
+	register_block_type( get_template_directory() . '/blocks/lumeo-soins-phares' );
 }
 add_action( 'init', 'spa_register_blocks' );
 
