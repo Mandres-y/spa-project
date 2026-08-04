@@ -164,6 +164,11 @@ function spa_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'spa_scripts' );
 
+function spa_register_blocks() {
+	register_block_type( get_template_directory() . '/blocks/hero' );
+}
+add_action( 'init', 'spa_register_blocks' );
+
 require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
 require get_template_directory() . '/inc/post-types/soins.php';
