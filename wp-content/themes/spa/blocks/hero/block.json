@@ -32,6 +32,10 @@
       "type": "string",
       "default": "reservation.html"
     },
+    "showPrimaryButton": {
+      "type": "boolean",
+      "default": true
+    },
     "secondaryText": {
       "type": "string",
       "default": "Découvrir nos soins"
@@ -39,6 +43,10 @@
     "secondaryUrl": {
       "type": "string",
       "default": "soins.html"
+    },
+    "showSecondaryButton": {
+      "type": "boolean",
+      "default": true
     },
     "mediaUrl": {
       "type": "string",

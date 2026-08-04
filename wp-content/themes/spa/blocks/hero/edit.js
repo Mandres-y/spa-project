@@ -6,13 +6,25 @@ import {
     RichText,
     useBlockProps,
 } from '@wordpress/block-editor';
-import { TextControl, PanelBody, Button } from '@wordpress/components';
+import { TextControl, PanelBody, Button, ToggleControl } from '@wordpress/components';
 
 const HERO_FALLBACK = '/wp-content/themes/spa/assets/img/hero.svg';
 
 export default function Edit( { attributes, setAttributes } ) {
     const blockProps = useBlockProps();
-    const { eyebrow, title, description, buttonText, buttonUrl, secondaryText, secondaryUrl, mediaUrl, mediaId } = attributes;
+    const {
+        eyebrow,
+        title,
+        description,
+        buttonText,
+        buttonUrl,
+        secondaryText,
+        secondaryUrl,
+        showPrimaryButton,
+        showSecondaryButton,
+        mediaUrl,
+        mediaId,
+    } = attributes;
 
     const onSelectImage = ( media ) => {
         setAttributes( {
@@ -25,7 +37,19 @@ export default function Edit( { attributes, setAttributes } ) {
         <>
             <InspectorControls>
                 <PanelBody title={ __( 'Contenu du hero', 'spa' ) } initialOpen={ true }>
+                    <ToggleControl
+                        label={ __( 'Afficher le bouton principal', 'spa' ) }
+                        checked={ !! showPrimaryButton }
+                        onChange={ ( value ) => setAttributes( { showPrimaryButton: value } ) }
+                    />
+                    <TextControl label={ __( 'Texte du bouton principal', 'spa' ) } value={ buttonText } onChange={ ( value ) => setAttributes( { buttonText: value } ) } />
                     <TextControl label={ __( 'Lien du bouton principal', 'spa' ) } value={ buttonUrl } onChange={ ( value ) => setAttributes( { buttonUrl: value } ) } />
+                    <ToggleControl
+                        label={ __( 'Afficher le bouton secondaire', 'spa' ) }
+                        checked={ !! showSecondaryButton }
+                        onChange={ ( value ) => setAttributes( { showSecondaryButton: value } ) }
+                    />
+                    <TextControl label={ __( 'Texte du bouton secondaire', 'spa' ) } value={ secondaryText } onChange={ ( value ) => setAttributes( { secondaryText: value } ) } />
                     <TextControl label={ __( 'Lien du bouton secondaire', 'spa' ) } value={ secondaryUrl } onChange={ ( value ) => setAttributes( { secondaryUrl: value } ) } />
                 </PanelBody>
                 <PanelBody title={ __( 'Image de fond', 'spa' ) } initialOpen={ false }>
@@ -73,23 +97,27 @@ export default function Edit( { attributes, setAttributes } ) {
                                         placeholder={ __( 'Description du hero', 'spa' ) }
                                     />
                                     <div className="d-flex flex-wrap gap-3">
-                                        <a className="btn btn-lumeo btn-lg" href={ buttonUrl }>
-                                            <i className="bi bi-calendar-heart me-2" aria-hidden="true"></i>
-                                            <RichText
-                                                tagName="span"
-                                                value={ buttonText }
-                                                onChange={ ( value ) => setAttributes( { buttonText: value } ) }
-                                                placeholder={ __( 'Bouton principal', 'spa' ) }
-                                            />
-                                        </a>
-                                        <a className="btn btn-lumeo-outline btn-lg" href={ secondaryUrl }>
-                                            <RichText
-                                                tagName="span"
-                                                value={ secondaryText }
-                                                onChange={ ( value ) => setAttributes( { secondaryText: value } ) }
-                                                placeholder={ __( 'Bouton secondaire', 'spa' ) }
-                                            />
-                                        </a>
+                                        { showPrimaryButton && (
+                                            <a className="btn btn-lumeo btn-lg" href={ buttonUrl }>
+                                                <i className="bi bi-calendar-heart me-2" aria-hidden="true"></i>
+                                                <RichText
+                                                    tagName="span"
+                                                    value={ buttonText }
+                                                    onChange={ ( value ) => setAttributes( { buttonText: value } ) }
+                                                    placeholder={ __( 'Bouton principal', 'spa' ) }
+                                                />
+                                            </a>
+                                        ) }
+                                        { showSecondaryButton && (
+                                            <a className="btn btn-lumeo-outline btn-lg" href={ secondaryUrl }>
+                                                <RichText
+                                                    tagName="span"
+                                                    value={ secondaryText }
+                                                    onChange={ ( value ) => setAttributes( { secondaryText: value } ) }
+                                                    placeholder={ __( 'Bouton secondaire', 'spa' ) }
+                                                />
+                                            </a>
+                                        ) }
                                     </div>
                                 </div>
                             </div>
