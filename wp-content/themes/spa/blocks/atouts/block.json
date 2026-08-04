@@ -1,0 +1,51 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/atouts",
+  "version": "1.0.0",
+  "title": "SPA Atouts",
+  "category": "widgets",
+  "icon": "smiley",
+  "description": "Section des atouts basée sur le design SPA.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "L'expérience Lumeo"
+    },
+    "title": {
+      "type": "string",
+      "default": "Pourquoi nous choisir ?"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "icon": "bi bi-award",
+          "title": "Praticiens certifiés",
+          "text": "Une équipe diplômée, formée aux techniques de massage du monde entier."
+        },
+        {
+          "icon": "bi bi-droplet-half",
+          "title": "Produits naturels",
+          "text": "Huiles et cosmétiques bio, sélectionnés auprès de producteurs locaux."
+        },
+        {
+          "icon": "bi bi-water",
+          "title": "Espaces d'exception",
+          "text": "Piscine intérieure chauffée, hammam, sauna et salle de repos panoramique."
+        },
+        {
+          "icon": "bi bi-calendar-check",
+          "title": "Réservation en ligne",
+          "text": "Disponibilités en temps réel, confirmation immédiate par email."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

@@ -193,6 +193,7 @@ add_action( 'enqueue_block_editor_assets', 'spa_editor_assets' );
 
 function spa_register_blocks() {
 	register_block_type( get_template_directory() . '/blocks/hero' );
+	register_block_type( get_template_directory() . '/blocks/atouts' );
 	register_block_type( get_template_directory() . '/blocks/lumeo-soins-phares' );
 }
 add_action( 'init', 'spa_register_blocks' );

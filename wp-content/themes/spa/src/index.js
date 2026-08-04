@@ -4,6 +4,10 @@ import heroMetadata from '../blocks/hero/block.json';
 import heroEdit from '../blocks/hero/edit';
 import heroSave from '../blocks/hero/save';
 
+import atoutsMetadata from '../blocks/atouts/block.json';
+import atoutsEdit from '../blocks/atouts/edit';
+import atoutsSave from '../blocks/atouts/save';
+
 import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
 import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
 import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
@@ -12,6 +16,12 @@ registerBlockType( heroMetadata.name, {
     ...heroMetadata,
     edit: heroEdit,
     save: heroSave,
+} );
+
+registerBlockType( atoutsMetadata.name, {
+    ...atoutsMetadata,
+    edit: atoutsEdit,
+    save: atoutsSave,
 } );
 
 registerBlockType( soinsPharesMetadata.name, {
