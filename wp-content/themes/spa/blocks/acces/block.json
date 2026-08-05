@@ -51,10 +51,6 @@
     "buttonUrl": {
       "type": "string",
       "default": "contact.html"
-    },
-    "mapEmbedUrl": {
-      "type": "string",
-      "default": "https://www.google.com/maps?q=H%C3%B4tel%20Canop%C3%A9e%20Resort%20Route%20des%20Plages%20Nosy%20Be&z=15&output=embed"
     }
   },
   "editorScript": "file:../../build/index.js",

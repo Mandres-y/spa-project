@@ -22,10 +22,10 @@ export default function Edit( { attributes, setAttributes } ) {
         emailUrl,
         buttonText,
         buttonUrl,
-        mapEmbedUrl,
     } = attributes;
 
-    const mapPreviewUrl = mapEmbedUrl || `https://www.google.com/maps?q=${ encodeURIComponent( address ) }&z=15&output=embed`;
+    // L’URL d’intégration Google Maps est calculée automatiquement à partir de l’adresse saisie.
+    const mapPreviewUrl = `https://www.google.com/maps?q=${ encodeURIComponent( address ) }&z=15&output=embed`;
 
     return (
         <>
@@ -34,7 +34,6 @@ export default function Edit( { attributes, setAttributes } ) {
                     <TextControl label={ __( 'Lien du bouton', 'spa' ) } value={ buttonUrl } onChange={ ( value ) => setAttributes( { buttonUrl: value } ) } />
                     <TextControl label={ __( 'URL téléphone', 'spa' ) } value={ phoneUrl } onChange={ ( value ) => setAttributes( { phoneUrl: value } ) } />
                     <TextControl label={ __( 'URL e-mail', 'spa' ) } value={ emailUrl } onChange={ ( value ) => setAttributes( { emailUrl: value } ) } />
-                    <TextControl label={ __( 'URL d’intégration Google Maps', 'spa' ) } value={ mapEmbedUrl } onChange={ ( value ) => setAttributes( { mapEmbedUrl: value } ) } help={ __( 'Copie l’URL “src” de l’iframe Google Maps. Exemple : https://www.google.com/maps?q=...&output=embed', 'spa' ) } />
                 </PanelBody>
             </InspectorControls>
 

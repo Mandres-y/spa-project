@@ -9,7 +9,8 @@ $email_label = isset( $attributes['emailLabel'] ) ? $attributes['emailLabel'] : 
 $email_url = isset( $attributes['emailUrl'] ) ? $attributes['emailUrl'] : 'mailto:contact@lumeospa.com';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Nous contacter';
 $button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'contact.html';
-$map_embed_url = isset( $attributes['mapEmbedUrl'] ) && $attributes['mapEmbedUrl'] ? $attributes['mapEmbedUrl'] : 'https://www.google.com/maps?q=' . rawurlencode( $address ) . '&z=15&output=embed';
+// L’URL Google Maps est générée automatiquement à partir de l’adresse, pour éviter de stocker une URL d’embed complète dans les attributs.
+$map_embed_url = 'https://www.google.com/maps?q=' . rawurlencode( $address ) . '&z=15&output=embed';
 ?>
 <section class="section" aria-labelledby="titre-acces">
     <div class="container">
