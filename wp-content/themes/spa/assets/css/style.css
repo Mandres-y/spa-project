@@ -417,6 +417,21 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   padding: 2rem;
 }
 
+.acces-map-frame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.acces-map-iframe {
+  width: 100%;
+  min-height: 20rem;
+  border: 0;
+  border-radius: 1rem;
+  box-shadow: var(--lumeo-shadow);
+  background: #f8f5ff;
+}
+
 /* ---------- Footer ---------- */
 .footer-lumeo {
   background-color: #4A0D2A;

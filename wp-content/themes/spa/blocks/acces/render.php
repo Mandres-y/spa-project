@@ -9,6 +9,7 @@ $email_label = isset( $attributes['emailLabel'] ) ? $attributes['emailLabel'] : 
 $email_url = isset( $attributes['emailUrl'] ) ? $attributes['emailUrl'] : 'mailto:contact@lumeospa.com';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Nous contacter';
 $button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'contact.html';
+$map_embed_url = isset( $attributes['mapEmbedUrl'] ) && $attributes['mapEmbedUrl'] ? $attributes['mapEmbedUrl'] : 'https://www.google.com/maps?q=' . rawurlencode( $address ) . '&z=15&output=embed';
 ?>
 <section class="section" aria-labelledby="titre-acces">
     <div class="container">
@@ -25,10 +26,14 @@ $button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'co
                 <a class="btn btn-lumeo" href="<?php echo esc_url( $button_url ); ?>"><?php echo esc_html( $button_text ); ?></a>
             </div>
             <div class="col-lg-7">
-                <div class="map-placeholder" role="img" aria-label="Carte de localisation du spa (intégration Google Maps à venir)">
-                    <i class="bi bi-map display-4 mb-2" aria-hidden="true"></i>
-                    <p class="mb-0 fw-semibold">Carte Google Maps</p>
-                    <p class="mb-0">Intégration prévue lors du passage sur WordPress</p>
+                <div class="acces-map-frame">
+                    <iframe
+                        class="acces-map-iframe"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="<?php echo esc_url( $map_embed_url ); ?>"
+                        title="Carte Google Maps du spa"
+                    ></iframe>
                 </div>
             </div>
         </div>

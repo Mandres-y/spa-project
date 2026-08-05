@@ -22,7 +22,10 @@ export default function Edit( { attributes, setAttributes } ) {
         emailUrl,
         buttonText,
         buttonUrl,
+        mapEmbedUrl,
     } = attributes;
+
+    const mapPreviewUrl = mapEmbedUrl || `https://www.google.com/maps?q=${ encodeURIComponent( address ) }&z=15&output=embed`;
 
     return (
         <>
@@ -31,6 +34,7 @@ export default function Edit( { attributes, setAttributes } ) {
                     <TextControl label={ __( 'Lien du bouton', 'spa' ) } value={ buttonUrl } onChange={ ( value ) => setAttributes( { buttonUrl: value } ) } />
                     <TextControl label={ __( 'URL téléphone', 'spa' ) } value={ phoneUrl } onChange={ ( value ) => setAttributes( { phoneUrl: value } ) } />
                     <TextControl label={ __( 'URL e-mail', 'spa' ) } value={ emailUrl } onChange={ ( value ) => setAttributes( { emailUrl: value } ) } />
+                    <TextControl label={ __( 'URL d’intégration Google Maps', 'spa' ) } value={ mapEmbedUrl } onChange={ ( value ) => setAttributes( { mapEmbedUrl: value } ) } help={ __( 'Copie l’URL “src” de l’iframe Google Maps. Exemple : https://www.google.com/maps?q=...&output=embed', 'spa' ) } />
                 </PanelBody>
             </InspectorControls>
 
@@ -106,10 +110,14 @@ export default function Edit( { attributes, setAttributes } ) {
                                 </a>
                             </div>
                             <div className="col-lg-7">
-                                <div className="map-placeholder" role="img" aria-label="Carte de localisation du spa (intégration Google Maps à venir)">
-                                    <i className="bi bi-map display-4 mb-2" aria-hidden="true"></i>
-                                    <p className="mb-0 fw-semibold">Carte Google Maps</p>
-                                    <p className="mb-0">Intégration prévue lors du passage sur WordPress</p>
+                                <div className="acces-map-frame">
+                                    <iframe
+                                        className="acces-map-iframe"
+                                        loading="lazy"
+                                        referrerPolicy="no-referrer-when-downgrade"
+                                        src={ mapPreviewUrl }
+                                        title={ __( 'Carte Google Maps du spa', 'spa' ) }
+                                    />
                                 </div>
                             </div>
                         </div>
