@@ -12,6 +12,10 @@ import galleryMetadata from '../blocks/gallery/block.json';
 import galleryEdit from '../blocks/gallery/edit';
 import gallerySave from '../blocks/gallery/save';
 
+import accesMetadata from '../blocks/acces/block.json';
+import accesEdit from '../blocks/acces/edit';
+import accesSave from '../blocks/acces/save';
+
 import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
 import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
 import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
@@ -32,6 +36,12 @@ registerBlockType( galleryMetadata.name, {
     ...galleryMetadata,
     edit: galleryEdit,
     save: gallerySave,
+} );
+
+registerBlockType( accesMetadata.name, {
+    ...accesMetadata,
+    edit: accesEdit,
+    save: accesSave,
 } );
 
 registerBlockType( soinsPharesMetadata.name, {
