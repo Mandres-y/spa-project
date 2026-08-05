@@ -16,6 +16,10 @@ import accesMetadata from '../blocks/acces/block.json';
 import accesEdit from '../blocks/acces/edit';
 import accesSave from '../blocks/acces/save';
 
+import avisMetadata from '../blocks/avis/block.json';
+import avisEdit from '../blocks/avis/edit';
+import avisSave from '../blocks/avis/save';
+
 import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
 import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
 import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
@@ -42,6 +46,12 @@ registerBlockType( accesMetadata.name, {
     ...accesMetadata,
     edit: accesEdit,
     save: accesSave,
+} );
+
+registerBlockType( avisMetadata.name, {
+    ...avisMetadata,
+    edit: avisEdit,
+    save: avisSave,
 } );
 
 registerBlockType( soinsPharesMetadata.name, {
