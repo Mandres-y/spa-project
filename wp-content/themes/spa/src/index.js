@@ -8,6 +8,10 @@ import atoutsMetadata from '../blocks/atouts/block.json';
 import atoutsEdit from '../blocks/atouts/edit';
 import atoutsSave from '../blocks/atouts/save';
 
+import galleryMetadata from '../blocks/gallery/block.json';
+import galleryEdit from '../blocks/gallery/edit';
+import gallerySave from '../blocks/gallery/save';
+
 import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
 import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
 import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
@@ -22,6 +26,12 @@ registerBlockType( atoutsMetadata.name, {
     ...atoutsMetadata,
     edit: atoutsEdit,
     save: atoutsSave,
+} );
+
+registerBlockType( galleryMetadata.name, {
+    ...galleryMetadata,
+    edit: galleryEdit,
+    save: gallerySave,
 } );
 
 registerBlockType( soinsPharesMetadata.name, {

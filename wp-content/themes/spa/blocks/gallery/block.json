@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/gallery",
+  "version": "1.0.0",
+  "title": "SPA Gallery",
+  "category": "widgets",
+  "icon": "format-gallery",
+  "description": "Section galerie basée sur le CPT gallery du thème.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Nos espaces"
+    },
+    "title": {
+      "type": "string",
+      "default": "Un aperçu du spa"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Voir toute la galerie"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "galerie.html"
+    },
+    "selectedGallery": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}
