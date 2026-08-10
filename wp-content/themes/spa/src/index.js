@@ -24,6 +24,10 @@ import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
 import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
 import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
 
+import headerMetadata from '../blocks/header/block.json';
+import headerEdit from '../blocks/header/edit';
+import headerSave from '../blocks/header/save';
+
 registerBlockType( heroMetadata.name, {
     ...heroMetadata,
     edit: heroEdit,
@@ -58,4 +62,10 @@ registerBlockType( soinsPharesMetadata.name, {
     ...soinsPharesMetadata,
     edit: soinsPharesEdit,
     save: soinsPharesSave,
+} );
+
+registerBlockType( headerMetadata.name, {
+    ...headerMetadata,
+    edit: headerEdit,
+    save: headerSave,
 } );
