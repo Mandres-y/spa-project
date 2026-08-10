@@ -1,81 +1,91 @@
-import { registerBlockType } from '@wordpress/blocks';
+import { registerBlockType } from "@wordpress/blocks";
 
-import heroMetadata from '../blocks/hero/block.json';
-import heroEdit from '../blocks/hero/edit';
-import heroSave from '../blocks/hero/save';
+import heroMetadata from "../blocks/hero/block.json";
+import heroEdit from "../blocks/hero/edit";
+import heroSave from "../blocks/hero/save";
 
-import atoutsMetadata from '../blocks/atouts/block.json';
-import atoutsEdit from '../blocks/atouts/edit';
-import atoutsSave from '../blocks/atouts/save';
+import atoutsMetadata from "../blocks/atouts/block.json";
+import atoutsEdit from "../blocks/atouts/edit";
+import atoutsSave from "../blocks/atouts/save";
 
-import galleryMetadata from '../blocks/gallery/block.json';
-import galleryEdit from '../blocks/gallery/edit';
-import gallerySave from '../blocks/gallery/save';
+import galleryMetadata from "../blocks/gallery/block.json";
+import galleryEdit from "../blocks/gallery/edit";
+import gallerySave from "../blocks/gallery/save";
 
-import accesMetadata from '../blocks/acces/block.json';
-import accesEdit from '../blocks/acces/edit';
-import accesSave from '../blocks/acces/save';
+import accesMetadata from "../blocks/acces/block.json";
+import accesEdit from "../blocks/acces/edit";
+import accesSave from "../blocks/acces/save";
 
-import avisMetadata from '../blocks/avis/block.json';
-import avisEdit from '../blocks/avis/edit';
-import avisSave from '../blocks/avis/save';
+import avisMetadata from "../blocks/avis/block.json";
+import avisEdit from "../blocks/avis/edit";
+import avisSave from "../blocks/avis/save";
 
-import soinsPharesMetadata from '../blocks/lumeo-soins-phares/block.json';
-import soinsPharesEdit from '../blocks/lumeo-soins-phares/edit';
-import soinsPharesSave from '../blocks/lumeo-soins-phares/save';
+import soinsPharesMetadata from "../blocks/lumeo-soins-phares/block.json";
+import soinsPharesEdit from "../blocks/lumeo-soins-phares/edit";
+import soinsPharesSave from "../blocks/lumeo-soins-phares/save";
 
-import headerMetadata from '../blocks/header/block.json';
-import headerEdit from '../blocks/header/edit';
-import headerSave from '../blocks/header/save';
+import headerMetadata from "../blocks/header/block.json";
+import headerEdit from "../blocks/header/edit";
+import headerSave from "../blocks/header/save";
 
-import philosophieMetadata from '../blocks/philosophie/block.json';
-import philosophieEdit from '../blocks/philosophie/edit';
-import philosophieSave from '../blocks/philosophie/save'
+import philosophieMetadata from "../blocks/philosophie/block.json";
+import philosophieEdit from "../blocks/philosophie/edit";
+import philosophieSave from "../blocks/philosophie/save";
 
-registerBlockType( heroMetadata.name, {
-    ...heroMetadata,
-    edit: heroEdit,
-    save: heroSave,
-} );
+import installationsMetadata from "../blocks/installations/block.json";
+import installationsEdit from "../blocks/installations/edit";
+import installationsSave from "../blocks/installations/save";
 
-registerBlockType( atoutsMetadata.name, {
-    ...atoutsMetadata,
-    edit: atoutsEdit,
-    save: atoutsSave,
-} );
+registerBlockType(heroMetadata.name, {
+  ...heroMetadata,
+  edit: heroEdit,
+  save: heroSave,
+});
 
-registerBlockType( galleryMetadata.name, {
-    ...galleryMetadata,
-    edit: galleryEdit,
-    save: gallerySave,
-} );
+registerBlockType(atoutsMetadata.name, {
+  ...atoutsMetadata,
+  edit: atoutsEdit,
+  save: atoutsSave,
+});
 
-registerBlockType( accesMetadata.name, {
-    ...accesMetadata,
-    edit: accesEdit,
-    save: accesSave,
-} );
+registerBlockType(galleryMetadata.name, {
+  ...galleryMetadata,
+  edit: galleryEdit,
+  save: gallerySave,
+});
 
-registerBlockType( avisMetadata.name, {
-    ...avisMetadata,
-    edit: avisEdit,
-    save: avisSave,
-} );
+registerBlockType(accesMetadata.name, {
+  ...accesMetadata,
+  edit: accesEdit,
+  save: accesSave,
+});
 
-registerBlockType( soinsPharesMetadata.name, {
-    ...soinsPharesMetadata,
-    edit: soinsPharesEdit,
-    save: soinsPharesSave,
-} );
+registerBlockType(avisMetadata.name, {
+  ...avisMetadata,
+  edit: avisEdit,
+  save: avisSave,
+});
 
-registerBlockType( headerMetadata.name, {
-    ...headerMetadata,
-    edit: headerEdit,
-    save: headerSave,
-} );
+registerBlockType(soinsPharesMetadata.name, {
+  ...soinsPharesMetadata,
+  edit: soinsPharesEdit,
+  save: soinsPharesSave,
+});
 
-registerBlockType( philosophieMetadata.name, {
-    ...philosophieMetadata,
-    edit: philosophieEdit,
-    save: philosophieSave,
-} );
+registerBlockType(headerMetadata.name, {
+  ...headerMetadata,
+  edit: headerEdit,
+  save: headerSave,
+});
+
+registerBlockType(philosophieMetadata.name, {
+  ...philosophieMetadata,
+  edit: philosophieEdit,
+  save: philosophieSave,
+});
+
+registerBlockType(installationsMetadata.name, {
+  ...installationsMetadata,
+  edit: installationsEdit,
+  save: installationsSave,
+});

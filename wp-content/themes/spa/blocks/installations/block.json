@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/installations",
+  "version": "1.0.0",
+  "title": "SPA Installations",
+  "category": "design",
+  "icon": "layout",
+  "description": "Section présentant les installations du spa sous forme de cartes.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Nos espaces"
+    },
+    "title": {
+      "type": "string",
+      "default": "Les installations"
+    },
+    "lead": {
+      "type": "string",
+      "default": "1 200 m² dédiés à la détente, accessibles avec tout soin de 60 minutes ou plus, ou via l'accès demi-journée."
+    },
+    "cards": {
+      "type": "array",
+      "default": [
+        {
+          "imageUrl": "/wp-content/themes/spa/assets/img/piscine.svg",
+          "imageAlt": "Piscine intérieure chauffée à 30 degrés",
+          "title": "Piscine intérieure",
+          "description": "Bassin chauffé à 30 °C, nage à contre-courant, col de cygne et baie vitrée sur le jardin tropical."
+        },
+        {
+          "imageUrl": "/wp-content/themes/spa/assets/img/hammam.svg",
+          "imageAlt": "Hammam traditionnel en mosaïque",
+          "title": "Hammam",
+          "description": "Vapeur parfumée à l'eucalyptus, banquettes chauffées en mosaïque et fontaine d'eau fraîche."
+        },
+        {
+          "imageUrl": "/wp-content/themes/spa/assets/img/sauna.svg",
+          "imageAlt": "Sauna finlandais en bois clair",
+          "title": "Sauna",
+          "description": "Sauna finlandais en cèdre, chaleur sèche à 85 °C et douche sensorielle attenante."
+        },
+        {
+          "imageUrl": "/wp-content/themes/spa/assets/img/repos.svg",
+          "imageAlt": "Salle de repos avec transats et tisanerie",
+          "title": "Salle de repos & tisanerie",
+          "description": "Transats panoramiques, plaids moelleux, infusions détox et fruits frais à volonté."
+        }
+      ]
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

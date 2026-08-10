@@ -191,20 +191,10 @@ function spa_editor_assets() {
 }
 add_action( 'enqueue_block_editor_assets', 'spa_editor_assets' );
 
-function spa_register_blocks() {
-	register_block_type( get_template_directory() . '/blocks/hero' );
-	register_block_type( get_template_directory() . '/blocks/atouts' );
-	register_block_type( get_template_directory() . '/blocks/gallery' );
-	register_block_type( get_template_directory() . '/blocks/acces' );
-	register_block_type( get_template_directory() . '/blocks/avis' );
-	register_block_type( get_template_directory() . '/blocks/lumeo-soins-phares' );
-	register_block_type( get_template_directory() . '/blocks/header');
-	register_block_type( get_template_directory() . '/blocks/philosophie');
-}
-add_action( 'init', 'spa_register_blocks' );
 
 require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
+require get_template_directory() . '/inc/register-blocks.php';
 require get_template_directory() . '/inc/post-types/soins.php';
 require get_template_directory() . '/inc/post-types/gallery.php';
 require get_template_directory() . '/inc/post-types/offre.php';
