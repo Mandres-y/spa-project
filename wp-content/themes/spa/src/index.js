@@ -36,6 +36,10 @@ import installationsMetadata from "../blocks/installations/block.json";
 import installationsEdit from "../blocks/installations/edit";
 import installationsSave from "../blocks/installations/save";
 
+import galleriepartielleMetadata from "../blocks/gallerie-partielle/block.json";
+import galleriepartielleEdit from "../blocks/gallerie-partielle/edit";
+import galleriepartielleSave from "../blocks/gallerie-partielle/save";
+
 registerBlockType(heroMetadata.name, {
   ...heroMetadata,
   edit: heroEdit,
@@ -88,4 +92,10 @@ registerBlockType(installationsMetadata.name, {
   ...installationsMetadata,
   edit: installationsEdit,
   save: installationsSave,
+});
+
+registerBlockType(galleriepartielleMetadata.name, {
+  ...galleriepartielleMetadata,
+  edit: galleriepartielleEdit,
+  save: galleriepartielleSave,
 });
