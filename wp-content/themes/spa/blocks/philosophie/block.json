@@ -1,0 +1,54 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/philosophie",
+  "version": "1.0.0",
+  "title": "SPA Philosophie",
+  "category": "design",
+  "icon": "format-image",
+  "description": "Section philosophie réutilisant le design du thème.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+  "imageUrl": {
+    "type": "string",
+    "default": ""
+  },
+  "imageAlt": {
+    "type": "string",
+    "default": "Vue d'ensemble du spa et de ses espaces de détente"
+  },
+  "eyebrow": {
+    "type": "string",
+    "default": "Notre philosophie"
+  },
+  "title": {
+    "type": "string",
+    "default": "L'art du temps suspendu"
+  },
+  "paragraph1": {
+    "type": "string",
+    "default": "Chez Lumeo Spa, nous croyons que le bien-être commence par le temps que l'on s'accorde. Chaque parcours débute par un moment d'accueil autour d'une infusion, se poursuit dans nos espaces d'eau, et culmine entre les mains expertes de nos praticiens."
+  },
+  "paragraph2": {
+    "type": "string",
+    "default": "Nos protocoles marient techniques ancestrales — lomi-lomi, kobido, réflexologie — et cosmétiques naturels élaborés à partir d'ingrédients locaux : ylang-ylang, vanille, frangipanier."
+  },
+  "paragraph3": {
+    "type": "string",
+    "default": "Membres de l'hôtel ou visiteurs d'un jour, vous êtes accueillis avec la même attention : celle que mérite votre parenthèse."
+  },
+  "buttonText": {
+    "type": "string",
+    "default": "Vivre l'expérience"
+  },
+  "buttonUrl": {
+    "type": "string",
+    "default": "reservation.html"
+  }
+},
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

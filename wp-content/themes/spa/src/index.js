@@ -28,6 +28,10 @@ import headerMetadata from '../blocks/header/block.json';
 import headerEdit from '../blocks/header/edit';
 import headerSave from '../blocks/header/save';
 
+import philosophieMetadata from '../blocks/philosophie/block.json';
+import philosophieEdit from '../blocks/philosophie/edit';
+import philosophieSave from '../blocks/philosophie/save'
+
 registerBlockType( heroMetadata.name, {
     ...heroMetadata,
     edit: heroEdit,
@@ -68,4 +72,10 @@ registerBlockType( headerMetadata.name, {
     ...headerMetadata,
     edit: headerEdit,
     save: headerSave,
+} );
+
+registerBlockType( philosophieMetadata.name, {
+    ...philosophieMetadata,
+    edit: philosophieEdit,
+    save: philosophieSave,
 } );
