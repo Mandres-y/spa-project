@@ -1,5 +1,5 @@
 import { __ } from "@wordpress/i18n";
-
+import "./editor.scss";
 import {
   InspectorControls,
   RichText,
@@ -33,9 +33,7 @@ export default function Edit({ attributes, setAttributes }) {
 
   return (
     <>
-      {/* =========================
-                INSPECTOR
-            ========================== */}
+      {/*INSPECTOR */}
       <InspectorControls>
         <PanelBody title={__("Bouton", "spa")} initialOpen={true}>
           <TextControl
@@ -76,16 +74,14 @@ export default function Edit({ attributes, setAttributes }) {
                     })
                   }
                   allowedTypes={["image"]}
+                  value={imageUrl}
                   render={({ open }) => (
                     <img
                       src={displayedImage}
                       alt={imageAlt}
-                      className="img-fluid rounded-4 shadow"
+                      className="img-fluid rounded-4 shadow editable-image"
                       onClick={open}
-                      style={{
-                        cursor: "pointer",
-                        display: "block",
-                      }}
+                      draggable={false}
                     />
                   )}
                 />
