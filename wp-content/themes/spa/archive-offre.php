@@ -17,9 +17,10 @@
         <?php endwhile; ?>
         <?php wp_reset_postdata(); ?>
       <?php endif; ?>
-      <?php get_template_part('template-parts/avantages-offres/avantages') ?>
     </div>
   </div>
 </section>
+
+<?php get_template_part('template-parts/avantages-offres/avantages') ?>
 
 <?php get_footer() ?>
