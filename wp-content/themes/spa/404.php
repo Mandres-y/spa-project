@@ -1,60 +1,126 @@
 <?php
 /**
- * The template for displaying 404 pages (not found)
+ * Le template des pages 404 (contenu introuvable).
  *
- * @link https://codex.wordpress.org/Creating_an_Error_404_Page
+ * @link https://developer.wordpress.org/themes/template-files-section/basic-template-files/#404-error-page
  *
  * @package spa
  */
 
 get_header();
+
+$spa_contact_page = get_page_by_path( 'contact' );
+$spa_galerie_page = get_page_by_path( 'galerie' );
+
+$spa_raccourcis = array(
+	array(
+		'icon'  => 'bi-flower1',
+		'title' => __( 'Nos soins', 'spa' ),
+		'text'  => __( 'Massages, soins du visage et du corps, rituels signature.', 'spa' ),
+		'url'   => get_post_type_archive_link( 'soin' ),
+	),
+	array(
+		'icon'  => 'bi-gift',
+		'title' => __( 'Offres & forfaits', 'spa' ),
+		'text'  => __( 'Formules duo, journée détente et offres saisonnières.', 'spa' ),
+		'url'   => get_post_type_archive_link( 'offre' ),
+	),
+	array(
+		'icon'  => 'bi-images',
+		'title' => __( 'La galerie', 'spa' ),
+		'text'  => __( 'Piscine, hammam, sauna : découvrez nos espaces en images.', 'spa' ),
+		'url'   => $spa_galerie_page ? get_permalink( $spa_galerie_page ) : '',
+	),
+	array(
+		'icon'  => 'bi-envelope',
+		'title' => __( 'Nous contacter', 'spa' ),
+		'text'  => __( 'Une question sur un soin ou une réservation ? Écrivez-nous.', 'spa' ),
+		'url'   => $spa_contact_page ? get_permalink( $spa_contact_page ) : '',
+	),
+);
+
+$spa_raccourcis = array_filter(
+	$spa_raccourcis,
+	static function ( $item ) {
+		return ! empty( $item['url'] );
+	}
+);
+
+$spa_soins_url = get_post_type_archive_link( 'soin' );
 ?>
 
-	<main id="primary" class="site-main">
+<header class="page-hero text-center" aria-labelledby="titre-404">
+	<div class="container">
+		<span class="section-eyebrow"><?php esc_html_e( 'Erreur 404', 'spa' ); ?></span>
+		<h1 class="section-title" id="titre-404"><?php esc_html_e( 'Cette page s’est évaporée', 'spa' ); ?></h1>
+		<p class="section-lead mx-auto">
+			<?php esc_html_e( 'La page que vous cherchez n’existe plus ou a changé d’adresse. Reprenons votre parenthèse là où elle s’est interrompue.', 'spa' ); ?>
+		</p>
+		<div class="d-flex flex-wrap justify-content-center gap-2 mt-4">
+			<a class="btn btn-lumeo" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<i class="bi bi-house-door me-1" aria-hidden="true"></i><?php esc_html_e( 'Retour à l’accueil', 'spa' ); ?>
+			</a>
+			<?php if ( $spa_soins_url ) : ?>
+				<a class="btn btn-lumeo-outline" href="<?php echo esc_url( $spa_soins_url ); ?>">
+					<?php esc_html_e( 'Découvrir nos soins', 'spa' ); ?>
+				</a>
+			<?php endif; ?>
+		</div>
+	</div>
+</header>
 
-		<section class="error-404 not-found">
-			<header class="page-header">
-				<h1 class="page-title"><?php esc_html_e( 'Oops! That page can&rsquo;t be found.', 'spa' ); ?></h1>
-			</header><!-- .page-header -->
+<section class="section" aria-labelledby="titre-404-recherche">
+	<div class="container">
+		<div class="text-center mb-4">
+			<h2 class="section-title" id="titre-404-recherche"><?php esc_html_e( 'Rechercher sur le site', 'spa' ); ?></h2>
+			<p class="section-lead mx-auto"><?php esc_html_e( 'Indiquez un soin, un espace ou un mot-clé.', 'spa' ); ?></p>
+		</div>
 
-			<div class="page-content">
-				<p><?php esc_html_e( 'It looks like nothing was found at this location. Maybe try one of the links below or a search?', 'spa' ); ?></p>
+		<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="row justify-content-center">
+			<div class="col-12 col-md-8 col-lg-6">
+				<label class="form-label" for="recherche-404"><?php esc_html_e( 'Votre recherche', 'spa' ); ?></label>
+				<div class="d-flex flex-wrap gap-2">
+					<input
+						type="search"
+						id="recherche-404"
+						name="s"
+						class="form-control flex-grow-1"
+						style="min-width: 12rem;"
+						value="<?php echo get_search_query(); ?>"
+						placeholder="<?php esc_attr_e( 'Massage, hammam, forfait duo…', 'spa' ); ?>">
+					<button class="btn btn-lumeo" type="submit">
+						<i class="bi bi-search me-1" aria-hidden="true"></i><?php esc_html_e( 'Rechercher', 'spa' ); ?>
+					</button>
+				</div>
+			</div>
+		</form>
+	</div>
+</section>
 
-					<?php
-					get_search_form();
+<?php if ( $spa_raccourcis ) : ?>
+	<section class="section section-alt" aria-labelledby="titre-404-raccourcis">
+		<div class="container">
+			<div class="text-center mb-5">
+				<span class="section-eyebrow"><?php esc_html_e( 'Où aller ensuite', 'spa' ); ?></span>
+				<h2 class="section-title" id="titre-404-raccourcis"><?php esc_html_e( 'Reprenez par ici', 'spa' ); ?></h2>
+			</div>
 
-					the_widget( 'WP_Widget_Recent_Posts' );
-					?>
-
-					<div class="widget widget_categories">
-						<h2 class="widget-title"><?php esc_html_e( 'Most Used Categories', 'spa' ); ?></h2>
-						<ul>
-							<?php
-							wp_list_categories(
-								array(
-									'orderby'    => 'count',
-									'order'      => 'DESC',
-									'show_count' => 1,
-									'title_li'   => '',
-									'number'     => 10,
-								)
-							);
-							?>
-						</ul>
-					</div><!-- .widget -->
-
-					<?php
-					/* translators: %1$s: smiley */
-					$spa_archive_content = '<p>' . sprintf( esc_html__( 'Try looking in the monthly archives. %1$s', 'spa' ), convert_smilies( ':)' ) ) . '</p>';
-					the_widget( 'WP_Widget_Archives', 'dropdown=1', "after_title=</h2>$spa_archive_content" );
-
-					the_widget( 'WP_Widget_Tag_Cloud' );
-					?>
-
-			</div><!-- .page-content -->
-		</section><!-- .error-404 -->
-
-	</main><!-- #main -->
+			<div class="row g-4 justify-content-center">
+				<?php foreach ( $spa_raccourcis as $spa_raccourci ) : ?>
+					<div class="col-sm-6 col-lg-3">
+						<a class="card card-lumeo h-100 text-center text-decoration-none p-4" href="<?php echo esc_url( $spa_raccourci['url'] ); ?>">
+							<span class="icon-circle mb-3 mx-auto">
+								<i class="bi <?php echo esc_attr( $spa_raccourci['icon'] ); ?>" aria-hidden="true"></i>
+							</span>
+							<h3 class="h6"><?php echo esc_html( $spa_raccourci['title'] ); ?></h3>
+							<p class="soin-meta mb-0"><?php echo esc_html( $spa_raccourci['text'] ); ?></p>
+						</a>
+					</div>
+				<?php endforeach; ?>
+			</div>
+		</div>
+	</section>
+<?php endif; ?>
 
 <?php
 get_footer();
