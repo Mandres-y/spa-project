@@ -1,1 +1,0 @@
-<div class="col-6 col-md-4 col-lg-3"><button class="galerie-item" type="button" data-lightbox aria-label="Agrandir : <?php the_title() ?>"><img src="<?php the_post_thumbnail_url(); ?>" alt="<?php the_title(); ?>" loading="lazy"></button></div>

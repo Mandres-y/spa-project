@@ -63,6 +63,12 @@
   </footer>
 </main>
 
+<!-- Lightbox partagée : main.js cible #lightbox et tous les [data-lightbox] de la page. -->
+<div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Photo agrandie', 'spa' ); ?>">
+  <button class="lightbox-close" type="button" aria-label="<?php esc_attr_e( 'Fermer la photo', 'spa' ); ?>">&times;</button>
+  <img src="" alt="">
+</div>
+
 <?php wp_footer(); ?>
 
 </body>

@@ -2,11 +2,12 @@
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 2,
   "name": "spa/gallery",
-  "version": "1.0.0",
-  "title": "SPA Gallery",
-  "category": "widgets",
+  "version": "2.0.0",
+  "title": "SPA Galerie",
+  "category": "design",
   "icon": "format-gallery",
-  "description": "Section galerie basée sur le CPT gallery du thème.",
+  "description": "Galerie d'images issues de la médiathèque, avec lightbox et lien optionnel vers la galerie complète.",
+  "textdomain": "spa",
   "supports": {
     "html": false,
     "anchor": true
@@ -20,19 +21,35 @@
       "type": "string",
       "default": "Un aperçu du spa"
     },
+    "imageIds": {
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "number"
+      }
+    },
+    "maxImages": {
+      "type": "number",
+      "default": 0
+    },
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "showButton": {
+      "type": "boolean",
+      "default": false
+    },
     "buttonText": {
       "type": "string",
       "default": "Voir toute la galerie"
     },
     "buttonUrl": {
       "type": "string",
-      "default": "galerie.html"
-    },
-    "selectedGallery": {
-      "type": "array",
-      "default": []
+      "default": ""
     }
   },
   "editorScript": "file:../../build/index.js",
+  "editorStyle": "file:../../build/index.css",
   "render": "file:./render.php"
 }
