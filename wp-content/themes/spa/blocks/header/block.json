@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/header",
+  "version": "1.0.0",
+  "title": "SPA header",
+  "category": "design",
+  "icon": "format-image",
+  "description": "Section header réutilisant le design du thème.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "À propos"
+    },
+    "title": {
+      "type": "string",
+      "default": "Le Spa Lumeo"
+    },
+    "lead": {
+      "type": "string",
+      "default": "Un lieu pensé comme une respiration : lumière douce, senteurs de frangipanier et silence apaisant, au cœur du Canopée Resort."
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/avis",
+  "version": "1.0.0",
+  "title": "SPA Avis",
+  "category": "widgets",
+  "icon": "testimonial",
+  "description": "Section avis clients avec carrousel et note dynamique.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Ils nous font confiance"
+    },
+    "title": {
+      "type": "string",
+      "default": "Avis de nos hôtes"
+    },
+    "items": {
+      "type": "array",
+      "default": [
+        {
+          "rating": 5,
+          "quote": "Le rituel Évasion Polynésienne est une pure merveille. Deux heures hors du temps, dans un cadre magnifique.",
+          "author": "Claire M.",
+          "meta": "séjour en mai"
+        },
+        {
+          "rating": 5,
+          "quote": "Réservation en ligne très simple, accueil chaleureux, massage deep tissue exceptionnel. On reviendra !",
+          "author": "Julien R.",
+          "meta": "séjour en juin"
+        },
+        {
+          "rating": 4,
+          "quote": "L'accès piscine + hammam en demi-journée est le complément parfait d'un séjour au resort. Cadre superbe.",
+          "author": "Aina R.",
+          "meta": "séjour en avril"
+        }
+      ]
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

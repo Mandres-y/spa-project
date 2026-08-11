@@ -1,0 +1,30 @@
+{
+  "name": "spa",
+  "version": "1.0.0",
+  "description": "Theme WordPress SPA avec blocs Gutenberg React",
+  "author": "Automattic Theme Team",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "WordPress",
+    "Theme",
+    "Gutenberg",
+    "React"
+  ],
+  "devDependencies": {
+    "@wordpress/scripts": "^19.2.4",
+    "dir-archiver": "^1.1.1",
+    "rtlcss": "^3.5.0",
+    "sass": "^1.77.0"
+  },
+  "scripts": {
+    "start": "wp-scripts start",
+    "build": "wp-scripts build",
+    "watch": "sass --watch sass/:./ --style expanded",
+    "compile:css": "sass sass/:./ --style expanded",
+    "compile:rtl": "rtlcss style.css style-rtl.css",
+    "lint:scss": "wp-scripts lint-style 'sass/**/*.scss'",
+    "lint:js": "wp-scripts lint-js 'js/*.js'",
+    "bundle": "dir-archiver --src . --dest ../spa.zip --exclude .DS_Store .git node_modules package-lock.json"
+  },
+  "main": "index.js"
+}

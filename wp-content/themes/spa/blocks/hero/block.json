@@ -1,0 +1,61 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/hero",
+  "version": "1.0.0",
+  "title": "SPA Hero",
+  "category": "design",
+  "icon": "format-image",
+  "description": "Section hero réutilisant le design du thème.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Spa d'hôtel & resort"
+    },
+    "title": {
+      "type": "string",
+      "default": "Une parenthèse de sérénité, au cœur de votre séjour"
+    },
+    "description": {
+      "type": "string",
+      "default": "Massages signature, rituels d'exception, piscine intérieure et hammam : Lumeo Spa vous accueille dans un écrin dédié au lâcher-prise."
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Réserver un soin"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "reservation.html"
+    },
+    "showPrimaryButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "secondaryText": {
+      "type": "string",
+      "default": "Découvrir nos soins"
+    },
+    "secondaryUrl": {
+      "type": "string",
+      "default": "soins.html"
+    },
+    "showSecondaryButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "mediaUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "mediaId": {
+      "type": "number"
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

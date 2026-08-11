@@ -1,0 +1,38 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/gallerie-partielle",
+  "version": "1.0.0",
+  "title": "SPA gallerie (Galerie partielle)",
+  "category": "design",
+  "icon": "format-gallery",
+  "description": "Aperçu de 4 images issues de la galerie, avec lien vers la galerie complète.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "L'ambiance"
+    },
+    "title": {
+      "type": "string",
+      "default": "En images"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Voir toute la galerie"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "galerie.html"
+    },
+    "selectedImages": {
+      "type": "array",
+      "default": []
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}

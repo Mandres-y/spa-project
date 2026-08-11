@@ -1,0 +1,58 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 2,
+  "name": "spa/acces",
+  "version": "1.0.0",
+  "title": "SPA Accès",
+  "category": "widgets",
+  "icon": "location",
+  "description": "Section d’accès et contact inspirée de la maquette SPA.",
+  "supports": {
+    "html": false,
+    "anchor": true
+  },
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "default": "Nous trouver"
+    },
+    "title": {
+      "type": "string",
+      "default": "Au cœur du Canopée Resort"
+    },
+    "address": {
+      "type": "string",
+      "default": "Hôtel Canopée Resort — Route des Plages, Nosy Be"
+    },
+    "schedule": {
+      "type": "string",
+      "default": "Ouvert 7j/7 — 9h00 à 19h30"
+    },
+    "phoneLabel": {
+      "type": "string",
+      "default": "+261 20 00 000 00"
+    },
+    "phoneUrl": {
+      "type": "string",
+      "default": "tel:+261200000000"
+    },
+    "emailLabel": {
+      "type": "string",
+      "default": "contact@lumeospa.com"
+    },
+    "emailUrl": {
+      "type": "string",
+      "default": "mailto:contact@lumeospa.com"
+    },
+    "buttonText": {
+      "type": "string",
+      "default": "Nous contacter"
+    },
+    "buttonUrl": {
+      "type": "string",
+      "default": "contact.html"
+    }
+  },
+  "editorScript": "file:../../build/index.js",
+  "render": "file:./render.php"
+}
