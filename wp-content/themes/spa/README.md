@@ -4,7 +4,7 @@ Thème WordPress sur mesure pour le site vitrine + réservation d'un spa d'hôte
 
 Il intègre la maquette statique HTML/CSS/Bootstrap sous forme de **blocs Gutenberg à rendu
 serveur** (React côté éditeur, PHP côté front), complétés par des **custom post types** pour les
-soins, les offres et la galerie.
+soins et les offres. La galerie s'appuie directement sur la médiathèque WordPress.
 
 > Le cahier des charges (`cahier-des-charges-site-spa.md`) et la maquette statique (`maquette/`)
 > se trouvent à la racine du dépôt **sur la branche `main`** ; ils ne sont pas versionnés sur
@@ -55,7 +55,7 @@ internet est nécessaire, y compris en local.
    automatiquement depuis [json/](json/) — voir [inc/custom-fields.php](inc/custom-fields.php)).
 3. Activer le thème dans _Apparence → Thèmes_.
 4. Aller dans _Réglages → Permaliens_ et enregistrer, pour rafraîchir les règles de réécriture
-   des CPT (`/soins`, `/offres`, `/galleries`).
+   des CPT (`/soins`, `/offres`).
 5. Renseigner _SPA → Paramètres du thème_ (adresse, téléphone, email, horaires).
 6. Créer et assigner les 3 menus (voir [Options du thème et menus](#options-du-thème-et-menus)).
 
@@ -86,7 +86,7 @@ spa/
 │   ├── css/style.css        # design system Lumeo (seule CSS chargée en front)
 │   ├── js/main.js           # interactions front (navbar, filtres, lightbox, tunnel résa)
 │   └── img/*.svg            # visuels de la maquette (placeholders)
-├── blocks/                  # 10 blocs Gutenberg (1 dossier = 1 bloc)
+├── blocks/                  # 9 blocs Gutenberg (1 dossier = 1 bloc)
 │   └── <bloc>/
 │       ├── block.json       # métadonnées + attributs + pointeur vers render.php
 │       ├── edit.js          # UI d'édition (React)
@@ -97,7 +97,7 @@ spa/
 │   ├── custom-fields.php    # points de save/load ACF vers json/
 │   ├── register-blocks.php  # enregistrement PHP des blocs
 │   ├── theme-options.php    # page d'options « SPA »
-│   └── post-types/          # CPT soin / offre / gallery + taxonomies
+│   └── post-types/          # CPT soin / offre + taxonomies
 ├── json/                    # groupes de champs ACF (source de vérité, versionnée)
 ├── src/index.js             # point d'entrée du build : enregistrement JS des blocs
 ├── template-parts/          # partials de cartes et sections
@@ -129,8 +129,7 @@ rouvrir l'éditeur.
 | SPA Installations | `spa/installations` | design | Cartes (image, alt, titre, description) |
 | SPA Atouts | `spa/atouts` | widgets | Liste d'atouts icône Bootstrap / titre / texte |
 | SPA Soins Phares | `spa/soins-phares` | widgets | `WP_Query` sur le CPT `soin` + champs ACF |
-| SPA Gallery | `spa/gallery` | widgets | `WP_Query` sur le CPT `gallery` |
-| SPA gallerie (partielle) | `spa/gallerie-partielle` | design | Aperçu de 4 images + lien galerie |
+| SPA Galerie | `spa/gallery` | design | Images de la médiathèque, lightbox, `maxImages` + `columns` |
 | SPA Avis | `spa/avis` | widgets | Témoignages avec note (1–5) |
 | SPA Accès | `spa/acces` | widgets | Coordonnées + carte Google Maps |
 
@@ -139,9 +138,12 @@ Deux mécanismes valent d'être connus :
 - **`spa/acces`** ne stocke pas d'URL d'embed : elle est dérivée de l'adresse saisie
   (`https://www.google.com/maps?q=<adresse>&z=15&output=embed`). Modifier l'adresse suffit à
   déplacer la carte.
-- **`spa/gallery`**, **`spa/gallerie-partielle`** et **`spa/soins-phares`** sélectionnent des
-  contenus existants via `useSelect( 'core' )` dans l'éditeur et stockent uniquement des IDs.
-  Les contenus doivent donc être créés **avant** d'insérer le bloc.
+- **`spa/gallery`** stocke des IDs d'attachements choisis via `MediaUpload` et rend les images
+  avec `wp_get_attachment_image()` — `srcset`, `sizes`, `width`/`height` et l'attribut `alt` de
+  la médiathèque sont donc gérés automatiquement. `maxImages` (0 = toutes) et `columns` (3 ou 4)
+  permettent d'utiliser le même bloc en aperçu d'accueil et en galerie complète.
+- **`spa/soins-phares`** sélectionne des contenus existants via `useSelect( 'core' )` et stocke
+  uniquement des IDs : les soins doivent être créés **avant** d'insérer le bloc.
 
 ---
 
@@ -151,7 +153,6 @@ Deux mécanismes valent d'être connus :
 |---|---|---|---|
 | `soin` | `/soins` | `soin_category` (`/categorie-soin`) | titre, image mise en avant |
 | `offre` | `/offres` | `offre_category` (`/categorie-offre`) | titre, image mise en avant |
-| `gallery` | `/galleries` | — | titre, image mise en avant |
 
 Le contenu éditorial (description, prix, durée) passe par ACF, pas par l'éditeur de contenu :
 
@@ -196,7 +197,6 @@ Trois emplacements de menu sont enregistrés dans [functions.php](functions.php)
 | [front-page.php](front-page.php) / [page.php](page.php) | Rendent uniquement `the_content()` — la page est composée **avec les blocs** |
 | [archive-soin.php](archive-soin.php) | Archive des soins + filtres catégorie / durée / budget (JS) |
 | [archive-offre.php](archive-offre.php) | Archive des offres + section « Avantages » |
-| [archive-gallery.php](archive-gallery.php) | Galerie complète + lightbox |
 | `index.php`, `archive.php`, `single.php`, `search.php`, `404.php`, `comments.php`, `sidebar.php` | Hérités de `_s`, non retravaillés |
 
 Les pages du site (Accueil, Le Spa, Contact…) n'ont pas de template dédié : elles sont
@@ -260,9 +260,12 @@ styles spécifiques à l'éditeur dans un `editor.scss` importé depuis `edit.js
 
 À traiter avant mise en production :
 
-- **Liens en dur** vers la maquette statique (`reservation.html`, `soins.html`, `galerie.html`,
-  `index.html`) dans `header.php`, `footer.php`, les `template-parts/` et les valeurs par défaut
-  des blocs. À remplacer par `home_url()` / `get_permalink()`.
+- **Liens en dur** vers la maquette statique (`reservation.html`, `soins.html`, `index.html`)
+  dans `header.php`, `footer.php`, les `template-parts/` et les valeurs par défaut des blocs.
+  À remplacer par `home_url()` / `get_permalink()`. `404.php` et `spa/gallery` sont déjà migrés.
+- **Texte alternatif des images** : la galerie affiche l'`alt` réel de la médiathèque. Tant qu'il
+  n'est pas renseigné, les images sortent en `alt=""` et le libellé du bouton lightbox retombe sur
+  le titre de l'attachement (souvent un nom de fichier). À compléter dans _Médias_.
 - **Échappement** : les items de menu dans `header.php` / `footer.php` sont concaténés sans
   `esc_url()` / `esc_html()`.
 - **Groupe ACF « Avantages Offres » lié à la page ID 58**, valeur spécifique à l'environnement
@@ -272,9 +275,9 @@ styles spécifiques à l'éditeur dans un `editor.scss` importé depuis `edit.js
   [languages/spa.pot](languages/spa.pot)), mais **pas l'i18n JS** : aucun `block.json` ne déclare
   `"textdomain": "spa"`, donc WordPress n'appelle jamais `wp_set_script_translations()` et les
   chaînes `__()` des `edit.js` restent non traduisibles.
-- **Assets d'éditeur partagés** : les 10 `block.json` pointent leur `editorScript` sur le même
+- **Assets d'éditeur partagés** : les 9 `block.json` pointent leur `editorScript` sur le même
   `build/index.js`, mais WordPress génère un handle distinct par bloc — le bundle est donc
-  chargé et exécuté 10 fois (avertissements « Block … is already registered » en console).
+  chargé et exécuté 9 fois (avertissements « Block … is already registered » en console).
   Seul `blocks/philosophie/block.json` déclare `editorStyle` : les styles éditeur des autres
   blocs ne se chargent que par effet de bord.
 - **Réservation et paiement** non implémentés (le tunnel est une simulation front).

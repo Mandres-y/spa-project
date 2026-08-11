@@ -196,5 +196,4 @@ require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
 require get_template_directory() . '/inc/register-blocks.php';
 require get_template_directory() . '/inc/post-types/soins.php';
-require get_template_directory() . '/inc/post-types/gallery.php';
 require get_template_directory() . '/inc/post-types/offre.php';
