@@ -291,7 +291,10 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   background: none;
   transition: box-shadow 0.25s ease, opacity 0.25s ease;
 }
-.galerie-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+/* height:auto neutralise l'attribut height émis par wp_get_attachment_image() :
+   sans lui, la hauteur en pixels de l'original écrase l'aspect-ratio et les
+   tuiles prennent des hauteurs différentes selon le format de chaque image. */
+.galerie-item img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .galerie-item:hover { box-shadow: var(--lumeo-shadow-lg); opacity: 0.92; }
 
 .lightbox-backdrop {
