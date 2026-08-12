@@ -34,7 +34,7 @@ $selected_posts = isset( $attributes['selectedPosts'] ) && is_array( $attributes
                         $short_description = get_field( 'short_description' );
                         $thumbnail = get_the_post_thumbnail_url( get_the_ID(), 'large' );
                         $thumbnail_url = $thumbnail ? $thumbnail : get_template_directory_uri() . '/assets/img/massage.svg';
-                        $reservation_url = home_url( '/reservation.html?soin=' . get_post_field( 'post_name', get_the_ID() ) );
+                        $reservation_url = spa_reservation_link( get_post_field( 'post_name', get_the_ID() ) );
                         ?>
                         <div class="col-sm-6 col-lg-3">
                             <article class="card card-lumeo h-100">

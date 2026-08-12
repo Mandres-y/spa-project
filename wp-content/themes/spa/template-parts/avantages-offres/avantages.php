@@ -45,7 +45,7 @@ if ($page) :
         <?php endif ?>
         </div>
         <div class="text-center mt-5">
-            <a class="btn btn-lumeo btn-lg" href="reservation.html">Réserver maintenant</a>
+            <a class="btn btn-lumeo btn-lg" href="<?php echo esc_url( spa_reservation_link() ); ?>">Réserver maintenant</a>
         </div>
     </div>
 </section>

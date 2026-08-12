@@ -31,7 +31,7 @@
                         <p class="soin-meta"><?php the_field('short_description'); ?></p>
                         <p class="soin-meta mb-1"><i class="bi bi-clock me-1" aria-hidden="true"></i><?php the_field('duration') ?>min</p>
                         <p class="soin-prix mb-3"><?php the_field('price'); ?> €</p>
-                        <a class="btn btn-lumeo-outline btn-sm" href="reservation.html?soin=massage-signature">Réserver ce soin</a>
+                        <a class="btn btn-lumeo-outline btn-sm" href="<?php echo esc_url( spa_reservation_link( get_post_field( 'post_name', get_the_ID() ) ) ); ?>">Réserver ce soin</a>
                     </div>
                 </article>
             </div>

@@ -25,7 +25,7 @@
             <?php if ($pers_number) : ?>
                 <p class="soin-meta mb-3"><?php echo $text ?> — <s><?php the_field('original_price') ?> €</s></p>
             <?php endif ?>
-            <a class="btn btn-lumeo" href="reservation.html?soin=duo-complicite">Réserver ce forfait</a>
+            <a class="btn btn-lumeo" href="<?php echo esc_url( spa_reservation_link() ); ?>">Réserver ce forfait</a>
         </div>
     </article>
 </div>

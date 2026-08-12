@@ -192,6 +192,23 @@ function spa_editor_assets() {
 add_action( 'enqueue_block_editor_assets', 'spa_editor_assets' );
 
 
+/**
+ * URL du tunnel de réservation.
+ *
+ * Le plugin spa-reservation fournit `spa_reservation_get_url()`. Le thème doit
+ * rester affichable sans lui : on retombe alors sur la page au slug attendu.
+ *
+ * @param string $soin_slug Slug d'un soin à pré-sélectionner (optionnel).
+ * @return string
+ */
+function spa_reservation_link( $soin_slug = '' ) {
+	$url = function_exists( 'spa_reservation_get_url' )
+		? spa_reservation_get_url()
+		: home_url( '/reservation/' );
+
+	return $soin_slug ? add_query_arg( 'soin', rawurlencode( $soin_slug ), $url ) : $url;
+}
+
 require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
 require get_template_directory() . '/inc/register-blocks.php';

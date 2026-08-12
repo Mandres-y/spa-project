@@ -58,7 +58,7 @@
 							<li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
 						</ul>
 					</div>
-					<a class="btn btn-lumeo" href="reservation.html">Réserver</a>
+					<a class="btn btn-lumeo" href="<?php echo esc_url( spa_reservation_link() ); ?>">Réserver</a>
 				</div>
 			</div>
 		</div>
