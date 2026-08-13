@@ -28,6 +28,7 @@ class Spa_Reservation_Admin {
 		add_action( 'add_meta_boxes', array( __CLASS__, 'add_meta_boxes' ) );
 		add_filter( 'post_row_actions', array( __CLASS__, 'row_actions' ), 10, 2 );
 		add_action( 'admin_init', array( __CLASS__, 'handle_action' ) );
+		add_action( 'admin_post_spa_reservation_manage', array( __CLASS__, 'handle_form' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'notices' ) );
 
 		add_filter( 'bulk_actions-edit-' . Spa_Reservation_Cpt::POST_TYPE, array( __CLASS__, 'bulk_actions' ) );
@@ -112,6 +113,15 @@ class Spa_Reservation_Admin {
 			Spa_Reservation_Cpt::POST_TYPE,
 			'side',
 			'high'
+		);
+
+		add_meta_box(
+			'spa-reservation-history',
+			__( 'Historique', 'spa-reservation' ),
+			array( 'Spa_Reservation_History', 'render' ),
+			Spa_Reservation_Cpt::POST_TYPE,
+			'normal',
+			'default'
 		);
 
 		remove_meta_box( 'postcustom', Spa_Reservation_Cpt::POST_TYPE, 'normal' );
@@ -219,7 +229,10 @@ class Spa_Reservation_Admin {
 	}
 
 	/**
-	 * Boutons de changement d'état.
+	 * Changement d'état, avec motif et notification.
+	 *
+	 * Un formulaire plutôt que de simples liens : le motif d'annulation et le
+	 * choix de prévenir le client se saisissent avant l'action, pas après.
 	 *
 	 * @param WP_Post $post Réservation.
 	 */
@@ -228,32 +241,56 @@ class Spa_Reservation_Admin {
 		$current  = get_post_status( $post->ID );
 
 		printf(
-			'<p><strong>%s</strong> %s</p>',
-			esc_html__( 'Statut actuel :', 'spa-reservation' ),
+			'<p><strong>%s</strong><br>%s</p>',
+			esc_html__( 'Statut actuel', 'spa-reservation' ),
 			esc_html( isset( $statuses[ $current ] ) ? $statuses[ $current ] : $current )
 		);
+		?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="spa_reservation_manage">
+			<input type="hidden" name="post" value="<?php echo (int) $post->ID; ?>">
+			<?php wp_nonce_field( self::NONCE_ACTION ); ?>
 
-		echo '<p>';
+			<p>
+				<label for="spa-reason"><?php esc_html_e( 'Motif (facultatif)', 'spa-reservation' ); ?></label>
+				<textarea
+					id="spa-reason"
+					name="reason"
+					rows="2"
+					class="widefat"
+					placeholder="<?php esc_attr_e( 'Repris dans l\'email au client et conservé dans l\'historique.', 'spa-reservation' ); ?>"></textarea>
+			</p>
 
-		foreach ( self::actions() as $key => $action ) {
-			if ( $action['status'] === $current ) {
-				continue;
-			}
+			<p>
+				<label>
+					<input type="checkbox" name="notify" value="1" checked>
+					<?php esc_html_e( 'Prévenir le client par email', 'spa-reservation' ); ?>
+				</label>
+			</p>
 
-			printf(
-				'<a href="%1$s" class="%2$s" style="margin:0 .3rem .3rem 0;">%3$s</a>',
-				esc_url( self::action_url( $post->ID, $key ) ),
-				esc_attr( $action['class'] ),
-				esc_html( $action['label'] )
-			);
-		}
+			<p>
+				<?php
+				foreach ( self::actions() as $key => $action ) {
+					if ( $action['status'] === $current ) {
+						continue;
+					}
 
-		echo '</p>';
+					printf(
+						'<button type="submit" name="%1$s" value="%2$s" class="%3$s" style="margin:0 .3rem .3rem 0;">%4$s</button>',
+						esc_attr( self::ACTION_PARAM ),
+						esc_attr( $key ),
+						esc_attr( $action['class'] ),
+						esc_html( $action['label'] )
+					);
+				}
+				?>
+			</p>
+		</form>
 
-		echo '<p class="description">' . esc_html__(
-			'Annuler libère immédiatement le créneau : il redevient réservable en ligne.',
-			'spa-reservation'
-		) . '</p>';
+		<p class="description">
+			<?php esc_html_e( 'Annuler libère immédiatement le créneau : il redevient réservable en ligne. « Non présentée » ne le libère pas et n\'envoie aucun email.', 'spa-reservation' ); ?>
+		</p>
+		<?php
 	}
 
 	/**
@@ -331,7 +368,9 @@ class Spa_Reservation_Admin {
 			wp_die( esc_html__( 'Vous n\'avez pas l\'autorisation de modifier cette réservation.', 'spa-reservation' ) );
 		}
 
-		self::apply_status( $post_id, $actions[ $action ]['status'] );
+		// Action rapide depuis la liste : pas de motif saisi, et on prévient le
+		// client par défaut — c'est le comportement attendu d'une validation.
+		self::apply_status( $post_id, $actions[ $action ]['status'], '', true );
 
 		wp_safe_redirect(
 			add_query_arg(
@@ -344,15 +383,57 @@ class Spa_Reservation_Admin {
 	}
 
 	/**
-	 * Applique un statut et met les créneaux en cohérence.
+	 * Traite le formulaire de la fiche (motif + notification).
+	 */
+	public static function handle_form() {
+		$action  = isset( $_POST[ self::ACTION_PARAM ] ) ? sanitize_key( wp_unslash( $_POST[ self::ACTION_PARAM ] ) ) : '';
+		$post_id = isset( $_POST['post'] ) ? (int) $_POST['post'] : 0;
+		$actions = self::actions();
+
+		check_admin_referer( self::NONCE_ACTION );
+
+		if ( ! isset( $actions[ $action ] ) || ! $post_id ) {
+			wp_safe_redirect( admin_url( 'edit.php?post_type=' . Spa_Reservation_Cpt::POST_TYPE ) );
+			exit;
+		}
+
+		if ( ! current_user_can( 'edit_post', $post_id ) ) {
+			wp_die( esc_html__( 'Vous n\'avez pas l\'autorisation de modifier cette réservation.', 'spa-reservation' ) );
+		}
+
+		$reason = isset( $_POST['reason'] ) ? sanitize_textarea_field( wp_unslash( $_POST['reason'] ) ) : '';
+		$notify = ! empty( $_POST['notify'] );
+
+		self::apply_status( $post_id, $actions[ $action ]['status'], $reason, $notify );
+
+		wp_safe_redirect(
+			add_query_arg(
+				'spa_reservation_done',
+				$action,
+				get_edit_post_link( $post_id, '' )
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Applique un statut, met les créneaux en cohérence, journalise et notifie.
 	 *
 	 * @param int    $post_id Réservation.
 	 * @param string $status  Statut cible.
+	 * @param string $reason  Motif éventuel, conservé dans l'historique.
+	 * @param bool   $notify  Prévenir le client par email.
 	 */
-	public static function apply_status( $post_id, $status ) {
+	public static function apply_status( $post_id, $status, $reason = '', $notify = false ) {
+		$post_id = (int) $post_id;
+
+		if ( get_post_status( $post_id ) === $status ) {
+			return;
+		}
+
 		wp_update_post(
 			array(
-				'ID'          => (int) $post_id,
+				'ID'          => $post_id,
 				'post_status' => $status,
 			)
 		);
@@ -361,6 +442,20 @@ class Spa_Reservation_Admin {
 		// créneau a bien été consommé, et le libérer fausserait l'historique.
 		if ( Spa_Reservation_Cpt::STATUS_CANCELLED === $status ) {
 			Spa_Reservation_Availability::release_reservation( $post_id );
+		}
+
+		$evenements = array(
+			Spa_Reservation_Cpt::STATUS_CONFIRMED => Spa_Reservation_History::EVENT_CONFIRMED,
+			Spa_Reservation_Cpt::STATUS_CANCELLED => Spa_Reservation_History::EVENT_CANCELLED,
+			Spa_Reservation_Cpt::STATUS_NOSHOW    => Spa_Reservation_History::EVENT_NOSHOW,
+		);
+
+		if ( isset( $evenements[ $status ] ) ) {
+			Spa_Reservation_History::log( $post_id, $evenements[ $status ], $reason );
+		}
+
+		if ( $notify && Spa_Reservation_Mailer::send_status_change( $post_id, $status, $reason ) ) {
+			Spa_Reservation_History::log( $post_id, Spa_Reservation_History::EVENT_NOTIFIED );
 		}
 	}
 
@@ -468,6 +563,7 @@ class Spa_Reservation_Admin {
 	public static function on_trash( $post_id ) {
 		if ( Spa_Reservation_Cpt::POST_TYPE === get_post_type( $post_id ) ) {
 			Spa_Reservation_Availability::release_reservation( $post_id );
+			Spa_Reservation_History::log( $post_id, Spa_Reservation_History::EVENT_TRASHED );
 		}
 	}
 
@@ -495,8 +591,16 @@ class Spa_Reservation_Admin {
 		}
 
 		if ( Spa_Reservation_Availability::reacquire_reservation( $post_id ) ) {
+			Spa_Reservation_History::log( $post_id, Spa_Reservation_History::EVENT_RESTORED );
+
 			return;
 		}
+
+		Spa_Reservation_History::log(
+			$post_id,
+			Spa_Reservation_History::EVENT_CONFLICT,
+			__( 'Restaurée en « Annulée » : le créneau avait été repris.', 'spa-reservation' )
+		);
 
 		wp_update_post(
 			array(

@@ -152,6 +152,59 @@ class Spa_Reservation_Mailer {
 	}
 
 	/**
+	 * Prévient le client d'un changement d'état décidé par le spa.
+	 *
+	 * @param int    $reservation_id Réservation.
+	 * @param string $status         Nouveau statut.
+	 * @param string $reason         Motif éventuel, repris tel quel dans le message.
+	 * @return bool Vrai si un message est parti.
+	 */
+	public static function send_status_change( $reservation_id, $status, $reason = '' ) {
+		$ctx = self::context( $reservation_id );
+
+		if ( empty( $ctx['customer']['email'] ) ) {
+			return false;
+		}
+
+		if ( Spa_Reservation_Cpt::STATUS_CONFIRMED === $status ) {
+			$sujet   = __( 'Votre réservation est confirmée', 'spa-reservation' );
+			$message = sprintf(
+				/* translators: %s : date et heure du rendez-vous. */
+				__( 'Votre réservation du %s est confirmée. Nous avons hâte de vous accueillir.', 'spa-reservation' ),
+				$ctx['when']
+			);
+		} elseif ( Spa_Reservation_Cpt::STATUS_CANCELLED === $status ) {
+			$sujet   = __( 'Votre réservation a été annulée', 'spa-reservation' );
+			$message = sprintf(
+				/* translators: %s : date et heure du rendez-vous. */
+				__( 'Votre réservation du %s a été annulée.', 'spa-reservation' ),
+				$ctx['when']
+			);
+		} else {
+			// Un « non présentée » ne se notifie pas : le message serait au mieux
+			// inutile, au pire vexant. C'est une donnée interne.
+			return false;
+		}
+
+		$corps = sprintf(
+			'<p>%1$s</p><p>%2$s</p>%3$s<p>%4$s</p>',
+			sprintf(
+				/* translators: %s : nom du client. */
+				esc_html__( 'Bonjour %s,', 'spa-reservation' ),
+				esc_html( $ctx['customer']['name'] )
+			),
+			esc_html( $message ),
+			$reason
+				? '<p style="background:#f6f7f7;padding:10px;border-left:3px solid #c3c4c7;">'
+					. nl2br( esc_html( $reason ) ) . '</p>'
+				: '',
+			esc_html__( 'Pour toute question, répondez simplement à cet email.', 'spa-reservation' )
+		);
+
+		return self::send_html( $ctx['customer']['email'], $sujet, $corps );
+	}
+
+	/**
 	 * Notification interne au spa.
 	 *
 	 * @param int   $reservation_id Réservation.

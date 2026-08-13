@@ -40,6 +40,7 @@ require_once SPA_RESERVATION_PATH . 'includes/class-shortcode.php';
 require_once SPA_RESERVATION_PATH . 'includes/class-mailer.php';
 require_once SPA_RESERVATION_PATH . 'includes/class-dashboard.php';
 require_once SPA_RESERVATION_PATH . 'includes/class-privacy.php';
+require_once SPA_RESERVATION_PATH . 'includes/class-history.php';
 require_once SPA_RESERVATION_PATH . 'includes/class-admin.php';
 
 Spa_Reservation_Settings::init();
@@ -48,6 +49,7 @@ Spa_Reservation_Shortcode::init();
 Spa_Reservation_Mailer::init();
 Spa_Reservation_Dashboard::init();
 Spa_Reservation_Privacy::init();
+Spa_Reservation_History::init();
 Spa_Reservation_Admin::init_lifecycle();
 
 if ( is_admin() ) {

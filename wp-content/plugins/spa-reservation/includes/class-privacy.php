@@ -252,6 +252,7 @@ class Spa_Reservation_Privacy {
 
 		foreach ( $reservations as $reservation ) {
 			delete_post_meta( $reservation->ID, Spa_Reservation_Cpt::META_REQUESTS );
+			Spa_Reservation_History::log( $reservation->ID, Spa_Reservation_History::EVENT_PURGED );
 		}
 
 		return count( $reservations );
