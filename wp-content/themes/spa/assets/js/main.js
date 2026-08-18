@@ -76,6 +76,27 @@
     appliquerFiltres();
   }
 
+  /* ---------- Adresses email protégées des robots ----------
+     Le HTML ne contient jamais d'adresse exploitable : ni « @ » ni domaine
+     assemblés. Les collecteurs de spam travaillant par expression régulière sur
+     la source repartent donc bredouilles. Sans JavaScript, le lien reste inerte
+     mais l'adresse demeure lisible par un humain (« [chez] », « [point] »). */
+  document.querySelectorAll('a[data-mail]').forEach(function (lien) {
+    var adresse;
+
+    try {
+      adresse = window.atob(lien.getAttribute('data-mail'));
+    } catch (e) {
+      return;
+    }
+
+    lien.setAttribute('href', 'mailto:' + adresse);
+
+    if (lien.hasAttribute('data-mail-affiche')) {
+      lien.textContent = adresse;
+    }
+  });
+
   /* ---------- Avertissement « site de démonstration » ---------- */
   var demo = document.getElementById('demo-modal');
 

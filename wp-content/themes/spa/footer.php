@@ -59,9 +59,9 @@
         <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
         <span>
           Réalisé par
-          <a href="mailto:ravmandresy@gmail.com">Mandresy</a>
+          <a href="#" data-mail="cmF2bWFuZHJlc3lAZ21haWwuY29t">Mandresy</a>
           &amp;
-          <a href="mailto:grazafindramonjy@gmail.com">Gino</a>
+          <a href="#" data-mail="Z3JhemFmaW5kcmFtb25qeUBnbWFpbC5jb20=">Gino</a>
           — <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-demo-open>site de démonstration</button>
         </span>
       </div>
@@ -86,8 +86,8 @@
         <p class="mb-3"><?php esc_html_e( 'Le tunnel de réservation est pleinement fonctionnel : une réservation enregistrée déclenche un email. Aucun paiement n\'est en revanche encaissé, et aucun rendez-vous ne sera honoré.', 'spa' ); ?></p>
         <p class="soin-meta mb-0">
           <?php esc_html_e( 'Réalisé par Mandresy et Gino —', 'spa' ); ?>
-          <a href="mailto:ravmandresy@gmail.com">ravmandresy@gmail.com</a>,
-          <a href="mailto:grazafindramonjy@gmail.com">grazafindramonjy@gmail.com</a>
+          <a href="#" data-mail="cmF2bWFuZHJlc3lAZ21haWwuY29t" data-mail-affiche>ravmandresy [chez] gmail [point] com</a>,
+          <a href="#" data-mail="Z3JhemFmaW5kcmFtb25qeUBnbWFpbC5jb20=" data-mail-affiche>grazafindramonjy [chez] gmail [point] com</a>
         </p>
       </div>
       <div class="modal-footer border-0">

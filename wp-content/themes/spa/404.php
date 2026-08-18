@@ -69,33 +69,6 @@ $spa_soins_url = get_post_type_archive_link( 'soin' );
 	</div>
 </header>
 
-<section class="section" aria-labelledby="titre-404-recherche">
-	<div class="container">
-		<div class="text-center mb-4">
-			<h2 class="section-title" id="titre-404-recherche"><?php esc_html_e( 'Rechercher sur le site', 'spa' ); ?></h2>
-			<p class="section-lead mx-auto"><?php esc_html_e( 'Indiquez un soin, un espace ou un mot-clé.', 'spa' ); ?></p>
-		</div>
-
-		<form role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>" class="row justify-content-center">
-			<div class="col-12 col-md-8 col-lg-6">
-				<label class="form-label" for="recherche-404"><?php esc_html_e( 'Votre recherche', 'spa' ); ?></label>
-				<div class="d-flex flex-wrap gap-2">
-					<input
-						type="search"
-						id="recherche-404"
-						name="s"
-						class="form-control flex-grow-1"
-						style="min-width: 12rem;"
-						value="<?php echo get_search_query(); ?>"
-						placeholder="<?php esc_attr_e( 'Massage, hammam, forfait duo…', 'spa' ); ?>">
-					<button class="btn btn-lumeo" type="submit">
-						<i class="bi bi-search me-1" aria-hidden="true"></i><?php esc_html_e( 'Rechercher', 'spa' ); ?>
-					</button>
-				</div>
-			</div>
-		</form>
-	</div>
-</section>
 
 <?php if ( $spa_raccourcis ) : ?>
 	<section class="section section-alt" aria-labelledby="titre-404-raccourcis">
