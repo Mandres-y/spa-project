@@ -34,7 +34,13 @@ class Spa_Reservation_Admin {
 		add_filter( 'bulk_actions-edit-' . Spa_Reservation_Cpt::POST_TYPE, array( __CLASS__, 'bulk_actions' ) );
 		add_filter( 'handle_bulk_actions-edit-' . Spa_Reservation_Cpt::POST_TYPE, array( __CLASS__, 'handle_bulk' ), 10, 3 );
 
-		add_action( 'admin_head', array( __CLASS__, 'hide_add_new' ) );
+		add_action( 'pre_get_posts', array( __CLASS__, 'default_status_query' ) );
+		add_filter( 'views_edit-' . Spa_Reservation_Cpt::POST_TYPE, array( __CLASS__, 'filter_views' ) );
+
+		// Le sélecteur de mois filtre sur la date de saisie, pas sur celle du
+		// rendez-vous : il induirait en erreur. Remplacé par un filtre de période.
+		add_filter( 'disable_months_dropdown', array( __CLASS__, 'disable_months' ), 10, 2 );
+		add_action( 'restrict_manage_posts', array( __CLASS__, 'period_filter' ) );
 	}
 
 	/**
@@ -80,17 +86,108 @@ class Spa_Reservation_Admin {
 	}
 
 	/**
-	 * Masque « Ajouter » : une réservation saisie à la main n'occuperait aucun
-	 * créneau et laisserait la disponibilité fausse.
+	 * Force la liste à couvrir les statuts métier.
+	 *
+	 * Sans filtre explicite, `wp_edit_posts_query()` laisse `post_status` vide et
+	 * WP_Query retombe sur `publish`. Aucune réservation n'étant « publiée »,
+	 * l'écran affichait « Aucune réservation trouvée » alors que les compteurs
+	 * de statuts, eux, étaient justes.
+	 *
+	 * @param WP_Query $query Requête d'administration.
 	 */
-	public static function hide_add_new() {
-		$screen = get_current_screen();
-
-		if ( ! $screen || Spa_Reservation_Cpt::POST_TYPE !== $screen->post_type ) {
+	public static function default_status_query( $query ) {
+		if ( ! is_admin() || ! $query->is_main_query() ) {
 			return;
 		}
 
-		echo '<style>.page-title-action{display:none!important;}</style>';
+		if ( Spa_Reservation_Cpt::POST_TYPE !== $query->get( 'post_type' ) ) {
+			return;
+		}
+
+		// Un filtre explicite (clic sur « Confirmée », etc.) doit rester prioritaire.
+		if ( ! $query->get( 'post_status' ) ) {
+			$query->set( 'post_status', array_keys( Spa_Reservation_Cpt::statuses() ) );
+		}
+
+		$periode = isset( $_GET['spa_period'] ) ? sanitize_key( wp_unslash( $_GET['spa_period'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'next' === $periode || 'past' === $periode ) {
+			$query->set(
+				'meta_query', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+				array(
+					array(
+						'key'     => Spa_Reservation_Cpt::META_STARTS_AT,
+						'value'   => current_time( 'mysql' ),
+						'compare' => 'next' === $periode ? '>=' : '<',
+						'type'    => 'DATETIME',
+					),
+				)
+			);
+		}
+
+		// À défaut de tri demandé, l'ordre utile est celui du rendez-vous, pas
+		// celui de la saisie.
+		if ( ! $query->get( 'orderby' ) || 'date' === $query->get( 'orderby' ) ) {
+			$query->set( 'meta_key', Spa_Reservation_Cpt::META_STARTS_AT );
+			$query->set( 'orderby', 'meta_value' );
+			$query->set( 'order', 'DESC' );
+		}
+	}
+
+	/**
+	 * Retire le filtre « Le mien » : une réservation n'a pas d'auteur au sens
+	 * éditorial, tous les gestionnaires voient les mêmes.
+	 *
+	 * @param array $views Vues proposées.
+	 * @return array
+	 */
+	public static function filter_views( $views ) {
+		unset( $views['mine'], $views['publish'], $views['draft'] );
+
+		return $views;
+	}
+
+	/**
+	 * Désactive le sélecteur de mois sur cet écran.
+	 *
+	 * @param bool   $disable   Valeur courante.
+	 * @param string $post_type Type de contenu.
+	 * @return bool
+	 */
+	public static function disable_months( $disable, $post_type ) {
+		return Spa_Reservation_Cpt::POST_TYPE === $post_type ? true : $disable;
+	}
+
+	/**
+	 * Filtre « à venir / passées », sur la date du rendez-vous.
+	 *
+	 * @param string $post_type Type de contenu affiché.
+	 */
+	public static function period_filter( $post_type ) {
+		if ( Spa_Reservation_Cpt::POST_TYPE !== $post_type ) {
+			return;
+		}
+
+		$courant = isset( $_GET['spa_period'] ) ? sanitize_key( wp_unslash( $_GET['spa_period'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		$options = array(
+			''     => __( 'Toutes les périodes', 'spa-reservation' ),
+			'next' => __( 'À venir', 'spa-reservation' ),
+			'past' => __( 'Passées', 'spa-reservation' ),
+		);
+
+		echo '<select name="spa_period">';
+
+		foreach ( $options as $value => $label ) {
+			printf(
+				'<option value="%1$s"%2$s>%3$s</option>',
+				esc_attr( $value ),
+				selected( $courant, $value, false ),
+				esc_html( $label )
+			);
+		}
+
+		echo '</select>';
 	}
 
 	/**

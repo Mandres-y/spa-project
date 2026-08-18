@@ -125,6 +125,11 @@ class Spa_Reservation_Cpt {
 				// spa a besoin d'un rôle « réception » distinct de l'administrateur.
 				'capability_type'    => 'post',
 				'map_meta_cap'       => true,
+				// Une réservation naît du tunnel, jamais de l'admin : saisie à la
+				// main elle n'occuperait aucun créneau. Interdire la création ferme
+				// aussi post-new.php, que masquer le bouton en CSS laissait ouvert
+				// — chaque visite y créait un `auto-draft` fantôme.
+				'capabilities'       => array( 'create_posts' => 'do_not_allow' ),
 			)
 		);
 	}
@@ -164,20 +169,26 @@ class Spa_Reservation_Cpt {
 	 * @return array
 	 */
 	public static function manage_columns( $columns ) {
-		$new = array();
+		// Colonnes reconstruites plutôt que complétées : le titre reprend le nom
+		// du client et l'horaire, et la colonne « Date » affiche la date de saisie
+		// — deux doublons de ce qui suit, sur un écran déjà large.
+		return array(
+			'cb'           => isset( $columns['cb'] ) ? $columns['cb'] : '',
+			'spa_schedule' => __( 'Date & créneau', 'spa-reservation' ),
+			'spa_customer' => __( 'Client', 'spa-reservation' ),
+			'spa_soins'    => __( 'Soins', 'spa-reservation' ),
+			'spa_total'    => __( 'Montant', 'spa-reservation' ),
+			'spa_status'   => __( 'Statut', 'spa-reservation' ),
+		);
+	}
 
-		foreach ( $columns as $key => $label ) {
-			$new[ $key ] = $label;
-
-			if ( 'title' === $key ) {
-				$new['spa_schedule'] = __( 'Date & créneau', 'spa-reservation' );
-				$new['spa_customer'] = __( 'Client', 'spa-reservation' );
-				$new['spa_total']    = __( 'Montant', 'spa-reservation' );
-				$new['spa_status']   = __( 'Statut', 'spa-reservation' );
-			}
-		}
-
-		return $new;
+	/**
+	 * Colonne portant le lien et les actions de ligne.
+	 *
+	 * @return string
+	 */
+	public static function primary_column() {
+		return 'spa_schedule';
 	}
 
 	/**
@@ -189,12 +200,32 @@ class Spa_Reservation_Cpt {
 	public static function render_column( $column, $post_id ) {
 		switch ( $column ) {
 			case 'spa_schedule':
-				echo esc_html(
-					spa_reservation_format_datetime(
-						get_post_meta( $post_id, self::META_STARTS_AT, true ),
-						get_option( 'date_format' ) . ' — ' . get_option( 'time_format' )
+				printf(
+					'<strong><a class="row-title" href="%1$s">%2$s</a></strong>',
+					esc_url( (string) get_edit_post_link( $post_id ) ),
+					esc_html(
+						spa_reservation_format_datetime(
+							get_post_meta( $post_id, self::META_STARTS_AT, true ),
+							get_option( 'date_format' ) . ' — ' . get_option( 'time_format' )
+						)
 					)
 				);
+				break;
+
+			case 'spa_soins':
+				$soin_ids = (array) get_post_meta( $post_id, self::META_SOINS, true );
+				$titres   = array();
+
+				foreach ( $soin_ids as $soin_id ) {
+					$titres[] = Spa_Reservation_Pricing::get_title( (int) $soin_id );
+				}
+
+				echo $titres ? esc_html( implode( ', ', $titres ) ) : '—';
+
+				if ( get_post_meta( $post_id, self::META_REQUESTS, true ) ) {
+					echo ' <span class="dashicons dashicons-warning" style="color:#e0a800;" title="'
+						. esc_attr__( 'Demandes spécifiques', 'spa-reservation' ) . '"></span>';
+				}
 				break;
 
 			case 'spa_customer':
@@ -255,3 +286,4 @@ add_filter( 'manage_' . Spa_Reservation_Cpt::POST_TYPE . '_posts_columns', array
 add_action( 'manage_' . Spa_Reservation_Cpt::POST_TYPE . '_posts_custom_column', array( 'Spa_Reservation_Cpt', 'render_column' ), 10, 2 );
 add_filter( 'manage_edit-' . Spa_Reservation_Cpt::POST_TYPE . '_sortable_columns', array( 'Spa_Reservation_Cpt', 'sortable_columns' ) );
 add_action( 'pre_get_posts', array( 'Spa_Reservation_Cpt', 'sort_by_schedule' ) );
+add_filter( 'list_table_primary_column', array( 'Spa_Reservation_Cpt', 'primary_column' ), 10, 0 );

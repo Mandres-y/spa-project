@@ -116,8 +116,17 @@ class Spa_Reservation_Dashboard {
 						$titles[] = get_the_title( (int) $soin_id );
 					}
 
-					$start_date    = spa_reservation_datetime( $starts_at );
-					$reschedulable = $start_date && $start_date > $threshold;
+					$start_date = spa_reservation_datetime( $starts_at );
+
+					// Une réservation annulée ou non honorée ne se reporte plus :
+					// afficher « Possible » y serait absurde.
+					$terminee = in_array(
+						$status,
+						array( Spa_Reservation_Cpt::STATUS_CANCELLED, Spa_Reservation_Cpt::STATUS_NOSHOW ),
+						true
+					);
+
+					$reschedulable = ! $terminee && $start_date && $start_date > $threshold;
 					?>
 					<tr>
 						<td>
