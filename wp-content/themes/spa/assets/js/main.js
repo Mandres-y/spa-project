@@ -76,6 +76,38 @@
     appliquerFiltres();
   }
 
+  /* ---------- Avertissement « site de démonstration » ---------- */
+  var demo = document.getElementById('demo-modal');
+
+  if (demo && window.bootstrap) {
+    var demoModal = new window.bootstrap.Modal(demo);
+    var CLE = 'lumeo-demo-vu';
+
+    /* sessionStorage plutôt que localStorage : l'avertissement doit revenir
+       pour chaque nouveau visiteur d'une démo, sans harceler pendant la visite.
+       En navigation privée l'accès peut lever une exception : on l'ignore,
+       la modale s'affichera simplement à chaque fois. */
+    var dejaVu = false;
+
+    try {
+      dejaVu = window.sessionStorage.getItem(CLE) === '1';
+    } catch (e) {}
+
+    if (!dejaVu) {
+      demoModal.show();
+
+      try {
+        window.sessionStorage.setItem(CLE, '1');
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-demo-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        demoModal.show();
+      });
+    });
+  }
+
   /* ---------- Lightbox galerie ---------- */
   var lightbox = document.getElementById('lightbox');
   if (lightbox) {
