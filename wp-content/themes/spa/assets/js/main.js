@@ -34,7 +34,7 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* ---------- Filtres soins (soins.html) ---------- */
+  /* ---------- Filtres de l'archive des soins ---------- */
   var soinsGrid = document.getElementById('soins-grid');
   if (soinsGrid) {
     var filtreCategorie = document.getElementById('filtre-categorie');

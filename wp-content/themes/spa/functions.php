@@ -209,6 +209,43 @@ function spa_reservation_link( $soin_slug = '' ) {
 	return $soin_slug ? add_query_arg( 'soin', rawurlencode( $soin_slug ), $url ) : $url;
 }
 
+/**
+ * Résout un lien interne du thème.
+ *
+ * Les blocs héritaient des `*.html` de la maquette statique comme valeurs par
+ * défaut. Elles produisaient des liens morts, et pire : `esc_url()` préfixe une
+ * chaîne sans schéma ni barre oblique, donc « contact.html » sortait en
+ * « http://contact.html », vers un domaine externe inexistant.
+ *
+ * @param string $cible Destination logique.
+ * @return string URL absolue, l'accueil si la cible n'existe pas.
+ */
+function spa_link( $cible = 'home' ) {
+	switch ( $cible ) {
+		case 'reservation':
+			return spa_reservation_link();
+
+		case 'soins':
+			$url = get_post_type_archive_link( 'soin' );
+			break;
+
+		case 'offres':
+			$url = get_post_type_archive_link( 'offre' );
+			break;
+
+		case 'galerie':
+		case 'contact':
+			$page = get_page_by_path( $cible );
+			$url  = $page ? get_permalink( $page ) : '';
+			break;
+
+		default:
+			$url = '';
+	}
+
+	return $url ? (string) $url : home_url( '/' );
+}
+
 require get_template_directory() . '/inc/custom-fields.php';
 require get_template_directory() . '/inc/theme-options.php';
 require get_template_directory() . '/inc/register-blocks.php';

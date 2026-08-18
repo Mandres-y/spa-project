@@ -75,7 +75,7 @@ export default function Edit( { attributes, setAttributes } ) {
                                             <h3 className="h5">{ post.title?.rendered || post.title }</h3>
                                             <p className="soin-meta mb-2"><i className="bi bi-clock me-1" aria-hidden="true"></i>{ post.duration || '60 min' }</p>
                                             <p className="soin-prix mb-3">{ post.price || '95 €' }</p>
-                                            <a className="btn btn-lumeo-outline btn-sm" href={ `reservation.html?soin=${ post.slug || post.id }` }>Réserver ce soin</a>
+                                            <a className="btn btn-lumeo-outline btn-sm" href="#">Réserver ce soin</a>
                                         </div>
                                     </article>
                                 </div>

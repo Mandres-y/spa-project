@@ -2,7 +2,7 @@
 $title = isset( $attributes['title'] ) ? $attributes['title'] : 'Les soins phares de SPA';
 $intro = isset( $attributes['intro'] ) ? $attributes['intro'] : 'Quatre expériences plébiscitées par nos hôtes, à réserver en quelques clics.';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Voir tous nos soins';
-$button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'soins.html';
+$button_url = ! empty( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : spa_link( 'soins' );
 $selected_posts = isset( $attributes['selectedPosts'] ) && is_array( $attributes['selectedPosts'] ) ? array_map( 'intval', $attributes['selectedPosts'] ) : array();
 ?>
 <section class="section" aria-labelledby="titre-soins-phares">

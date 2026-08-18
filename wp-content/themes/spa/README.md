@@ -260,9 +260,14 @@ styles spécifiques à l'éditeur dans un `editor.scss` importé depuis `edit.js
 
 À traiter avant mise en production :
 
-- **Liens en dur** vers la maquette statique (`reservation.html`, `soins.html`, `index.html`)
-  dans `header.php`, `footer.php`, les `template-parts/` et les valeurs par défaut des blocs.
-  À remplacer par `home_url()` / `get_permalink()`. `404.php` et `spa/gallery` sont déjà migrés.
+- ~~Liens en dur vers la maquette statique~~ — **corrigé**. Les `*.html` sont remplacés par le
+  helper `spa_link()` (`functions.php`), qui résout `reservation`, `soins`, `offres`, `galerie` et
+  `contact` vers les vraies URLs et retombe sur l'accueil si la cible n'existe pas. Les valeurs par
+  défaut des `block.json` sont désormais vides : c'est le `render.php` qui résout, donc le front se
+  corrige sans rouvrir l'éditeur.
+  À noter : `esc_url()` préfixe une chaîne sans schéma ni barre oblique, donc « contact.html »
+  sortait en « http://contact.html » — un lien vers un domaine externe inexistant, pas un lien
+  relatif cassé.
 - **Texte alternatif des images** : la galerie affiche l'`alt` réel de la médiathèque. Tant qu'il
   n'est pas renseigné, les images sortent en `alt=""` et le libellé du bouton lightbox retombe sur
   le titre de l'attachement (souvent un nom de fichier). À compléter dans _Médias_.
