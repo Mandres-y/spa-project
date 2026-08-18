@@ -1,0 +1,69 @@
+/* ============================================================
+   Styles de secours du tunnel de réservation.
+   Chargés uniquement si le thème actif n'est pas « spa », qui
+   porte déjà toutes ces classes. Objectif : rester lisible et
+   utilisable ailleurs, pas reproduire la charte Lumeo.
+   ============================================================ */
+
+#resa .stepper {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+#resa .step {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	opacity: 0.5;
+}
+
+#resa .step.is-active,
+#resa .step.is-done {
+	opacity: 1;
+	font-weight: 600;
+}
+
+#resa .step-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	border-radius: 50%;
+	border: 1px solid currentColor;
+	font-size: 0.85rem;
+}
+
+/* Les panneaux sont masqués par défaut : sans cette règle, le thème d'accueil
+   afficherait les quatre étapes empilées. */
+#resa .resa-panel {
+	display: none;
+}
+
+#resa .resa-panel.is-active {
+	display: block;
+}
+
+#resa .creneau-btn {
+	border: 1px solid currentColor;
+	background: transparent;
+	border-radius: 999px;
+	padding: 0.45rem 1rem;
+	cursor: pointer;
+}
+
+#resa .creneau-btn[disabled] {
+	opacity: 0.4;
+	cursor: not-allowed;
+	text-decoration: line-through;
+}
+
+#resa .creneau-btn.is-selected {
+	background: currentColor;
+}
+
+#resa .creneau-btn.is-selected {
+	color: #fff;
+	background: #333;
+}

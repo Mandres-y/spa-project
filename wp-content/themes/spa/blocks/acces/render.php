@@ -8,7 +8,7 @@ $phone_url = isset( $attributes['phoneUrl'] ) ? $attributes['phoneUrl'] : 'tel:+
 $email_label = isset( $attributes['emailLabel'] ) ? $attributes['emailLabel'] : 'contact@lumeospa.com';
 $email_url = isset( $attributes['emailUrl'] ) ? $attributes['emailUrl'] : 'mailto:contact@lumeospa.com';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Nous contacter';
-$button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'contact.html';
+$button_url = ! empty( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : spa_link( 'contact' );
 // L’URL Google Maps est générée automatiquement à partir de l’adresse, pour éviter de stocker une URL d’embed complète dans les attributs.
 $map_embed_url = 'https://www.google.com/maps?q=' . rawurlencode( $address ) . '&z=15&output=embed';
 ?>

@@ -2,7 +2,7 @@
 $title = isset( $attributes['title'] ) ? $attributes['title'] : 'Les soins phares de SPA';
 $intro = isset( $attributes['intro'] ) ? $attributes['intro'] : 'Quatre expériences plébiscitées par nos hôtes, à réserver en quelques clics.';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Voir tous nos soins';
-$button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'soins.html';
+$button_url = ! empty( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : spa_link( 'soins' );
 $selected_posts = isset( $attributes['selectedPosts'] ) && is_array( $attributes['selectedPosts'] ) ? array_map( 'intval', $attributes['selectedPosts'] ) : array();
 ?>
 <section class="section" aria-labelledby="titre-soins-phares">
@@ -34,7 +34,7 @@ $selected_posts = isset( $attributes['selectedPosts'] ) && is_array( $attributes
                         $short_description = get_field( 'short_description' );
                         $thumbnail = get_the_post_thumbnail_url( get_the_ID(), 'large' );
                         $thumbnail_url = $thumbnail ? $thumbnail : get_template_directory_uri() . '/assets/img/massage.svg';
-                        $reservation_url = home_url( '/reservation.html?soin=' . get_post_field( 'post_name', get_the_ID() ) );
+                        $reservation_url = spa_reservation_link( get_post_field( 'post_name', get_the_ID() ) );
                         ?>
                         <div class="col-sm-6 col-lg-3">
                             <article class="card card-lumeo h-100">

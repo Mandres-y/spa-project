@@ -8,7 +8,6 @@
 /wp-admin/
 /wp-content/index.php
 /wp-content/languages
-/wp-content/plugins/
 /wp-content/themes/index.php
 /wp-includes/
 /index.php
@@ -20,10 +19,12 @@
 # Configuration
 wp-config.php
 
-# Example plugin
-/wp-content/plugins/hello.php
-/wp-content/plugins/user-registration
-/wp-content/plugins
+# Plugins
+#
+# Note: seuls les plugins du projet sont versionnés.
+/wp-content/plugins/*
+!wp-content/plugins/spa-reservation/
+/wp-content/plugins/spa-reservation/node_modules/
 
 # Uploads
 /wp-content/uploads/

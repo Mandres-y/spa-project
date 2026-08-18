@@ -30,7 +30,7 @@
     },
     "buttonUrl": {
       "type": "string",
-      "default": "reservation.html"
+      "default": ""
     },
     "showPrimaryButton": {
       "type": "boolean",
@@ -42,7 +42,7 @@
     },
     "secondaryUrl": {
       "type": "string",
-      "default": "soins.html"
+      "default": ""
     },
     "showSecondaryButton": {
       "type": "boolean",

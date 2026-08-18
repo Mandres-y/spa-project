@@ -50,7 +50,7 @@
     },
     "buttonUrl": {
       "type": "string",
-      "default": "contact.html"
+      "default": ""
     }
   },
   "editorScript": "file:../../build/index.js",

@@ -34,7 +34,7 @@
     el.textContent = String(new Date().getFullYear());
   });
 
-  /* ---------- Filtres soins (soins.html) ---------- */
+  /* ---------- Filtres de l'archive des soins ---------- */
   var soinsGrid = document.getElementById('soins-grid');
   if (soinsGrid) {
     var filtreCategorie = document.getElementById('filtre-categorie');
@@ -74,6 +74,59 @@
       if (sel) { sel.addEventListener('change', appliquerFiltres); }
     });
     appliquerFiltres();
+  }
+
+  /* ---------- Adresses email protégées des robots ----------
+     Le HTML ne contient jamais d'adresse exploitable : ni « @ » ni domaine
+     assemblés. Les collecteurs de spam travaillant par expression régulière sur
+     la source repartent donc bredouilles. Sans JavaScript, le lien reste inerte
+     mais l'adresse demeure lisible par un humain (« [chez] », « [point] »). */
+  document.querySelectorAll('a[data-mail]').forEach(function (lien) {
+    var adresse;
+
+    try {
+      adresse = window.atob(lien.getAttribute('data-mail'));
+    } catch (e) {
+      return;
+    }
+
+    lien.setAttribute('href', 'mailto:' + adresse);
+
+    if (lien.hasAttribute('data-mail-affiche')) {
+      lien.textContent = adresse;
+    }
+  });
+
+  /* ---------- Avertissement « site de démonstration » ---------- */
+  var demo = document.getElementById('demo-modal');
+
+  if (demo && window.bootstrap) {
+    var demoModal = new window.bootstrap.Modal(demo);
+    var CLE = 'lumeo-demo-vu';
+
+    /* sessionStorage plutôt que localStorage : l'avertissement doit revenir
+       pour chaque nouveau visiteur d'une démo, sans harceler pendant la visite.
+       En navigation privée l'accès peut lever une exception : on l'ignore,
+       la modale s'affichera simplement à chaque fois. */
+    var dejaVu = false;
+
+    try {
+      dejaVu = window.sessionStorage.getItem(CLE) === '1';
+    } catch (e) {}
+
+    if (!dejaVu) {
+      demoModal.show();
+
+      try {
+        window.sessionStorage.setItem(CLE, '1');
+      } catch (e) {}
+    }
+
+    document.querySelectorAll('[data-demo-open]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        demoModal.show();
+      });
+    });
   }
 
   /* ---------- Lightbox galerie ---------- */
@@ -125,171 +178,6 @@
     });
   }
 
-  /* ---------- Tunnel de réservation (reservation.html) ---------- */
-  var resa = document.getElementById('resa');
-  if (resa) {
-    var etapeCourante = 1;
-    var TOTAL_ETAPES = 4;
-    var creneauChoisi = null;
-    var dateChoisie = null;
-
-    var panels = resa.querySelectorAll('.resa-panel');
-    var steps = resa.querySelectorAll('.stepper .step');
-
-    var majAffichage = function () {
-      panels.forEach(function (p) {
-        p.classList.toggle('is-active', parseInt(p.dataset.etape, 10) === etapeCourante);
-      });
-      steps.forEach(function (s) {
-        var n = parseInt(s.dataset.etape, 10);
-        s.classList.toggle('is-active', n === etapeCourante);
-        s.classList.toggle('is-done', n < etapeCourante);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    };
-
-    var soinsCoches = function () {
-      return Array.prototype.slice.call(resa.querySelectorAll('input[name="soin"]:checked'));
-    };
-
-    var afficherErreur = function (etape, message) {
-      var zone = resa.querySelector('.resa-panel[data-etape="' + etape + '"] .resa-erreur');
-      if (zone) {
-        zone.textContent = message || '';
-        zone.classList.toggle('d-none', !message);
-      }
-    };
-
-    var validerEtape = function (n) {
-      if (n === 1) {
-        if (soinsCoches().length === 0) {
-          afficherErreur(1, 'Veuillez sélectionner au moins un soin pour continuer.');
-          return false;
-        }
-        afficherErreur(1, '');
-      }
-      if (n === 2) {
-        if (!dateChoisie || !creneauChoisi) {
-          afficherErreur(2, 'Veuillez choisir une date et un créneau horaire.');
-          return false;
-        }
-        afficherErreur(2, '');
-      }
-      if (n === 3) {
-        var formClient = document.getElementById('resa-form-client');
-        formClient.classList.add('was-validated');
-        if (!formClient.checkValidity()) { return false; }
-      }
-      return true;
-    };
-
-    var majRecap = function () {
-      var soins = soinsCoches();
-      var total = 0;
-      var liste = document.getElementById('recap-soins');
-      liste.innerHTML = '';
-      soins.forEach(function (input) {
-        var prix = parseInt(input.dataset.prix, 10);
-        total += prix;
-        var li = document.createElement('li');
-        li.className = 'list-group-item d-flex justify-content-between';
-        li.innerHTML = '<span>' + input.dataset.nom + ' <small class="text-muted">(' + input.dataset.duree + ' min)</small></span><strong>' + prix + ' €</strong>';
-        liste.appendChild(li);
-      });
-      document.getElementById('recap-total').textContent = total + ' €';
-      document.getElementById('recap-date').textContent =
-        (dateChoisie || '—') + (creneauChoisi ? ' à ' + creneauChoisi : '');
-      var nom = document.getElementById('client-nom');
-      document.getElementById('recap-client').textContent = nom && nom.value ? nom.value : '—';
-    };
-
-    resa.querySelectorAll('[data-suivant]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        if (!validerEtape(etapeCourante)) { return; }
-        etapeCourante = Math.min(etapeCourante + 1, TOTAL_ETAPES);
-        if (etapeCourante === 4) { majRecap(); }
-        majAffichage();
-      });
-    });
-    resa.querySelectorAll('[data-precedent]').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        etapeCourante = Math.max(etapeCourante - 1, 1);
-        majAffichage();
-      });
-    });
-
-    /* Étape 2 : génération des 14 prochains jours + créneaux factices */
-    var jourSelect = document.getElementById('resa-date');
-    if (jourSelect) {
-      var fmt = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
-      for (var i = 1; i <= 14; i++) {
-        var d = new Date();
-        d.setDate(d.getDate() + i);
-        var opt = document.createElement('option');
-        opt.value = fmt.format(d);
-        opt.textContent = fmt.format(d);
-        jourSelect.appendChild(opt);
-      }
-      jourSelect.addEventListener('change', function () {
-        dateChoisie = jourSelect.value || null;
-        creneauChoisi = null;
-        genererCreneaux();
-      });
-    }
-
-    var genererCreneaux = function () {
-      var zone = document.getElementById('resa-creneaux');
-      if (!zone) { return; }
-      zone.innerHTML = '';
-      if (!dateChoisie) {
-        zone.innerHTML = '<p class="text-muted mb-0">Choisissez d’abord une date pour afficher les créneaux disponibles.</p>';
-        return;
-      }
-      var horaires = ['9h00', '10h30', '12h00', '14h00', '15h30', '17h00', '18h30'];
-      horaires.forEach(function (h, idx) {
-        var b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'creneau-btn me-2 mb-2';
-        b.textContent = h;
-        /* Maquette : un créneau sur trois est affiché complet */
-        if (idx % 3 === 2) {
-          b.disabled = true;
-          b.setAttribute('aria-label', h + ' — complet');
-        } else {
-          b.addEventListener('click', function () {
-            zone.querySelectorAll('.creneau-btn').forEach(function (x) { x.classList.remove('is-selected'); });
-            b.classList.add('is-selected');
-            creneauChoisi = h;
-          });
-        }
-        zone.appendChild(b);
-      });
-    };
-    genererCreneaux();
-
-    /* Étape 4 : paiement simulé → confirmation */
-    var formPaiement = document.getElementById('resa-form-paiement');
-    if (formPaiement) {
-      formPaiement.addEventListener('submit', function (e) {
-        e.preventDefault();
-        formPaiement.classList.add('was-validated');
-        if (!formPaiement.checkValidity()) { return; }
-        document.getElementById('resa-tunnel').classList.add('d-none');
-        document.getElementById('resa-confirmation').classList.remove('d-none');
-        document.getElementById('conf-date').textContent =
-          (dateChoisie || '') + (creneauChoisi ? ' à ' + creneauChoisi : '');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    }
-
-    /* Pré-sélection d'un soin via ?soin=slug (depuis soins.html) */
-    var params = new URLSearchParams(window.location.search);
-    var slug = params.get('soin');
-    if (slug) {
-      var cible = resa.querySelector('input[name="soin"][value="' + slug + '"]');
-      if (cible) { cible.checked = true; }
-    }
-
-    majAffichage();
-  }
+  /* Le tunnel de réservation est porté par le plugin spa-reservation :
+     il consomme l'API REST au lieu des créneaux factices de la maquette. */
 })();

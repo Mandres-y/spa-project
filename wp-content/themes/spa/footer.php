@@ -57,11 +57,45 @@
       </div>
       <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2">
         <span>© <span data-year>2026</span> Lumeo Spa — Tous droits réservés.</span>
-        <span>Maquette front — HTML / CSS / Bootstrap / JS</span>
+        <span>
+          Réalisé par
+          <a href="#" data-mail="cmF2bWFuZHJlc3lAZ21haWwuY29t">Mandresy</a>
+          &amp;
+          <a href="#" data-mail="Z3JhemFmaW5kcmFtb25qeUBnbWFpbC5jb20=">Gino</a>
+          — <button type="button" class="btn btn-link btn-sm p-0 align-baseline" data-demo-open>site de démonstration</button>
+        </span>
       </div>
     </div>
   </footer>
 </main>
+
+<!-- Avertissement de démonstration.
+     Le tunnel enregistre de vraies réservations et déclenche de vrais emails :
+     un visiteur doit savoir avant, pas après, qu'il ne réserve rien de réel. -->
+<div class="modal fade" id="demo-modal" tabindex="-1" aria-labelledby="demo-modal-titre" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content card-lumeo">
+      <div class="modal-header border-0">
+        <h2 class="modal-title h5" id="demo-modal-titre">
+          <i class="bi bi-info-circle me-2" aria-hidden="true"></i><?php esc_html_e( 'Site de démonstration', 'spa' ); ?>
+        </h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="<?php esc_attr_e( 'Fermer', 'spa' ); ?>"></button>
+      </div>
+      <div class="modal-body">
+        <p><?php esc_html_e( 'Lumeo Spa est un projet de démonstration. L\'établissement, les soins et les tarifs présentés ici sont fictifs.', 'spa' ); ?></p>
+        <p class="mb-3"><?php esc_html_e( 'Le tunnel de réservation est pleinement fonctionnel : une réservation enregistrée déclenche un email. Aucun paiement n\'est en revanche encaissé, et aucun rendez-vous ne sera honoré.', 'spa' ); ?></p>
+        <p class="soin-meta mb-0">
+          <?php esc_html_e( 'Réalisé par Mandresy et Gino —', 'spa' ); ?>
+          <a href="#" data-mail="cmF2bWFuZHJlc3lAZ21haWwuY29t" data-mail-affiche>ravmandresy [chez] gmail [point] com</a>,
+          <a href="#" data-mail="Z3JhemFmaW5kcmFtb25qeUBnbWFpbC5jb20=" data-mail-affiche>grazafindramonjy [chez] gmail [point] com</a>
+        </p>
+      </div>
+      <div class="modal-footer border-0">
+        <button type="button" class="btn btn-lumeo" data-bs-dismiss="modal"><?php esc_html_e( 'J\'ai compris', 'spa' ); ?></button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- Lightbox partagée : main.js cible #lightbox et tous les [data-lightbox] de la page. -->
 <div class="lightbox-backdrop" id="lightbox" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Photo agrandie', 'spa' ); ?>">

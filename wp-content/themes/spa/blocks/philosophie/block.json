@@ -46,7 +46,7 @@
   },
   "buttonUrl": {
     "type": "string",
-    "default": "reservation.html"
+    "default": ""
   }
 },
   "editorScript": "file:../../build/index.js",

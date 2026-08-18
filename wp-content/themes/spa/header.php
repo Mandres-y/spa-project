@@ -28,7 +28,7 @@
 	<!-- ======================= NAVBAR ======================= -->
 	<nav class="navbar navbar-expand-lg navbar-lumeo fixed-top" aria-label="Navigation principale">
 		<div class="container">
-			<a class="navbar-brand" href="index.html">Lumeo <span>Spa</span></a>
+			<a class="navbar-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">Lumeo <span>Spa</span></a>
 			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Ouvrir le menu">
 				<span class="navbar-toggler-icon"></span>
 			</button>
@@ -58,7 +58,7 @@
 							<li><a class="dropdown-item" href="#" data-lang="en">English</a></li>
 						</ul>
 					</div>
-					<a class="btn btn-lumeo" href="reservation.html">Réserver</a>
+					<a class="btn btn-lumeo" href="<?php echo esc_url( spa_reservation_link() ); ?>">Réserver</a>
 				</div>
 			</div>
 		</div>

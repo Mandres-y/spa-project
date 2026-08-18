@@ -3,10 +3,10 @@ $eyebrow = isset( $attributes['eyebrow'] ) ? $attributes['eyebrow'] : 'Spa d\'h�
 $title = isset( $attributes['title'] ) ? $attributes['title'] : 'Une parenthèse de sérénité, au cœur de votre séjour';
 $description = isset( $attributes['description'] ) ? $attributes['description'] : 'Massages signature, rituels d\'exception, piscine intérieure et hammam : Lumeo Spa vous accueille dans un écrin dédié au lâcher-prise.';
 $button_text = isset( $attributes['buttonText'] ) ? $attributes['buttonText'] : 'Réserver un soin';
-$button_url = isset( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : 'reservation.html';
+$button_url = ! empty( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : spa_link( 'reservation' );
 $show_primary_button = isset( $attributes['showPrimaryButton'] ) ? (bool) $attributes['showPrimaryButton'] : true;
 $secondary_text = isset( $attributes['secondaryText'] ) ? $attributes['secondaryText'] : 'Découvrir nos soins';
-$secondary_url = isset( $attributes['secondaryUrl'] ) ? $attributes['secondaryUrl'] : 'soins.html';
+$secondary_url = ! empty( $attributes['secondaryUrl'] ) ? $attributes['secondaryUrl'] : spa_link( 'soins' );
 $show_secondary_button = isset( $attributes['showSecondaryButton'] ) ? (bool) $attributes['showSecondaryButton'] : true;
 $media_url = isset( $attributes['mediaUrl'] ) && $attributes['mediaUrl'] ? $attributes['mediaUrl'] : get_template_directory_uri() . '/assets/img/hero.svg';
 ?>

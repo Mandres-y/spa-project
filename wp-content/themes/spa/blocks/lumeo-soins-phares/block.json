@@ -30,7 +30,7 @@
     },
     "buttonUrl": {
       "type": "string",
-      "default": "soins.html"
+      "default": ""
     }
   },
   "editorScript": "file:../../build/index.js",

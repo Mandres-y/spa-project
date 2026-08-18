@@ -13,7 +13,7 @@ $paragraph2 = $attributes['paragraph2'] ?? '';
 $paragraph3 = $attributes['paragraph3'] ?? '';
 
 $buttonText = $attributes['buttonText'] ?? '';
-$buttonUrl = $attributes['buttonUrl'] ?? '';
+$buttonUrl = ! empty( $attributes['buttonUrl'] ) ? $attributes['buttonUrl'] : spa_link( 'reservation' );
 ?>
 
 <section class="section" aria-labelledby="titre-philosophie">
