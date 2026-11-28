@@ -12,6 +12,18 @@ soins et les offres. La galerie s'appuie directement sur la médiathèque WordPr
 
 Base de départ : [Underscores (`_s`)](https://underscores.me/), largement remanié.
 
+## Auteur et contributions
+
+Ce dépôt reflète l'historique réel du travail collectif :
+
+- Mandresy Ravalison est auteur du plugin `spa-reservation` (tunnel de réservation, créneaux,
+  historique, annulation et REST API), ainsi que du bloc Gutenberg `spa/gallery`.
+- Gino Grazafindramonjy est co-auteur du reste des blocs Gutenberg et de plusieurs parties du
+  thème.
+
+Les contributions sont conservées dans l'historique Git. Cette notice ne réattribue pas les
+travaux à un auteur unique.
+
 ---
 
 ## Sommaire
